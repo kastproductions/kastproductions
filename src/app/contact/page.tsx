@@ -18,6 +18,7 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
+  callCta,
   callHref,
   company,
   contactEmail,
@@ -75,7 +76,7 @@ export default function Contact() {
       <main id="main">
         <Band flush>
           <HeroFrame>
-            <HeroTitle>Book a call, or write to us.</HeroTitle>
+            <HeroTitle>{callCta}, or write to us.</HeroTitle>
             <Lede wide className={signalLinks}>
               Write to {mailbox} and describe the work you want an agent to
               take off your team. If you want the ready-made agent, send an
@@ -83,7 +84,7 @@ export default function Contact() {
             </Lede>
             <Actions>
               <a className={buttonVariants()} href={callHref}>
-                Book a call
+                {callCta}
               </a>
               <a className={buttonVariants({ variant: "outline" })} href={mailtoFor(contactSubject)}>
                 Write to us

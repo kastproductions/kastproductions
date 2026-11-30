@@ -1,7 +1,7 @@
 import { ArrowUpRightIcon } from "lucide-react";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
-import { briefCta, callHref } from "@/app/content";
+import { briefCta, callCta, callHref, contactEmail } from "@/app/content";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -47,12 +47,20 @@ export function Band({
 }
 
 /* A heading column and a body column under the section's rule. They stack
- * below lg. */
-export function Unit({ className, ...props }: ComponentProps<"div">) {
+ * below lg. `across` stacks them at every width, for a body that takes the
+ * full width under its heading (see `UnitHead`). */
+export function Unit({
+  across = false,
+  className,
+  ...props
+}: ComponentProps<"div"> & { across?: boolean }) {
   return (
     <div
       className={cn(
-        "wrap grid items-start gap-6 border-t border-line pt-8 lg:grid-cols-[var(--head-col)_minmax(0,1fr)] lg:gap-(--split) lg:pt-10",
+        "wrap grid items-start gap-6 border-t border-line pt-8 lg:pt-10",
+        across
+          ? "lg:gap-10"
+          : "lg:grid-cols-[var(--head-col)_minmax(0,1fr)] lg:gap-(--split)",
         className,
       )}
       {...props}
@@ -61,18 +69,31 @@ export function Unit({ className, ...props }: ComponentProps<"div">) {
 }
 
 /* The heading column: the section's h2, then whatever the page says beside
- * it. It stays in view while the body scrolls, from lg up. */
+ * it. It stays in view while the body scrolls, from lg up. `across` is for a
+ * section whose body takes the full width under it (a price list, a quote):
+ * from lg the h2 keeps the heading column, what the page says beside it moves
+ * into the body column on the same line, and nothing sticks. Put such a head
+ * in a `Unit` with `across` too, so the body runs the width of the content. */
 export function UnitHead({
   title,
   titleId,
+  across = false,
   children,
 }: {
   title: ReactNode;
   titleId?: string;
+  across?: boolean;
   children?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-start lg:sticky lg:top-24">
+    <div
+      className={cn(
+        "flex flex-col items-start",
+        across
+          ? "lg:grid lg:grid-cols-[var(--head-col)_minmax(0,1fr)] lg:items-baseline lg:gap-x-(--split) lg:[&>*:nth-child(n+2)]:col-start-2 lg:[&>p]:mt-0 lg:[&>p]:max-w-(--measure)"
+          : "lg:sticky lg:top-24",
+      )}
+    >
       <h2
         className="font-heading text-headline font-semibold text-balance"
         id={titleId}
@@ -225,9 +246,11 @@ export function Actions({ className, ...props }: ComponentProps<"div">) {
 
 /* The calls to action under a hero heading: the one action a reader can
  * take, filled in the signature blue and named by what comes back, the call
- * beside it in outline, and the reply time under both. `href` carries the
- * page's own mail subject, so a click counts under the door a reader came
- * through. */
+ * beside it in outline, and under both the mailbox in plain text and the
+ * reply time. Both buttons are mailto links, which do nothing for a reader
+ * whose browser has no mail client, so the address is printed where that
+ * reader can copy it. `href` carries the page's own mail subject, so a click
+ * counts under the door a reader came through, the address's included. */
 export function HeroActions({ href, cta = briefCta }: { href: string; cta?: ReactNode }) {
   return (
     <>
@@ -237,10 +260,13 @@ export function HeroActions({ href, cta = briefCta }: { href: string; cta?: Reac
           <ArrowUpRightIcon data-icon="inline-end" />
         </a>
         <a className={buttonVariants({ variant: "outline" })} href={callHref}>
-          Book a call
+          {callCta}
         </a>
       </Actions>
-      <p className="meta text-faint">We reply within one working day.</p>
+      <p className="meta text-faint [&_a]:text-foreground">
+        Or write to <a href={href}>{contactEmail}</a>. We reply within one
+        working day.
+      </p>
     </>
   );
 }

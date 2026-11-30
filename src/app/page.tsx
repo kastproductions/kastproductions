@@ -37,6 +37,7 @@ import {
   backlogPage,
   briefCta,
   briefHref,
+  callCta,
   callHref,
   contactEmail,
   customPage,
@@ -220,12 +221,15 @@ export default function Home() {
 
         <ChannelsSection />
 
+        {/* The price list and the reference take the full width under their
+            heading, so the two bands a buyer compares and trusts by break the
+            run of heading-column units around them. */}
         <Band aria-labelledby="pricing-title" id="pricing">
-          <Unit>
-            <UnitHead title={pricingIntro.heading} titleId="pricing-title">
+          <Unit across>
+            <UnitHead across title={pricingIntro.heading} titleId="pricing-title">
               <HeadNote>{pricingIntro.lede}</HeadNote>
             </UnitHead>
-            <Plans>
+            <Plans className="md:grid-cols-2">
               {homePlans.map((plan) => (
                 <PlanCard
                   body={plan.body}
@@ -262,8 +266,8 @@ export default function Home() {
         </Band>
 
         <Band aria-labelledby="founder-title" id="founder" tone="panel">
-          <Unit>
-            <UnitHead title="Who puts their name on it" titleId="founder-title">
+          <Unit across>
+            <UnitHead across title="Who puts their name on it" titleId="founder-title">
               <HeadNote>
                 {founder} founded the company in {location.city}. He owns the
                 agents we build and answers for every change we make to them.
@@ -273,7 +277,7 @@ export default function Home() {
               </PullLink>
             </UnitHead>
             <UnitBody>
-              <div className="max-w-[44rem]">
+              <div className="max-w-[52rem]">
                 <figure>
                   <blockquote>
                     <p className="text-quote leading-[1.35] font-medium text-pretty">
@@ -351,7 +355,7 @@ export default function Home() {
                   <ArrowUpRightIcon data-icon="inline-end" />
                 </a>
                 <a className={buttonVariants({ variant: "outline" })} href={callHref}>
-                  Book a call
+                  {callCta}
                 </a>
               </Actions>
             </div>

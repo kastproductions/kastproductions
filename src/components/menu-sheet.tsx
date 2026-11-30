@@ -26,10 +26,9 @@ export function MenuSheet({ children }: { children: ReactNode }) {
     <Sheet onOpenChange={setOpen} open={open}>
       <SheetTrigger
         aria-label="Menu"
-        render={<Button className="ml-auto md:hidden" size="sm" variant="outline" />}
+        render={<Button className="size-10 md:hidden" size="icon-sm" variant="outline" />}
       >
-        Menu
-        <MenuIcon data-icon="inline-end" />
+        <MenuIcon aria-hidden="true" />
       </SheetTrigger>
       <SheetContent side="top">
         <SheetHeader className="sr-only">

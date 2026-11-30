@@ -29,6 +29,7 @@ import {
   backlogPage,
   backlogPlans,
   backlogSubject,
+  callCta,
   callHref,
   contactEmail,
   customPage,
@@ -255,7 +256,7 @@ export default function Backlog() {
                   <ArrowUpRightIcon data-icon="inline-end" />
                 </a>
                 <a className={buttonVariants({ variant: "outline" })} href={callHref}>
-                  Book a call
+                  {callCta}
                 </a>
               </Actions>
             </div>
