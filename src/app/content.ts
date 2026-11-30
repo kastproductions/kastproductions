@@ -24,6 +24,10 @@ export const briefHref = mailtoFor("New brief");
  * the product page and every job page. What comes back is the reason to
  * write, so the button names it. */
 export const briefCta = "Get a spec and a fixed price";
+/* The same call to action where a full sentence does not fit: the header,
+ * which carries it on every page and at every width. It names the first
+ * half of what comes back, so it reads as the same button as the hero's. */
+export const briefCtaShort = "Get a spec";
 /* Put a booking URL here and "Book a call" points at it instead of the mailbox.
  * Empty until one exists, because a dead link costs more than a mailto. */
 export const bookingUrl = "";
@@ -33,6 +37,11 @@ export const bookingUrl = "";
  * holds every page to it. */
 export const callSubject = "First call";
 export const callHref = bookingUrl || mailtoFor(callSubject);
+/* The words on every booking link. While `bookingUrl` is empty the link
+ * opens a mail that asks for a call, so it says that; once a URL is set, it
+ * books one. A label that promises a booking the site cannot make is a claim
+ * the page does not keep. */
+export const callCta = bookingUrl ? "Book a call" : "Ask for a call";
 export const founder = "Karolis Stulgys";
 /* Public profiles that link back to this site. Search engines use them to tie the founder to the brand. */
 export const founderProfiles = ["https://github.com/kstulgys", "https://x.com/imkarolis"];
@@ -1037,7 +1046,7 @@ export const contactPage: PageRecord = {
   path: "/contact",
   title: "Contact",
   description:
-    `Book a call or write to ${brand} in ${location.city}: what comes back within one working day of writing, and the registered company you are writing to.`,
+    `${callCta} or write to ${brand} in ${location.city}: what comes back within one working day of writing, and the registered company you are writing to.`,
   date: "2026-11-19",
 };
 export const contactSubject = "Contact page";

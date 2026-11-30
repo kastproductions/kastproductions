@@ -221,8 +221,8 @@ Radius follows hierarchy: a badge is 3.6px, a button 6px, a card and an example 
 ### Buttons
 
 - **Primary:** signature blue fill, white label in the text face at 600, 44px tall (40px in the header). On the ink surface it turns white with ink type.
-- **Hover / Focus:** the fill darkens to `primary-hover`; an icon inside moves up and right by 2px. Focus shows a 3px blue outline at a 4px offset.
-- **Outline:** a white fill with a grey edge and an ink label. It sits beside the primary button: "Book a call" beside the brief in every hero (`HeroActions` in `src/components/section.tsx`).
+- **Hover / Focus:** the fill darkens to `primary-hover`; an icon inside moves up and right by 2px. Focus shows a 3px blue outline at a 4px offset, from the global `:focus-visible` rule in `src/app/globals.css`. A button sets no focus style of its own.
+- **Outline:** a white fill with a grey edge and an ink label. It sits beside the primary button: the call (`callCta`, "Ask for a call" while `bookingUrl` is empty) beside the brief in every hero (`HeroActions` in `src/components/section.tsx`). Under the two buttons the hero prints the mailbox as text, for a reader whose browser has no mail client.
 
 ### Links
 
@@ -242,11 +242,11 @@ A link that leads on (`PullLink`) is set in signature blue at 600 with a faint b
 
 ### The gate
 
-Where the agent stops for a named person, a block carries a 2px blue rule on its left and a faint blue wash (`gateClass`): the stop point on a product or job page, a `Note` with `gate`, the merge line of an example run, and the foot of the console.
+Where the agent stops for a named person, a block carries a 2px blue rule on its left and a faint blue wash (`gateClass`): the stop point on a product or job page, a `Note` with `gate`, the merge line of an example run, and the foot of the console. The console's own "Approve and send" is drawn in outline, so the page's call to action stays the one filled blue button in the first view.
 
 ### Navigation
 
-The header holds the name as a word in bold, the page links in the text face at `text-small`, and two calls to action. The current page is ink with a blue underline. Below `md`, the links fold into a sheet.
+The header holds the name as a word in bold, the page links in the text face at `text-small`, and two calls to action: the call in outline and the brief, filled, as "Get a spec" (`briefCtaShort`). The current page is ink with a blue underline. Below `md`, the links and the call fold into a sheet behind an icon button, and the brief stays in the header, so a reader can act from any point of the page. Between `md` and `lg` the call waits for `lg`, so the page links keep one line. Under 360px the brief moves into the sheet too.
 
 ### Footer
 

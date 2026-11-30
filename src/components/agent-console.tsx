@@ -9,7 +9,9 @@ import { cn } from "@/lib/utils";
  * under the handle are form fields holding the words the rest of the page
  * uses, so a reader meets channel, authority and the deployment in the first
  * object they see. The exchange is a transcript, and the gate at the foot is
- * the signature field: signature blue, because it is where a person acts. It carries
+ * the signature field: signature blue, because it is where a person acts. Its
+ * button is drawn in outline, not filled, so the page's own call to action
+ * stays the one filled blue button in the first view. It carries
  * the "Example" badge until a real exchange replaces it: see the Claims
  * section of README.md.
  *
@@ -105,7 +107,7 @@ export function AgentConsole() {
           </div>
           <span
             aria-hidden="true"
-            className="rounded-md bg-signal px-4 py-2 text-small font-semibold text-primary-foreground"
+            className="rounded-md border border-signal bg-card px-4 py-2 text-small font-semibold text-signal-foreground"
           >
             {mention.approve}
           </span>

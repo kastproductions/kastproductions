@@ -4,7 +4,9 @@ import {
   aboutPage,
   backlogPage,
   brand,
+  briefCtaShort,
   briefHref,
+  callCta,
   callHref,
   company,
   contactEmail,
@@ -21,6 +23,7 @@ import {
 import { MobileNav } from "@/components/mobile-nav";
 import { Actions, PullLink } from "@/components/section";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 type Chrome = { route?: string };
 
@@ -122,14 +125,30 @@ function NavLinks({ route, linkClassName }: Chrome & { linkClassName: string }) 
   );
 }
 
-function CallsToAction({ size }: { size: "sm" | "default" }) {
+/* The header's two calls to action. Below md the brief keeps its place
+ * beside the menu button, so a reader on a phone can act from any point of a
+ * long page, and the call moves into the sheet. Between md and lg the page
+ * links need the room, so the call waits for lg; the hero carries it. Under
+ * 360px the brief gives way too, and the sheet holds both. */
+function CallsToAction({
+  size,
+  callClassName,
+  briefClassName,
+}: {
+  size: "sm" | "default";
+  callClassName?: string;
+  briefClassName?: string;
+}) {
   return (
     <>
-      <a className={buttonVariants({ variant: "outline", size })} href={callHref}>
-        Book a call
+      <a
+        className={cn(buttonVariants({ variant: "outline", size }), callClassName)}
+        href={callHref}
+      >
+        {callCta}
       </a>
-      <a className={buttonVariants({ size })} href={briefHref}>
-        Send a brief
+      <a className={cn(buttonVariants({ size }), briefClassName)} href={briefHref}>
+        {briefCtaShort}
       </a>
     </>
   );
@@ -138,18 +157,22 @@ function CallsToAction({ size }: { size: "sm" | "default" }) {
 export function SiteHeader({ route }: Chrome) {
   return (
     <header className="sticky top-0 z-50 border-b border-hairline bg-background/90 backdrop-blur-md">
-      <div className="wrap flex min-h-16 items-center gap-6 lg:gap-8">
+      <div className="wrap flex min-h-16 items-center gap-3 md:gap-6 lg:gap-8">
         <Brand route={route} />
 
         <nav aria-label="Pages" className="ml-auto hidden items-center gap-5 md:flex lg:gap-7">
           <NavLinks
-            linkClassName="inline-flex min-h-11 items-center text-small font-medium text-prose no-underline transition-colors hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:underline aria-[current=page]:decoration-signal aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[0.5em]"
+            linkClassName="inline-flex min-h-11 items-center text-small font-medium whitespace-nowrap text-prose no-underline transition-colors hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:underline aria-[current=page]:decoration-signal aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[0.5em]"
             route={route}
           />
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-2.5 md:inline-flex">
-          <CallsToAction size="sm" />
+        <div className="ml-auto inline-flex shrink-0 items-center gap-2.5 md:ml-0">
+          <CallsToAction
+            briefClassName="max-md:px-3 max-[22.5rem]:hidden"
+            callClassName="max-lg:hidden"
+            size="sm"
+          />
         </div>
 
         <MobileNav>
@@ -158,7 +181,12 @@ export function SiteHeader({ route }: Chrome) {
             route={route}
           />
           <Actions className="mt-4 *:flex-1">
-            <CallsToAction size="default" />
+            <a className={buttonVariants({ variant: "outline" })} href={callHref}>
+              {callCta}
+            </a>
+            <a className={cn(buttonVariants(), "min-[22.5rem]:hidden")} href={briefHref}>
+              {briefCtaShort}
+            </a>
           </Actions>
         </MobileNav>
       </div>

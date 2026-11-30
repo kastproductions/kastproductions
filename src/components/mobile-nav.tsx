@@ -30,7 +30,7 @@ export function MobileNav({ children }: { children: ReactNode }) {
       aria-expanded={false}
       aria-haspopup="dialog"
       aria-label="Menu"
-      className={cn(buttonVariants({ size: "sm", variant: "outline" }), "ml-auto md:hidden")}
+      className={cn(buttonVariants({ size: "icon-sm", variant: "outline" }), "size-10 md:hidden")}
       onClick={() => {
         void loadMenuSheet().then((component) => setMenuSheet(() => component));
       }}
@@ -38,8 +38,7 @@ export function MobileNav({ children }: { children: ReactNode }) {
       onPointerEnter={loadMenuSheet}
       type="button"
     >
-      Menu
-      <MenuIcon data-icon="inline-end" />
+      <MenuIcon aria-hidden="true" />
     </button>
   );
 }

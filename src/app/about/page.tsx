@@ -21,6 +21,7 @@ import {
   aboutPage,
   brand,
   briefHref,
+  callCta,
   callHref,
   clients,
   company,
@@ -124,6 +125,7 @@ export default function About() {
         </Band>
 
         <ClientsStrip
+          linked
           heading={`The ${clients.length} companies ${founder} shipped software for before he built agents, on four continents`}
         />
 
@@ -180,7 +182,7 @@ export default function About() {
                   Send us a brief
                 </a>
                 <a className={buttonVariants({ variant: "outline" })} href={callHref}>
-                  Book a call
+                  {callCta}
                 </a>
               </Actions>
             </UnitBody>
