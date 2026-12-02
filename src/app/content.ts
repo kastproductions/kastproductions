@@ -27,10 +27,10 @@ export const mailtoFor = (subject: string, body?: string) =>
  * the button. The subject stays first in the link, where the analytics reads
  * the door. */
 export const briefPrompts = ["What comes in", "What should come out", "Who checks it today"];
-export const briefHref = mailtoFor(
-  "New brief",
-  briefPrompts.map((prompt) => `${prompt}:\n\n`).join(""),
-);
+/* The prompts as the mail body. A price card's link opens the same body
+ * under its own subject, so each card stays its own door in the analytics. */
+export const briefBody = briefPrompts.map((prompt) => `${prompt}:\n\n`).join("");
+export const briefHref = mailtoFor("New brief", briefBody);
 /* The words a buyer asks with, on the main call to action of the home page,
  * the product page and every job page. What comes back is the reason to
  * write, so the button names it. */
@@ -257,7 +257,7 @@ export const specExample = {
     "Every draft names the amount and the date of the payment that failed.",
     "Nothing reaches a customer before a named person approves it.",
   ],
-  price: "One fixed price for the build, and one monthly price. This example leaves the figures out.",
+  price: "A build time, one fixed price for the build, and one monthly price. This example leaves the figures out.",
   gate: "Sending any email to a customer",
 };
 
@@ -922,9 +922,11 @@ export const prices = [
       "The same terms: your accounts, your keys, your code",
       "The same four safety rules, and a named engineer who owns your agent",
     ],
-    cta: "Describe the work",
+    /* The plan the hero sells, so the price list leads with it: set in ink,
+     * with the brief's own words on its button. */
+    cta: briefCta,
     subject: "Custom agent",
-    lead: false,
+    lead: true,
     catalogue: false,
     page: "/",
   },
@@ -978,6 +980,10 @@ export const questions: Question[] = [
   {
     q: "What should the brief say?",
     a: "A few lines are enough: what comes in, what should come out, and who checks it today. Name the systems it touches if you know them, because the price follows them. Within one working day we reply with a short spec and one fixed price.",
+  },
+  {
+    q: "How long does a custom build take?",
+    a: `The spec says, next to the price, before the work starts. The time follows the systems the agent touches, the same as the price does. The ready-made agent answers in your own channel in ${leadTime}.`,
   },
 ];
 
@@ -1046,7 +1052,7 @@ export const customPage: PageRecord = {
   title: "Custom AI agent development",
   description:
     "Custom AI agent development for work that matches nothing on a shelf. Describe it and get a short spec and a fixed price within one working day.",
-  date: "2026-11-20",
+  date: "2026-12-02",
 };
 
 /* The pages a buyer reads before a first call. They state no offer, they

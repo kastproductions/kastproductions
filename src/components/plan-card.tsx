@@ -45,7 +45,9 @@ export function PlanCard({
       className={cn("row-span-3 grid grid-rows-subgrid", lead && "inverse border-transparent")}
       size="lg"
     >
-      <CardHeader>
+      {/* content-start keeps the title and its words together when the card
+       * beside it has the taller header and the subgrid row stretches. */}
+      <CardHeader className="content-start">
         <CardTitle>{title}</CardTitle>
         <CardDescription>
           <p>{body}</p>
@@ -86,12 +88,14 @@ export function PlanCard({
 }
 
 /* The price cards, side by side where they fit, as a section's body column.
- * A note under them spans the row. */
+ * A note under them spans the row, at note size: the body column sets its own
+ * paragraphs at body size, and a note under the prices must not weigh what
+ * the prices weigh. */
 export function Plans({ className, ...props }: ComponentProps<"div">) {
   return (
     <UnitBody
       className={cn(
-        "grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] items-stretch gap-4 [&>p]:col-span-full",
+        "grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] items-stretch gap-4 [&>p]:col-span-full [&>p]:text-note [&>p]:leading-relaxed [&>p]:text-muted-foreground [&>p+p]:mt-0",
         className,
       )}
       {...props}

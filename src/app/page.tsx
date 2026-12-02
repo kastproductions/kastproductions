@@ -37,6 +37,7 @@ import {
   aboutPage,
   backlogPage,
   briefCta,
+  briefBody,
   briefHref,
   briefPrompts,
   callCta,
@@ -72,10 +73,10 @@ const graph = graphHtml(pageNodes(homePage, { prices: homePlans, questions }));
 const product = products[0];
 
 /* The band answers who answers for the work, so it quotes the reference that
- * speaks to delivery: that the work gets done, and to standard. The about
- * page prints all six as written. */
+ * names something he delivered: a design system, the first his client's
+ * company had. The about page prints all six as written. */
 const reference =
-  references.find((entry) => entry.name === "Nando Mogollon") ?? references[0];
+  references.find((entry) => entry.name === "Orla Lewis") ?? references[0];
 
 /* The framework, linked the one time the page names it. README.md: Flue is
  * written in text with a link, never as a logo. */
@@ -241,7 +242,7 @@ export default function Home() {
                 <PlanCard
                   body={plan.body}
                   cta={plan.cta}
-                  href={mailtoFor(plan.subject)}
+                  href={mailtoFor(plan.subject, briefBody)}
                   includes={plan.includes}
                   key={plan.title}
                   lead={plan.lead}
@@ -255,9 +256,8 @@ export default function Home() {
               </Note>
               {product ? (
                 <Note className="mt-0">
-                  Self-run needs accounts you own: a GitHub organisation, a
-                  tracker, a sandbox provider, a model provider key and a
-                  Cloudflare account. The{" "}
+                  Self-run needs accounts you own, from a GitHub organisation
+                  to a sandbox provider. The{" "}
                   <a className="text-signal-foreground" href={productPage(product).path}>
                     {product.name.toLowerCase()} page
                   </a>{" "}
@@ -300,14 +300,9 @@ export default function Home() {
             </UnitHead>
             <UnitBody>
               <div className="max-w-[46rem]">
-                <Note className="mt-0 mb-6">
-                  The reference below is about his earlier work, before this
-                  offer existed. There is no case study for an agent we have
-                  built yet, and we would rather print nothing than invent one.
-                </Note>
                 <figure>
                   <blockquote>
-                    <p className="text-lede leading-[1.5] text-pretty text-prose">
+                    <p className="max-w-[52ch] text-lede leading-[1.5] text-pretty text-prose">
                       &ldquo;{reference.quote}&rdquo;
                     </p>
                   </blockquote>
@@ -327,6 +322,11 @@ export default function Home() {
                     </span>
                   </figcaption>
                 </figure>
+                <Note className="mt-6">
+                  This reference is about his earlier work, before this offer
+                  existed. There is no case study for an agent we have built
+                  yet, and we would rather print nothing than invent one.
+                </Note>
               </div>
             </UnitBody>
           </Unit>
@@ -398,11 +398,11 @@ export default function Home() {
               </div>
               <div>
                 <b>What comes back</b>A spec that names every account the agent
-                needs, and one fixed price.
+                needs, the build time and one fixed price.
               </div>
               <div>
-                <b>Then</b>A ready-made agent answers in your own channel in{" "}
-                {leadTime}.
+                <b>Then</b>We build in the time the spec names. A ready-made
+                agent answers in your own channel in {leadTime}.
               </div>
             </div>
           </div>
