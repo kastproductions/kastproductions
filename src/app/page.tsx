@@ -359,7 +359,7 @@ export default function Home() {
         </Band>
 
         <Band aria-labelledby="cta-title" id="cta" tone="ink">
-          <div className="wrap grid items-end gap-(--split) lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
+          <div className="wrap grid items-start gap-(--split) lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
             <div className="flex flex-col gap-6">
               <h2
                 className="max-w-[18ch] font-heading text-display font-semibold text-balance"
@@ -419,9 +419,12 @@ export default function Home() {
   );
 }
 
-/* The two-column grid of titled points the safety section prints. */
+/* The two-column grid of titled points the safety section prints. From md
+ * each point takes two rows of the grid on a subgrid, so the words of two
+ * points side by side start on one line when one title wraps and the other
+ * does not. A title sits at the foot of its row, against its own words. */
 const pointGrid =
-  "grid min-w-0 md:grid-cols-2 md:gap-x-(--split) *:border-t *:border-hairline *:py-5 *:first:border-t-0 *:first:pt-0 md:*:nth-2:border-t-0 md:*:nth-2:pt-0";
+  "grid min-w-0 md:grid-cols-2 md:gap-x-(--split) *:border-t *:border-hairline *:py-5 *:first:border-t-0 *:first:pt-0 md:*:row-span-2 md:*:grid md:*:grid-rows-subgrid md:*:content-start md:*:nth-2:border-t-0 md:*:nth-2:pt-0";
 const pointTitle =
-  "mb-1.5 font-heading text-title font-semibold text-balance";
+  "mb-1.5 self-end font-heading text-title leading-snug font-semibold text-balance";
 const pointText = "text-note leading-relaxed text-prose";
