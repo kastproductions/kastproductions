@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-The record of what the KastProductions site sells, to whom, and what it must never claim. It was written on 2026-11-19 by an agent from the repository and the site rewrite spec (`.scratch/site-rewrite/spec.md`), with no interview. A fact marked *(inferred)* comes from those documents and not from the owner; the owner can overturn any of them.
+The record of what the KastProductions site sells, to whom, and what it must never claim. An agent wrote it on 2026-11-19 from the repository and the site rewrite spec (`.scratch/site-rewrite/spec.md`). The owner confirmed it on 2026-12-02, the buyer and the reading context included.
 
 ## Platform
 
@@ -10,7 +10,7 @@ web
 
 ## Users
 
-The buyer is a person at a company who wants work taken off their team: a founder, a head of engineering, an operations or finance lead. They come to the site from a search for "AI agent development company", from a link a peer shared in Slack or on LinkedIn, or from the founder's own network. They read on a laptop at work or on a phone between meetings *(inferred)*. Their job on the site is to decide, in a few minutes, whether this company can build an agent for their work, what it costs, and who answers for it.
+The buyer is a person at a company who wants work taken off their team: a founder, a head of engineering, an operations or finance lead. They come to the site from a search for "AI agent development company", from a link a peer shared in Slack or on LinkedIn, or from the founder's own network. They read on a laptop at work or on a phone between meetings. Their job on the site is to decide, in a few minutes, whether this company can build an agent for their work, what it costs, and who answers for it.
 
 A second reader is a buyer who wants coding agents to work on their repository without owning an agent. The `/backlog` page serves them.
 
