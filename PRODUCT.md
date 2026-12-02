@@ -48,7 +48,7 @@ A buyer takes a ready-made agent (issue to pull request) or has one built for th
 - The prices, in `content.ts`.
 - The channel lists, which are the channels Flue verifies.
 
-There is no case study, metric, press mention or named client for any agent we have built. The agent console, the run record and the work table are synthetic and carry a visible "Example" label. Do not invent a figure, a testimonial or a case study, and do not put an invented number in a slot that reads as a statistic. See "Claims" in `README.md`.
+There is no case study, metric, press mention or named client for any agent we have built. The agent console, the example spec, the run record and the work table are synthetic and carry a visible "Example" label. Do not invent a figure, a testimonial or a case study, and do not put an invented number in a slot that reads as a statistic. See "Claims" in `README.md`.
 
 ## Product Principles
 

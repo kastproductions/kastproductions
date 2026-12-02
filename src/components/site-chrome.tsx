@@ -129,7 +129,8 @@ function NavLinks({ route, linkClassName }: Chrome & { linkClassName: string }) 
  * beside the menu button, so a reader on a phone can act from any point of a
  * long page, and the call moves into the sheet. Between md and lg the page
  * links need the room, so the call waits for lg; the hero carries it. Under
- * 360px the brief gives way too, and the sheet holds both. */
+ * 360px the brief gives way too. The sheet holds both at every width, because
+ * it covers the header while it is open. */
 function CallsToAction({
   size,
   callClassName,
@@ -184,7 +185,7 @@ export function SiteHeader({ route }: Chrome) {
             <a className={buttonVariants({ variant: "outline" })} href={callHref}>
               {callCta}
             </a>
-            <a className={cn(buttonVariants(), "min-[22.5rem]:hidden")} href={briefHref}>
+            <a className={buttonVariants()} href={briefHref}>
               {briefCtaShort}
             </a>
           </Actions>
