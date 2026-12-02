@@ -26,7 +26,7 @@ export function MenuSheet({ children }: { children: ReactNode }) {
     <Sheet onOpenChange={setOpen} open={open}>
       <SheetTrigger
         aria-label="Menu"
-        render={<Button className="size-10 md:hidden" size="icon-sm" variant="outline" />}
+        render={<Button className="size-11 md:hidden" size="icon-sm" variant="outline" />}
       >
         <MenuIcon aria-hidden="true" />
       </SheetTrigger>

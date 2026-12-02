@@ -24,6 +24,7 @@ import {
   UnitHead,
 } from "@/components/section";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { SpecSheet } from "@/components/spec-sheet";
 import {
   Accordion,
   AccordionContent,
@@ -37,6 +38,7 @@ import {
   backlogPage,
   briefCta,
   briefHref,
+  briefPrompts,
   callCta,
   callHref,
   contactEmail,
@@ -69,11 +71,11 @@ const graph = graphHtml(pageNodes(homePage, { prices: homePlans, questions }));
 /* The ready-made agent leads the work list while the catalogue holds it. */
 const product = products[0];
 
-/* The shortest reference, for the band that says who signs the work. The
- * about page prints all six as written. */
-const reference = references.reduce((a, b) =>
-  a.quote.length <= b.quote.length ? a : b,
-);
+/* The band answers who answers for the work, so it quotes the reference that
+ * speaks to delivery: that the work gets done, and to standard. The about
+ * page prints all six as written. */
+const reference =
+  references.find((entry) => entry.name === "Nando Mogollon") ?? references[0];
 
 /* The framework, linked the one time the page names it. README.md: Flue is
  * written in text with a link, never as a logo. */
@@ -90,6 +92,8 @@ const buildSteps = [
   {
     title: "A spec and a fixed price",
     body: "Within one working day we reply with a short spec that names every account the agent needs, and one fixed price for the build.",
+    /* The step the page promises most, so it shows what comes back. */
+    example: true,
   },
   {
     title: "Live in your accounts",
@@ -150,6 +154,7 @@ export default function Home() {
                         <RowNote>{product.systems}</RowNote>
                         <PullLink className="mt-0.5" href={productPage(product).path}>
                           What it does and what it costs
+                          <span className="sr-only">: {product.name}</span>
                         </PullLink>
                       </Row>
                     </li>
@@ -178,6 +183,7 @@ export default function Home() {
                     <Row>
                       <RowLabel>{step.title}</RowLabel>
                       <RowText>{step.body}</RowText>
+                      {step.example ? <SpecSheet className="mt-3" /> : null}
                     </Row>
                   </li>
                 ))}
@@ -219,7 +225,7 @@ export default function Home() {
           </Unit>
         </Band>
 
-        <ChannelsSection />
+        <ChannelsSection compact />
 
         {/* The price list and the reference take the full width under their
             heading, so the two bands a buyer compares and trusts by break the
@@ -278,6 +284,11 @@ export default function Home() {
             </UnitHead>
             <UnitBody>
               <div className="max-w-[52rem]">
+                <Note className="mt-0 mb-6">
+                  The reference below is about his earlier work, before this
+                  offer existed. There is no case study for an agent we have
+                  built yet, and we would rather print nothing than invent one.
+                </Note>
                 <figure>
                   <blockquote>
                     <p className="text-quote leading-[1.35] font-medium text-pretty">
@@ -300,11 +311,6 @@ export default function Home() {
                     </span>
                   </figcaption>
                 </figure>
-                <Note className="mt-6">
-                  Written about his earlier work, before this offer existed.
-                  There is no case study for an agent we have built yet, and we
-                  would rather print nothing than invent one.
-                </Note>
               </div>
             </UnitBody>
           </Unit>
@@ -368,6 +374,11 @@ export default function Home() {
                 >
                   {contactEmail}
                 </a>
+              </div>
+              <div>
+                <b>What to write</b>
+                {briefPrompts[0]}, {briefPrompts[1].toLowerCase()}, and{" "}
+                {briefPrompts[2].toLowerCase()}.
               </div>
               <div>
                 <b>What comes back</b>A spec that names every account the agent

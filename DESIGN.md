@@ -130,7 +130,7 @@ There is one theme, and it is light. A system that asks for dark mode gets the s
 - One blue marks where a person acts. Green marks a check that passed.
 - One family, Schibsted Grotesk, in sentence case. Mono is only for strings a machine wrote.
 - A heading column and a body column under a rule. No section numbers, no eyebrow labels.
-- The examples (console, run record, example run) sit a little above the page. Everything else is flat.
+- The examples (console, spec, run record, example run) sit a little above the page. Everything else is flat.
 
 ## Colors
 
@@ -210,7 +210,7 @@ Every page reads at 390px and 1440px wide with no sideways scroll.
 
 ## Elevation & Depth
 
-The page is flat. The one shadow is `shadow-sheet`, a soft lift under the examples: the console, the run record and the example run. They are the things the agent makes, so they sit a little above the page. A plan card a reader compares stays flat, with one `border` edge. The sticky header is the page colour at 90% opacity with a backdrop blur and a hairline under it.
+The page is flat. The one shadow is `shadow-sheet`, a soft lift under the examples: the console, the spec, the run record and the example run. They are the things the agent makes, so they sit a little above the page. A plan card a reader compares stays flat, with one `border` edge. The sticky header is the page colour at 90% opacity with a backdrop blur and a hairline under it.
 
 ## Shapes
 

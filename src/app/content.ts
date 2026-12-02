@@ -17,9 +17,20 @@ export const contactEmail = "hello@kastproductions.com";
  * runtime. The subject says which door the reader came through, so it is both
  * the door a click on the link is counted under and a machine-readable first
  * line for @brief. */
-export const mailtoFor = (subject: string) =>
-  `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}`;
-export const briefHref = mailtoFor("New brief");
+export const mailtoFor = (subject: string, body?: string) =>
+  `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}${
+    body ? `&body=${encodeURIComponent(body)}` : ""
+  }`;
+/* The three things a brief we can price says, in the words "How a build goes"
+ * asks for them. The brief mail opens with them as headings, so a buyer starts
+ * from a prompt and not a blank page, and the closing band prints them beside
+ * the button. The subject stays first in the link, where the analytics reads
+ * the door. */
+export const briefPrompts = ["What comes in", "What should come out", "Who checks it today"];
+export const briefHref = mailtoFor(
+  "New brief",
+  briefPrompts.map((prompt) => `${prompt}:\n\n`).join(""),
+);
 /* The words a buyer asks with, on the main call to action of the home page,
  * the product page and every job page. What comes back is the reason to
  * write, so the button names it. */
@@ -218,6 +229,31 @@ export const mention = {
   state: "Waiting on a named person",
   gate: "Sending reaches your customers, so it needs a name on it.",
   approve: "Approve and send",
+};
+
+/* The example spec: what step 2 of a build sends back, written for the same
+ * agent as the console, so a reader sees the two halves of one job. It names
+ * the accounts, what the agent may do alone, the written test of correct and
+ * the gate, and it leaves the figures out: a price in an example would read
+ * as a quote. Labelled as an example until a real spec, with the client's
+ * consent, replaces it. */
+export const specExample = {
+  label: "Example",
+  work: "Summarise the payments that failed overnight, and draft a follow-up to each customer.",
+  accounts: [
+    { name: "Stripe", use: "to read the payments that failed" },
+    { name: "Your mailbox", use: "to save the drafts" },
+    { name: "Slack", use: "to answer in #payments" },
+    { name: "Your own Cloudflare account", use: "where it runs" },
+  ],
+  alone: "Read payments and write drafts",
+  correct: [
+    "A payment that failed and then went through gets no follow-up.",
+    "Every draft names the amount and the date of the payment that failed.",
+    "Nothing reaches a customer before a named person approves it.",
+  ],
+  price: "One fixed price for the build, and one monthly price. This example leaves the figures out.",
+  gate: "Sending any email to a customer",
 };
 
 /* Why it is safe to let the agent run: the four points the home page makes
@@ -819,7 +855,7 @@ export const custom = {
 
 export const pricingIntro = {
   heading: "What AI agent development costs",
-  lede: "A build price is a floor, because the work grows with the number of systems your agent touches. The monthly price pays for the upkeep: the eval suite on every change, the fixes and a report each month.",
+  lede: "Every build gets one fixed price, written in its spec before the work starts. The prices below are where a build starts, because the work grows with the number of systems your agent touches. The monthly price pays for the upkeep: the eval suite on every change, the fixes and a report each month.",
 };
 
 /* A way to buy that prices one agent prints its build and monthly price as one
@@ -837,7 +873,7 @@ function buildThenMonthly([build, monthly]: Price[]): Price {
 export const prices = [
   {
     title: "Self-run",
-    body: "We build the issue to pull request agent into your own accounts and hand over the keys. Your team runs it, and your own engineers sign the merges.",
+    body: "We build the issue to pull request agent into your own accounts and hand over the keys. Your team runs it, and your own engineers sign the merges. The monthly price keeps it correct: the eval suite on every change, our fixes and a report each month.",
     ...buildThenMonthly(issueToPullRequest.prices),
     includes: [
       `Live in your own channel in ${leadTime}`,
@@ -915,16 +951,8 @@ export type Question = { q: string; a: string };
 
 export const questions: Question[] = [
   {
-    q: "Who owns the agent and the code?",
-    a: "You do. It lives in your repository and deploys into your own accounts, with your keys. Stop paying us and your agent keeps running. What stops is our work on it.",
-  },
-  {
     q: "What do we need to have already?",
     a: "The ready-made agent lists its prerequisites next to its price, and each line says whether you already own it or we set it up. A custom spec names every account the agent needs before the build starts.",
-  },
-  {
-    q: "What stops it spending our money overnight?",
-    a: "Every session has a spend cap that we agree with you. A session that reaches the cap stops and asks you. A session that runs unattended stops and reports. The cap is our code, because the framework reports what a call cost and enforces nothing.",
   },
   {
     q: "What is it built on?",
@@ -937,6 +965,10 @@ export const questions: Question[] = [
   {
     q: "Why not build it ourselves?",
     a: "You can, and the framework is open source. The framework is the easy part. The work is shaping the agent to your workflow, setting who approves what, writing the eval suite, and holding all three steady while the framework moves under it.",
+  },
+  {
+    q: "What should the brief say?",
+    a: "A few lines are enough: what comes in, what should come out, and who checks it today. Name the systems it touches if you know them, because the price follows them. Within one working day we reply with a short spec and one fixed price.",
   },
 ];
 
@@ -988,13 +1020,13 @@ export type PageRecord = {
  * types and what every competing page in this category is titled. The brand
  * follows it: two other companies crowd the name in search, so leading with
  * it wins a reader we already have. "Software factory on demand" is still the
- * promise, and `CONTEXT.md` still fixes it, but no page states it in words
- * now: the unfurl image draws it, and that is the only place it is written. */
+ * promise, and `CONTEXT.md` still fixes it. The footer states it under the
+ * brand on every page, and the unfurl image draws it. */
 export const homePage: PageRecord = {
   path: "/",
   title: `AI agent development company | ${brand}`,
   description: `An AI agent development company in ${location.city}, ${location.country}. We build one standing agent for one company, deploy it into your own accounts and keep it right.`,
-  date: "2026-11-20",
+  date: "2026-12-02",
 };
 
 /* The custom door. Its description is its own sentence rather than the lede

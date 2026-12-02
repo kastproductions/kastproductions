@@ -258,6 +258,10 @@
     color-scheme: light;
     -webkit-tap-highlight-color: transparent;
   }
+  /* A paragraph does not end on one stranded word. */
+  p {
+    text-wrap: pretty;
+  }
   body {
     min-height: 100dvh;
     overflow-x: clip;
