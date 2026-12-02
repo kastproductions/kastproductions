@@ -183,8 +183,8 @@ export const references = [
 export type Price = { amount: string; per: string };
 
 export const hero = {
-  heading: "An agent that works the way your company works.",
-  lede: "Tell us the work you want off your team. We build one agent for it, deploy it into your own accounts, and keep it correct after it goes live. Anything it sends outside your company waits for a named person to approve it.",
+  heading: "An agent does the work. A named person signs it off.",
+  lede: "Tell us the work you want off your team. We build one agent for it, deploy it into your own accounts with your keys, and keep it correct after it goes live.",
 };
 
 /* `catalogue: true` marks anything that only becomes true once a ready-made
@@ -209,36 +209,41 @@ export const doors = [
 ];
 
 /* The example console: one standing agent, answering in a channel and
- * stopping at its gate. The three readings say where it is reached, what it
+ * stopping at its gate. It is the agent we have built, issue to pull request,
+ * so a reader who wants to see real work sees the one product that runs; its
+ * readings repeat what the product record says it may do alone and where it
+ * stops. The three readings say where it is reached, what it
  * may do on its own (its authority, in buyer words) and where it runs.
  *
  * Labelled as an example until @brief is live in our own Slack. Then this
  * becomes a screenshot of a real exchange and the label comes off. */
 export const mention = {
   label: "Example",
-  channel: "#payments",
-  handle: "@atlas",
+  channel: "#engineering",
+  handle: "@patch",
   readings: [
-    { label: "Channel", value: "#payments", mono: true, note: "where the finance team already works" },
-    { label: "May do alone", value: "Draft, then wait for approval" },
+    { label: "Channel", value: "#engineering", mono: true, note: "where your engineers already talk" },
+    { label: "May do alone", value: "Plan, code, test and open a draft" },
     { label: "Runs in", value: "Your own Cloudflare account" },
   ],
   asker: "Nadia",
-  ask: "summarise last night’s failed payments and draft the follow-up to each customer",
-  reply: "Nine payments failed after 21:00, four of them over €500. Nine drafts are ready in your outbox.",
+  ask: "pick up the export issue, the one that drops the account timezone",
+  reply: "The draft pull request is open on your repository. Your checks pass, and the record of the run is attached.",
   state: "Waiting on a named person",
-  gate: "Sending reaches your customers, so it needs a name on it.",
-  approve: "Approve and send",
+  gate: "Merging changes your product, so it needs a name on it.",
+  approve: "Review and merge",
 };
 
-/* The example spec: what step 2 of a build sends back, written for the same
- * agent as the console, so a reader sees the two halves of one job. It names
+/* The example spec: what step 2 of a build sends back, written for a custom
+ * job, failed-payment follow-up, so the page shows the agent we have built in
+ * the hero and the spec for one we would build here. It names
  * the accounts, what the agent may do alone, the written test of correct and
  * the gate, and it leaves the figures out: a price in an example would read
  * as a quote. Labelled as an example until a real spec, with the client's
  * consent, replaces it. */
 export const specExample = {
   label: "Example",
+  handle: "@atlas",
   work: "Summarise the payments that failed overnight, and draft a follow-up to each customer.",
   accounts: [
     { name: "Stripe", use: "to read the payments that failed" },
@@ -1134,7 +1139,7 @@ export const slackPage: PageRecord = {
   title: "AI agent for Slack",
   description:
     "An AI agent for Slack, built for one company: your team addresses it by name in a channel, and every outward action waits for a named person’s approval.",
-  date: "2026-11-20",
+  date: "2026-12-02",
 };
 
 /* The mail subject every call to action on the Slack page carries, which is
