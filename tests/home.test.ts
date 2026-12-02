@@ -101,11 +101,11 @@ test("the safety section makes four points", () => {
   expect(points.length).toBe(4);
 });
 
-test("the price list prints Self-run and Custom, and no other plan", () => {
+test("the price list prints the self-run issue to pull request plan and Custom, and no other plan", () => {
   const titles = [...section("pricing").matchAll(/data-slot="card-title"[^>]*>([^<]*)</g)].map(
     ([, title]) => decodeEntities(title),
   );
-  expect(titles).toEqual(["Self-run", "Custom agent"]);
+  expect(titles).toEqual(["Issue to pull request, self-run", "Custom agent"]);
 });
 
 test("the price list prints the lead time and the prerequisites", () => {
