@@ -872,8 +872,12 @@ function buildThenMonthly([build, monthly]: Price[]): Price {
 
 export const prices = [
   {
-    title: "Self-run",
-    body: "We build the issue to pull request agent into your own accounts and hand over the keys. Your team runs it, and your own engineers sign the merges. The monthly price keeps it correct: the eval suite on every change, our fixes and a report each month.",
+    /* The plan names its agent first, because a buyer who came for a finance
+     * agent has to see at a glance that this card prices the coding agent.
+     * "Self-run" stays in the title: CONTEXT.md, the terms and the backlog
+     * page name the plan by it. */
+    title: `${issueToPullRequest.name}, self-run`,
+    body: "We build the agent into your own accounts and hand over the keys. Your team runs it, and your own engineers sign the merges. The monthly price keeps it correct: the eval suite on every change, our fixes and a report each month.",
     ...buildThenMonthly(issueToPullRequest.prices),
     includes: [
       `Live in your own channel in ${leadTime}`,
