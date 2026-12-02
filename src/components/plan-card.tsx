@@ -66,7 +66,7 @@ export function PlanCard({
           ))}
         </div>
         {includes.length > 0 ? (
-          <ul className="mt-4 grid gap-2 text-small leading-normal text-prose *:relative *:pl-4 *:before:absolute *:before:top-[0.7em] *:before:left-0 *:before:h-px *:before:w-2 *:before:bg-faint">
+          <ul className="mt-4 grid gap-2 text-small leading-normal text-prose *:relative *:pl-4 *:before:absolute *:before:top-[0.7em] *:before:left-0 *:before:h-px *:before:w-2 *:before:bg-faint text-pretty">
             {includes.map((item) => (
               <li key={item}>{item}</li>
             ))}

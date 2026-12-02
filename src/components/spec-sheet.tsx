@@ -1,4 +1,4 @@
-import { mention, specExample } from "@/app/content";
+import { specExample } from "@/app/content";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
  * work, the accounts the agent needs, what it may do alone, the written test
  * of correct, and the price line. The gate sits at the foot in signature blue,
  * as it does on the console, because that is where a person at the client
- * signs. It is the same agent as the hero's console, so the page shows the
- * spec and then the agent the spec describes.
+ * signs. It is written for a custom job, so it shows what a buyer whose work
+ * is not on the list gets back.
  *
  * Synthetic, so it carries the "Example" badge and `data-example`: see the
  * Claims section of README.md.
@@ -52,8 +52,9 @@ export function SpecSheet({ className }: { className?: string }) {
         <b className="font-heading text-note font-semibold" id="spec-title">
           Spec for{" "}
           <span className="font-mono text-caption" translate="no">
-            {mention.handle}
+            {specExample.handle}
           </span>
+          , a custom agent
         </b>
         <Badge variant="signal">{specExample.label}</Badge>
       </figcaption>

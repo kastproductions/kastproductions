@@ -118,7 +118,7 @@ components:
 
 The site sells agents whose every outward action waits for a named person. So the visual idea is the moment of approval: blue-black ink on a cool white page, and one fountain-pen blue for the place a person signs. ADR-0007 records why this replaced the Neo Mirai world.
 
-The first thing a reader sees is the thing the agent makes. The home page hero shows an example approval message, built in HTML: the agent's handle, its channel, the exchange, and the "Approve and send" button that waits for a person. The product page shows a run record and the backlog page an example run, in the same form. The site has no drawn pictures and no ornaments.
+The first thing a reader sees is the thing the agent makes. The home page hero shows an example approval message, built in HTML: the agent's handle, its channel, the exchange, and the "Review and merge" button that waits for a person. The agent in it is issue to pull request, the one product that runs. The product page shows a run record and the backlog page an example run, in the same form. The site has no drawn pictures and no ornaments.
 
 The tone is calm and exact. Density is that of a well-set document: generous bands, a reading measure of 66ch, everything aligned to the left edge.
 
@@ -242,7 +242,7 @@ A link that leads on (`PullLink`) is set in signature blue at 600 with a faint b
 
 ### The gate
 
-Where the agent stops for a named person, a block carries a 2px blue rule on its left and a faint blue wash (`gateClass`): the stop point on a product or job page, a `Note` with `gate`, the merge line of an example run, and the foot of the console. The console's own "Approve and send" is drawn in outline, so the page's call to action stays the one filled blue button in the first view.
+Where the agent stops for a named person, a block carries a 2px blue rule on its left and a faint blue wash (`gateClass`): the stop point on a product or job page, a `Note` with `gate`, the merge line of an example run, and the foot of the console. The console's own "Review and merge" is drawn in outline, so the page's call to action stays the one filled blue button in the first view.
 
 ### Navigation
 

@@ -139,6 +139,7 @@ export default function Home() {
             </UnitHead>
             <UnitBody>
               <JobRows
+                brief
                 first={
                   product ? (
                     <li>
@@ -248,8 +249,12 @@ export default function Home() {
                   title={plan.title}
                 />
               ))}
+              <Note className="mt-1">
+                Cancel the monthly price at the end of any month. Our work
+                stops, and the agent keeps running in your accounts.
+              </Note>
               {product ? (
-                <Note className="mt-1">
+                <Note className="mt-0">
                   Self-run needs accounts you own: a GitHub organisation, a
                   tracker, a sandbox provider, a model provider key and a
                   Cloudflare account. The{" "}
@@ -272,18 +277,29 @@ export default function Home() {
         </Band>
 
         <Band aria-labelledby="founder-title" id="founder" tone="panel">
-          <Unit across>
-            <UnitHead across title="Who puts their name on it" titleId="founder-title">
-              <HeadNote>
-                {founder} founded the company in {location.city}. He owns the
-                agents we build and answers for every change we make to them.
-              </HeadNote>
-              <PullLink className="mt-4" href={aboutPage.path}>
-                The founder and six references
-              </PullLink>
+          <Unit>
+            <UnitHead title="Who puts their name on it" titleId="founder-title">
+              {/* The founder leads the band: his name, what he answers for,
+                  and the signature line he signs on, the same line the
+                  console's gate draws. The reference beside it is evidence
+                  about him, so it is set smaller than his name. */}
+              <div className="mt-6 flex w-full flex-col items-start">
+                <p className="font-heading text-quote font-semibold">{founder}</p>
+                <p className="mt-2 max-w-[36ch] text-note leading-relaxed text-muted-foreground">
+                  Founder, {location.city}. He owns the agents we build and
+                  answers for every change we make to them.
+                </p>
+                <div className="mt-8 flex w-full max-w-64 flex-col gap-1.5">
+                  <span aria-hidden="true" className="h-px bg-foreground" />
+                  <span className="text-label text-faint">Signs every merge we make</span>
+                </div>
+                <PullLink className="mt-6" href={aboutPage.path}>
+                  The founder and six references
+                </PullLink>
+              </div>
             </UnitHead>
             <UnitBody>
-              <div className="max-w-[52rem]">
+              <div className="max-w-[46rem]">
                 <Note className="mt-0 mb-6">
                   The reference below is about his earlier work, before this
                   offer existed. There is no case study for an agent we have
@@ -291,7 +307,7 @@ export default function Home() {
                 </Note>
                 <figure>
                   <blockquote>
-                    <p className="text-quote leading-[1.35] font-medium text-pretty">
+                    <p className="text-lede leading-[1.5] text-pretty text-prose">
                       &ldquo;{reference.quote}&rdquo;
                     </p>
                   </blockquote>
@@ -370,7 +386,7 @@ export default function Home() {
                 <b>Write to</b>
                 <a
                   className="text-foreground decoration-1 underline-offset-[0.3em] hover:decoration-2"
-                  href={`mailto:${contactEmail}`}
+                  href={briefHref}
                 >
                   {contactEmail}
                 </a>
@@ -382,7 +398,7 @@ export default function Home() {
               </div>
               <div>
                 <b>What comes back</b>A spec that names every account the agent
-                needs, and one price.
+                needs, and one fixed price.
               </div>
               <div>
                 <b>Then</b>A ready-made agent answers in your own channel in{" "}
