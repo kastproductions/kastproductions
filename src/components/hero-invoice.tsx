@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { Artefact, CheckedBy, Figure, Paper, PaperHead, PaperLabel, PenTick } from "@/components/document";
 import { exampleInvoice, founder, home, type Locale } from "@/content";
 import { cn } from "@/lib/utils";
@@ -157,10 +156,10 @@ function Entry({ words, from }: { words: Words["entry"]; from: number }) {
   );
 }
 
-export function HeroInvoice({ locale, caption }: { locale: Locale; caption?: ReactNode }) {
+export function HeroInvoice({ locale }: { locale: Locale }) {
   const words = home[locale].hero;
   return (
-    <Artefact caption={caption ?? words.caption} entrance locale={locale}>
+    <Artefact caption={words.caption} entrance locale={locale}>
       <Invoice checked={words.entry.checkedBy} words={words.invoice} />
       <div className="relative z-10 mt-3 sm:-mt-5 sm:ml-10">
         <Entry from={words.invoice.lines.length} words={words.entry} />

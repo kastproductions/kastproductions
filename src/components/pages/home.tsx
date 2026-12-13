@@ -40,6 +40,7 @@ import {
   workListId,
   workPageOf,
 } from "@/content";
+import { cn } from "@/lib/utils";
 
 /*
  * The home page, in either language (ADR-0011, spec "Home page
@@ -163,7 +164,7 @@ function WorkIndex({ locale }: { locale: Locale }) {
           return (
             <li className="border-b border-rule" key={item.name.en}>
               {path ? (
-                <Link className={`${row} no-underline`} href={path}>
+                <Link className={cn(row, "no-underline")} href={path}>
                   {inner}
                 </Link>
               ) : (
@@ -238,12 +239,12 @@ function ChecksSection({ locale }: { locale: Locale }) {
 }
 
 /* Where the documents are processed: one full-width statement in the
- * serif under a plain label, and the way to the privacy page. */
+ * serif under a small heading, and the way to the privacy page. */
 function DataSection({ locale }: { locale: Locale }) {
   const words = home[locale].data;
   return (
     <Section aria-labelledby="data-title" id="data" inner="gap-y-6">
-      <h2 className="text-body font-medium text-faint" id="data-title">
+      <h2 className="font-heading text-title" id="data-title">
         {words.heading}
       </h2>
       <Statement className="max-w-[52ch] lg:col-span-11">{words.body}</Statement>
@@ -276,7 +277,11 @@ function PriceSection({ locale }: { locale: Locale }) {
           <thead>
             <tr className="border-b border-rule">
               {columns.map((column, index) => (
-                <th className={`${head} ${index === 1 ? "border-l border-rule pl-4 md:pl-6" : "pr-4"}`} key={column.title} scope="col">
+                <th
+                  className={cn(head, index === 1 ? "border-l border-rule pl-4 md:pl-6" : "pr-4")}
+                  key={column.title}
+                  scope="col"
+                >
                   {column.title}
                 </th>
               ))}
@@ -285,8 +290,8 @@ function PriceSection({ locale }: { locale: Locale }) {
           <tbody>
             {Array.from({ length: depth }, (_, row) => (
               <tr key={row}>
-                <td className={`${body} pr-4 text-prose`}>{words.hire.items[row] ?? ""}</td>
-                <td className={`${body} border-l border-rule pl-4 text-ink md:pl-6`}>{words.fee.items[row] ?? ""}</td>
+                <td className={cn(body, "pr-4 text-prose")}>{words.hire.items[row] ?? ""}</td>
+                <td className={cn(body, "border-l border-rule pl-4 text-ink md:pl-6")}>{words.fee.items[row] ?? ""}</td>
               </tr>
             ))}
           </tbody>
@@ -345,7 +350,7 @@ function FounderSection({ locale }: { locale: Locale }) {
           <figcaption className="mt-6 flex items-center gap-4">
             <img
               alt={`${reference.name}, ${reference.position}`}
-              className="size-14 object-cover grayscale"
+              className="size-14 object-cover"
               decoding="async"
               height={176}
               loading="lazy"
