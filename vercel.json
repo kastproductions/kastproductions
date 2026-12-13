@@ -8,7 +8,7 @@
     { "source": "/slack", "destination": "/", "permanent": true },
     { "source": "/eval-suite", "destination": "/", "permanent": true },
     { "source": "/work", "destination": "/", "permanent": true },
-    { "source": "/failed-payment-recovery", "destination": "/", "permanent": true },
+    { "source": "/failed-payment-recovery", "destination": "/saskaitu-apdorojimas", "permanent": true },
     { "source": "/content-publishing", "destination": "/", "permanent": true },
     { "source": "/social-scheduling", "destination": "/", "permanent": true },
     { "source": "/support-ticket-triage", "destination": "/", "permanent": true },
