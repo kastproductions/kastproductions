@@ -18,17 +18,7 @@
     { "source": "/privacy", "destination": "/en/privacy", "permanent": true },
     { "source": "/terms", "destination": "/en/terms", "permanent": true },
     { "source": "/imprint", "destination": "/en/imprint", "permanent": true },
-    { "source": "/og.png", "destination": "/opengraph-image", "permanent": true }
-  ],
-  "headers": [
-    {
-      "source": "/opengraph-image",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "image/png"
-        }
-      ]
-    }
+    { "source": "/og.png", "destination": "/unfurl.png", "permanent": true },
+    { "source": "/opengraph-image", "destination": "/unfurl.png", "permanent": true }
   ]
 }

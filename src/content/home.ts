@@ -136,7 +136,6 @@ export const home = localized({
     },
     price: {
       heading: "Kiek kainuoja",
-      rule: "Fiksuota mėnesio kaina nustatoma po bandymo, pagal tikrą darbų apimtį, ir visada mažesnė nei šios pozicijos kaštai jums. Be atrankos, apmokymo ir atostogų pavadavimo.",
       hire: {
         title: "Naujo darbuotojo kaštai",
         items: [
@@ -291,7 +290,6 @@ export const home = localized({
     },
     price: {
       heading: "What it costs",
-      rule: "One fixed monthly fee, set after the trial from the real volume, and always lower than what the role costs you. No recruiting, training or holiday cover.",
       hire: {
         title: "What a hire costs you",
         items: [

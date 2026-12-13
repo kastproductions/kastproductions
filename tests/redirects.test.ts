@@ -21,7 +21,8 @@ const config = JSON.parse(readFileSync(join(import.meta.dir, "..", "vercel.json"
   redirects: Redirect[];
 };
 
-/* The old offer's pages, the old English pages, and the old unfurl image. */
+/* The old offer's pages, the old English pages, and the two addresses the
+ * unfurl image used to have, which scrapers keep in their caches. */
 const retired = [
   "/custom",
   "/standing-agents",
@@ -41,12 +42,12 @@ const retired = [
   "/terms",
   "/imprint",
   "/og.png",
+  "/opengraph-image",
 ];
 
 /* The file the export serves for a path, or `undefined` where it has none.
- * A page is `<path>.html` (the root is `index.html`); a file the framework
- * writes without an extension, such as the unfurl image, is the path
- * itself. */
+ * A page is `<path>.html` (the root is `index.html`); a file with an
+ * extension of its own, such as the unfurl image, is the path itself. */
 function builtFile(path: string): string | undefined {
   const bare = path.split(/[?#]/)[0];
   const candidates =

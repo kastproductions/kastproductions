@@ -18,31 +18,39 @@ import {
   brand,
   defaultLocale,
   homeOf,
+  type Locale,
+  type Localized,
   openGraphLocale,
   type PageRecord,
   pageUrl,
 } from "@/content";
 
 /*
- * The unfurl image, named by the route that renders it.
+ * The unfurl image of a page's language, named by the route that renders it
+ * (`src/app/unfurl-card.tsx`): Lithuanian pages unfurl with `/unfurl.png`,
+ * English ones with `/en/unfurl.png`.
  *
- * The URL carries no cache-busting query, while the framework's own URL for
- * the same file does: `/opengraph-image?e07326629fdb9f68`. Slack, X and
- * Facebook key their unfurl caches on the image URL and hold it for months, so
- * a redrawn image under this URL keeps unfurling the old picture. Whoever
- * redesigns `src/app/opengraph-image.tsx` bumps the `v` in this path in the
- * same commit, and every scraper then fetches the new picture.
+ * The URL carries a version query. Slack, X and Facebook key their unfurl
+ * caches on the image URL and hold it for months, so a redrawn image under
+ * an unchanged URL keeps unfurling the old picture. Whoever redesigns the
+ * card bumps the `v` in the same commit, and every scraper then fetches the
+ * new picture; the static host ignores the query.
  *
- * The picture is the same on every page, and it states the home page's
- * heading, but its `alt` names the page being shared: a reader who hears the
- * card read out hears which page the link goes to.
+ * The picture is the same on every page of a language, and it states that
+ * language's home page heading, but its `alt` names the page being shared:
+ * a reader who hears the card read out hears which page the link goes to.
  */
-const openGraphImage = {
-  url: "/opengraph-image?v=6",
-  width: 1200,
-  height: 630,
-  type: "image/png",
-} as const;
+const unfurlPath: Localized<string> = { lt: "/unfurl.png", en: "/en/unfurl.png" };
+const unfurlVersion = 1;
+
+function openGraphImage(locale: Locale) {
+  return {
+    url: `${unfurlPath[locale]}?v=${unfurlVersion}`,
+    width: 1200,
+    height: 630,
+    type: "image/png",
+  } as const;
+}
 
 /* What we ask a crawler to do with a page we publish. */
 const indexedRobots = {
@@ -71,9 +79,10 @@ function headTitle(page: PageRecord): string {
  * twin, and `x-default`, which names the Lithuanian page for a searcher
  * whose language is neither (ADR-0009). Each twin states the same three, so
  * the pair names each other both ways, which is the only way a search engine
- * pairs them.
+ * pairs them. The page's head and its sitemap entry both state this, so a
+ * crawler reads one pairing from either.
  */
-function languages(page: PageRecord): Record<string, string> {
+export function languageAlternates(page: PageRecord): Record<string, string> {
   const own = pageUrl(page.path);
   const twin = pageUrl(page.twin);
   return {
@@ -99,10 +108,10 @@ export function pageMetadata(page: PageRecord): Metadata {
   return {
     title: { absolute: title },
     description: page.description,
-    alternates: { canonical: page.path, languages: languages(page) },
+    alternates: { canonical: page.path, languages: languageAlternates(page) },
     robots: indexedRobots,
     openGraph: {
-      images: [{ ...openGraphImage, alt: title }],
+      images: [{ ...openGraphImage(page.locale), alt: title }],
       type: "website",
       url: page.path,
       siteName: brand,

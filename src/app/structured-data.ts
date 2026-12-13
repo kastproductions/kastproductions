@@ -18,8 +18,11 @@ import {
   type Locale,
   location,
   type PageRecord,
+  localized,
   pageUrl,
   siteUrl,
+  termsPage,
+  work,
 } from "@/content";
 
 /* A question a page answers, in the words it prints. */
@@ -52,6 +55,7 @@ function nodeId(path: string, fragment: string): string {
 export const organizationId = nodeId("/", "organization");
 export const founderId = nodeId("/", "founder");
 export const websiteId = nodeId("/", "website");
+export const serviceId = nodeId("/", "service");
 
 /*
  * The logo a search engine may show beside the company. It has to be a raster
@@ -62,6 +66,9 @@ export const websiteId = nodeId("/", "website");
  *   rsvg-convert -w 512 -h 512 src/app/icon.svg -o public/logo.png
  */
 const logo = { path: "/logo.png", width: 512, height: 512 };
+
+/* Where the company works, and so where the one Service is offered. */
+const lithuania: GraphNode = { "@type": "Country", name: "Lithuania" };
 
 const organization = (locale: Locale): GraphNode => ({
   "@type": "Organization",
@@ -79,7 +86,7 @@ const organization = (locale: Locale): GraphNode => ({
     addressLocality: location.city,
     addressCountry: location.countryCode,
   },
-  areaServed: { "@type": "Country", name: "Lithuania" },
+  areaServed: lithuania,
   /* The mailbox people already write to. */
   contactPoint: {
     "@type": "ContactPoint",
@@ -129,6 +136,33 @@ const website = (locale: Locale): GraphNode => ({
   inLanguage: ["lt", "en"],
 });
 
+/* What the one Service is called, in the words of CONTEXT.md ("Finished
+ * work"). A machine reads it and no page prints it, so it is written here
+ * rather than in the content module. */
+const serviceName = localized({
+  lt: "Atliktas buhalterinis ir administracinis darbas",
+  en: "Finished back-office work",
+});
+
+/*
+ * The one thing the company sells (ADR-0008): the finished work, in
+ * Lithuania, for a monthly fee set after the trial. The kinds of work are
+ * its types, in the reader's language. There is no `offers`: the fee is set
+ * from the volume the trial shows, so any price here would be one no client
+ * is quoted. The terms page states how the service is sold.
+ */
+const service = (locale: Locale): GraphNode => ({
+  "@type": "Service",
+  "@id": serviceId,
+  name: serviceName[locale],
+  description: homeOf(locale).description,
+  url: pageUrl(homeOf(locale).path),
+  provider: { "@id": organizationId },
+  areaServed: lithuania,
+  serviceType: work.map((item) => item.name[locale]),
+  termsOfService: pageUrl(termsPage[locale].path),
+});
+
 /* The nodes that are true on every route, in the language a page is read
  * in. Each language's root layout renders these, and a page adds its own on
  * top rather than repeating them. */
@@ -136,6 +170,7 @@ export const siteNodes = (locale: Locale): GraphNode[] => [
   organization(locale),
   person(locale),
   website(locale),
+  service(locale),
 ];
 
 /*

@@ -26,6 +26,7 @@ import {
   homeOf,
   type Locale,
   localized,
+  priceRule,
   type WorkPage as WorkPageEntry,
   type WorkPageCopy,
   workListId,
@@ -58,8 +59,6 @@ const words = localized({
     waiting: "Laukia jūsų sprendimo",
     checkedBy: "Patikrino",
     price: "Kaina",
-    priceRule:
-      "Fiksuota mėnesio kaina nustatoma po bandymo, pagal tikrą darbų apimtį, ir visada mažesnė nei šios pozicijos kaštai jums. Be atrankos, apmokymo ir atostogų pavadavimo.",
     closing: "Išbandykite su savo dokumentais",
     closingNote: "Laiško juodraštis jau paruoštas: parašykite, kiek maždaug dokumentų susidaro per mėnesį ir kokią sistemą naudojate.",
   },
@@ -80,8 +79,6 @@ const words = localized({
     waiting: "Waiting for your decision",
     checkedBy: "Checked by",
     price: "The price",
-    priceRule:
-      "One fixed monthly fee, set after the trial from the real volume, and always lower than what the role costs you. No recruiting, training or holiday cover.",
     closing: "Try it on your own documents",
     closingNote: "The mail is drafted for you: say roughly how many documents it takes a month and which system you use.",
   },
@@ -252,7 +249,7 @@ export function WorkPage({ entry, locale }: { entry: WorkPageEntry; locale: Loca
         <Unit>
           <UnitHead title={labels.price} titleId="price-title" />
           <UnitBody>
-            <Prose>{labels.priceRule}</Prose>
+            <Prose>{priceRule[locale]}</Prose>
           </UnitBody>
         </Unit>
       </Band>

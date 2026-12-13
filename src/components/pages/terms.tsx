@@ -7,6 +7,7 @@ import {
   imprintPage,
   type Locale,
   localized,
+  priceRule,
   privacyPage,
   termsPage,
   trial,
@@ -71,11 +72,7 @@ const copy = localized<LegalCopy>({
         id: "fee",
         title: "Mėnesio kaina",
         body: [
-          <>
-            Fiksuota mėnesio kaina nustatoma po bandymo, pagal tikrą darbų apimtį, ir visada
-            mažesnė nei šios pozicijos kaštai jums. Be atrankos, apmokymo ir atostogų
-            pavadavimo.
-          </>,
+          <>{priceRule.lt}</>,
           <>Kaina ir sąskaitų išrašymo tvarka nurodomos užsakyme.</>,
         ],
       },
@@ -218,10 +215,7 @@ const copy = localized<LegalCopy>({
         id: "fee",
         title: "The monthly fee",
         body: [
-          <>
-            One fixed monthly fee, set after the trial from the real volume, and always lower
-            than what the role costs you. No recruiting, training or holiday cover.
-          </>,
+          <>{priceRule.en}</>,
           <>The order states the fee and how it is invoiced.</>,
         ],
       },

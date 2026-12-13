@@ -196,6 +196,14 @@ export const trial = localized({
   },
 });
 
+/* The price rule, as the spec fixes it (ADR-0008): how the fee is set, and
+ * no number. The home page, every work page and the terms print it, so it
+ * is written once here. */
+export const priceRule = localized({
+  lt: "Fiksuota mėnesio kaina nustatoma po bandymo, pagal tikrą darbų apimtį, ir visada mažesnė nei šios pozicijos kaštai jums. Be atrankos, apmokymo ir atostogų pavadavimo.",
+  en: "One fixed monthly fee, set after the trial from the real volume, and always lower than what the role costs you. No recruiting, training or holiday cover.",
+});
+
 /* The trial mail from a page in one language. A page that has a work of its
  * own passes that work's name as the subject. */
 export function trialHref(locale: Locale, subject: string = trial[locale].subject): string {

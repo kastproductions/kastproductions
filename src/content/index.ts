@@ -6,7 +6,8 @@
  *   locale.ts   the two languages, and `localized`, which type-checks a
  *               translation key for key
  *   site.ts     facts written once (brand, mailbox, founder, register entry,
- *               clients, references), the trial action and the chrome's words
+ *               clients, references), the trial action, the price rule
+ *               and the chrome's words
  *   records.ts  the page record, `twinPages` and `pageUrl`
  *   home.ts     the home page's record and words
  *   work.ts     the kinds of work, and the work pages' records

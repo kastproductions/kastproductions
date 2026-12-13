@@ -8,7 +8,7 @@
  */
 import { expect, test } from "bun:test";
 import { indexablePages, pageUrl } from "../src/content";
-import { readExport, tagTexts } from "./export";
+import { decodeEntities, indexableRoutes, readExport, tagTexts } from "./export";
 
 type Entry = { url: string; lastModified: string | undefined };
 
@@ -64,4 +64,38 @@ test("the sitemap states no changefreq and no priority", () => {
 test("the robots file states no Host directive", () => {
   /* Only Yandex reads it, and it names a host the canonical already names. */
   expect(readExport("robots.txt")).not.toMatch(/^Host:/im);
+});
+
+/* Every `hreflang` alternate in a block of markup, as language → URL, sorted
+ * so two lists compare whole. The sitemap writes `<xhtml:link>` and a page
+ * writes `<link>`, and a crawler reads both the same way. */
+function hreflangs(markup: string): [string, string][] {
+  return [...markup.matchAll(/<(?:xhtml:)?link\b[^>]*>/g)]
+    .map(([tag]) => tag)
+    .filter((tag) => /\srel="alternate"/.test(tag) && /\shreflang="/i.test(tag))
+    .map((tag): [string, string] => [
+      /\shreflang="([^"]*)"/i.exec(tag)?.[1] ?? "",
+      decodeEntities(/\shref="([^"]*)"/.exec(tag)?.[1] ?? ""),
+    ])
+    .toSorted();
+}
+
+test("every sitemap entry names the same language alternates its page does", () => {
+  const blocks = [...readExport("sitemap.xml").matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
+    ([, block]) => block,
+  );
+
+  for (const route of indexableRoutes) {
+    const block = blocks.find((candidate) => tagTexts(candidate, "loc")[0] === route.url);
+    if (block === undefined) throw new Error(`the sitemap has no entry for ${route.url}.`);
+
+    /* Two sources that pair the languages differently leave a crawler to
+     * choose between them. The page's head is checked against its twin in
+     * `languages.test.ts`; the sitemap has to say the same. */
+    const stated = hreflangs(block);
+    expect({ url: route.url, stated }).toEqual({
+      url: route.url,
+      stated: hreflangs(readExport(route.file)),
+    });
+  }
 });

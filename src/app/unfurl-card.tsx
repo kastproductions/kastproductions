@@ -1,20 +1,25 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { brand, contactEmail, home, homePage, location } from "@/content";
+import { brand, contactEmail, home, type Locale, location } from "@/content";
 
-export const dynamic = "force-static";
-export const alt = homePage.lt.title;
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
-
-/* The same sentence the Lithuanian home page leads with, so a link preview
- * and the page a reader lands on cannot say two different things. One image
- * serves both languages until each language gets its own (ticket 05 of
- * `.scratch/finished-work-site`). */
-const HEADLINE = home.lt.hero.heading;
-const NAME = brand;
-const LINE = `${location.city}, ${location.country.lt}`;
+/*
+ * The card a link to this site unfurls with, drawn once per language and
+ * written at build time to `out/unfurl.png` (Lithuanian) and
+ * `out/en/unfurl.png` (English) by the two route handlers in the language
+ * route groups. The card states the sentence that language's home page
+ * leads with, so a link preview and the page a reader lands on cannot say
+ * two different things, or say them in two languages.
+ *
+ * Why route handlers and not the `opengraph-image` file convention: inside
+ * a route group, Next.js appends a hash of the group's path to a metadata
+ * route (`/opengraph-image-35zfd1`), and each language's pages live in a
+ * route group (ADR-0009). A path with `.png` on the end is also served as an
+ * image by its extension on a static host, so `vercel.json` needs no
+ * `Content-Type` header for it. `pageMetadata` in `head-directives.ts` names
+ * the card of a page's language.
+ */
+const unfurlSize = { width: 1200, height: 630 };
 
 /*
  * The page's own tokens, read from globals.css at build time. A preview that
@@ -29,11 +34,11 @@ const declared = new Map(
 
 function token(name: string): string {
   const value = declared.get(name);
-  if (!value) throw new Error(`opengraph-image: globals.css declares no --${name} in :root`);
+  if (!value) throw new Error(`unfurl-card: globals.css declares no --${name} in :root`);
   const reference = value.match(/^var\(--([\w-]+)\)$/)?.[1];
   if (reference) return token(reference);
   if (!/^#[0-9a-f]{6}$/i.test(value)) {
-    throw new Error(`opengraph-image: --${name} is not a hex colour: ${value}`);
+    throw new Error(`unfurl-card: --${name} is not a hex colour: ${value}`);
   }
   return value;
 }
@@ -46,10 +51,10 @@ const SIGNAL = token("signal-foreground");
 
 /*
  * Satori reads TTF only. Google Fonts serves a static, subset TTF when the
- * request comes from a non-browser client, so each face is fetched once at
- * build time with just the glyphs this image uses. The faces and weights are
- * the page's own: Newsreader 500 for the headline, Schibsted Grotesk 700 for
- * the name and 500 for the line under them.
+ * request comes from a non-browser client, so each face is fetched at build
+ * time with just the glyphs the card of one language uses. The faces and
+ * weights are the page's own: Newsreader 500 for the headline, Schibsted
+ * Grotesk 700 for the name and 500 for the line under them.
  */
 async function loadFont(family: string, weight: number, text: string): Promise<ArrayBuffer> {
   const css = await fetch(
@@ -57,22 +62,27 @@ async function loadFont(family: string, weight: number, text: string): Promise<A
   ).then((response) => response.text());
   const url = css.match(/src: url\((.+?)\) format\('truetype'\)/)?.[1];
   if (!url) {
-    throw new Error(`opengraph-image: Google Fonts returned no TTF source for ${family} ${weight}`);
+    throw new Error(`unfurl-card: Google Fonts returned no TTF source for ${family} ${weight}`);
   }
   const response = await fetch(url);
   if (!response.ok) {
-    throw new Error(`opengraph-image: ${response.status} fetching ${family} ${weight}`);
+    throw new Error(`unfurl-card: ${response.status} fetching ${family} ${weight}`);
   }
   return response.arrayBuffer();
 }
 
-const [display, nameplate, label] = await Promise.all([
-  loadFont("Newsreader", 500, HEADLINE),
-  loadFont("Schibsted Grotesk", 700, NAME),
-  loadFont("Schibsted Grotesk", 500, `${LINE}${contactEmail}`),
-]);
+/* The card of one language: the brand, the home page's heading, and the
+ * city and the mailbox under a rule. */
+export async function unfurlCard(locale: Locale): Promise<ImageResponse> {
+  const headline = home[locale].hero.heading;
+  const line = `${location.city}, ${location.country[locale]}`;
 
-export default function Image() {
+  const [display, nameplate, label] = await Promise.all([
+    loadFont("Newsreader", 500, headline),
+    loadFont("Schibsted Grotesk", 700, brand),
+    loadFont("Schibsted Grotesk", 500, `${line}${contactEmail}`),
+  ]);
+
   return new ImageResponse(
     (
       <div
@@ -89,7 +99,7 @@ export default function Image() {
         }}
       >
         <div style={{ display: "flex", fontSize: 34, fontWeight: 700, letterSpacing: "-0.02em" }}>
-          {NAME}
+          {brand}
         </div>
         <div
           style={{
@@ -102,7 +112,7 @@ export default function Image() {
             maxWidth: 960,
           }}
         >
-          {HEADLINE}
+          {headline}
         </div>
         <div
           style={{
@@ -115,13 +125,13 @@ export default function Image() {
             color: FAINT,
           }}
         >
-          <span>{LINE}</span>
+          <span>{line}</span>
           <span style={{ color: SIGNAL }}>{contactEmail}</span>
         </div>
       </div>
     ),
     {
-      ...size,
+      ...unfurlSize,
       fonts: [
         { name: "Newsreader", data: display, weight: 500, style: "normal" },
         { name: "Schibsted Grotesk", data: nameplate, weight: 700, style: "normal" },

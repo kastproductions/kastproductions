@@ -5,8 +5,8 @@
  * that page states about itself.
  *
  * Every line below the heading comes from the page records, in both
- * languages, which is the same list the sitemap walks and the same list carrying the metadata that asks a
- * crawler to index a page. A page added to `indexablePages` is therefore
+ * languages, which is the same list the sitemap walks and the same list
+ * carrying the metadata that asks a crawler to index a page. A page added to `indexablePages` is therefore
  * listed here in that one edit, and a page we do not ask anyone to index is
  * absent from both files without a second rule saying so.
  *
@@ -14,9 +14,9 @@
  * its body to a file named after the route, so this one emits `out/llms.txt`.
  * The extension is the whole of the content type on a static host: the
  * `Content-Type` below serves `next dev` and `next start`, and the file the
- * export writes is served as text because it ends in `.txt`. That is why
- * `vercel.json` needs no header for it, while `/opengraph-image`, which the
- * framework writes with no extension at all, does.
+ * export writes is served as text because it ends in `.txt`, so
+ * `vercel.json` needs no header for it. The unfurl cards follow the same
+ * rule (`src/app/unfurl-card.tsx`).
  */
 import { brand, homePage, indexablePages, type Locale, pageUrl } from "@/content";
 

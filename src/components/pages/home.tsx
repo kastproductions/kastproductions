@@ -33,6 +33,7 @@ import {
   home,
   homePage,
   type Locale,
+  priceRule,
   privacyPage,
   references,
   trial,
@@ -269,7 +270,7 @@ function PriceBand({ locale }: { locale: Locale }) {
       <Unit>
         <UnitHead title={words.heading} titleId="price-title" />
         <UnitBody>
-          <Prose>{words.rule}</Prose>
+          <Prose>{priceRule[locale]}</Prose>
           <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-10">
             {[words.hire, words.fee].map((column, index) => (
               <div key={column.title}>
