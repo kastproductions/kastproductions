@@ -1,149 +1,61 @@
 # KastProductions
 
-KastProductions builds standing agents. A reader meets two kinds of agent on the page: the one we build for a client, and the ones we run ourselves. This glossary fixes the words, so no sentence leaves a reader guessing which kind it means.
+KastProductions delivers finished back-office work to Lithuanian companies. An AI agent does most of the work, and the founder checks every result and answers for it. This glossary fixes the words the site, the code and the outreach use, so no sentence leaves a reader guessing what is sold.
 
 ## The offer
 
-**Software factory on demand**:
-The company's promise, covering everything KastProductions sells. It is not the name of a product.
-_Avoid_: factory model, AI factory
+**Finished work**:
+What a client buys: the output of one kind of back-office work, done, checked and handed back every month. It is never software, a licence or an agent the client runs.
+_Avoid_: solution, automation, AI tool, software, platform, agent development
 
-**AI agent development**:
-The buyer's name for the work we sell: building a standing agent and deploying it into that buyer's own systems. It is software factory on demand named from outside; through the custom door it is custom AI agent development.
-_Avoid_: AI development services, agentic AI, AI automation agency
+**Work**:
+One kind of back-office work a company pays a person to do today, named the way that company names the role: bookkeeping, invoices, payroll, order administration, financial reporting, KYC/AML checks, and the rest. Each one passes the **fit test**.
+_Avoid_: job (the old site's word), use case, service, vertical, task
 
-**Standing agent**:
-An agent we build for a client. It runs unattended in the client's systems until someone turns it off. One standing agent is one deployment, addressed by one name.
-_Avoid_: bot, assistant, AI employee
+**Fit test**:
+The four conditions a piece of **work** must meet before we take it: a person is paid to do it today, it repeats every month, a mistake in it is expensive, and an agent can do most of it while a person checks and signs.
+_Avoid_: criteria, qualification, scorecard
 
-**Product**:
-One thing we sell, named by the outcome it delivers. A product name never comes out of somebody else's repository.
-_Avoid_: solution, package, offering, app, template
+**Agent**:
+The AI that does most of a client's **work**. It is the means, never what is sold, and it never acts on its own outside the client company.
+_Avoid_: bot, AI employee, robot, assistant, standing agent
 
-**Ready-made**:
-The door for a client who takes a standing agent we have already built. We adapt it to that client's workflow and deploy it into that client's own accounts.
-_Avoid_: template, boilerplate, SaaS, our platform
+**Checker**:
+The person who checks every result before it goes back to the client, and answers for it. Today that is the founder, Karolis Stulgys.
+_Avoid_: reviewer, QA, human in the loop, operator
 
-**Custom**:
-The door for a client whose work matches nothing we have built. We take the workflow first and shape the standing agent around it.
-_Avoid_: bespoke, enterprise, one-off
+**Signatory**:
+The person at the client who keeps a sign-off the law or the client's own rules put on a person: the tax specialist on a return, the compliance officer on a KYC decision, the lawyer on a contract. The agent prepares, the **checker** checks, and the signatory signs.
+_Avoid_: approver, admin, owner
 
-**Catalogue**:
-The list of ready-made products. It holds only a product that runs today. A job we have not built yet belongs to the custom door.
-_Avoid_: marketplace, store, library, gallery
+**Monthly fee**:
+The one fixed price a client pays each month for one kind of **work**. It is set after the **trial**, from the volume the trial showed, and it is lower than what the role costs the client.
+_Avoid_: subscription, plan, package, retainer, licence
 
-**Job**:
-A piece of work a company wants taken off its team, named the way that company would name it and by the systems it touches. It is never one piece of work a standing agent does: that is a session.
-_Avoid_: use case, service, vertical
+**Role cost**:
+What the client pays for a person in the role today: gross salary, the employer's contributions, recruiting, training and cover for holidays and sick days. The **monthly fee** is measured against it.
+_Avoid_: savings, ROI, headcount cost
 
-**Brief**:
-The client's issue stating the problem, the acceptance criteria and the constraints. It is the unit we price.
-_Avoid_: requirement, ticket, story, scope document
+**Trial**:
+Two weeks of the **work** done on the client's real documents before any fee. If the result is not good enough, the client pays nothing.
+_Avoid_: pilot, demo, proof of concept, free tier
 
-**Prerequisite**:
-What a client must already own before a product can work: an account, a workspace, a repository, a paid subscription to somebody else's tool. We print the prerequisites next to the price.
-_Avoid_: requirements, dependencies, setup, onboarding
+**Hand-back**:
+What the client receives at the end of each cycle: the finished entries, files and drafts, a list of what was checked, and the items that wait for the client's decision.
+_Avoid_: report, deliverable, output
 
-**Lead time**:
-The working days from a signed order to the agent answering in the client's own channel. We print it next to the price.
-_Avoid_: turnaround, ETA, delivery date, one click
+## Where the work runs
 
-## Products
+**EU data residency**:
+The promise that a client's documents never leave the European Union: the **agent** runs on servers in the EU, and the model behind it (Claude) is reached through the AWS Bedrock EU region.
+_Avoid_: GDPR compliant (a claim we cannot certify), sovereign cloud
 
-**Issue to pull request**:
-The product where a standing agent takes an issue from the client's tracker, works it through its stations, and opens a draft pull request for a named person to sign.
-_Avoid_: software factory, Foreman, the factory
+**Client infrastructure**:
+The option to run the **agent** on servers the client owns, for a client whose rules forbid any outside processor.
+_Avoid_: on-premise, self-hosted, private cloud
 
-## What we build
+## The outreach
 
-**Channel**:
-The place a standing agent is reachable, which is a place the client's team already works. A person addresses the agent there by name.
-_Avoid_: integration, interface, front end, chat bot
-
-**Session**:
-One piece of work a standing agent does, from the message that starts it to the answer that ends it.
-_Avoid_: run (a run is one feature on a backlog), conversation, thread, job
-
-**Subagent**:
-An agent that a standing agent delegates one piece of work to. It starts with no context of its own and hands back a result.
-_Avoid_: worker, child agent, tool
-
-**Authority**:
-What a standing agent may do on its own. Every product states one of three: it reads and reports, it acts behind an approval gate, or it runs one whole function of the company through its subagents. Authority is a line inside a product, and never a ladder a client climbs.
-_Avoid_: tier, level, plan, package, Reporter, Operator, Department
-
-**Approval gate**:
-The point where a standing agent stops and waits for a named person before it acts.
-_Avoid_: human in the loop, confirmation step, guardrail
-
-**Outward action**:
-An action that reaches someone outside the client company: a sent email, a published page, a posted message, a payment. Only a named person at the client approves one.
-_Avoid_: customer-facing action, external action, destructive action
-
-**Spend cap**:
-The agreed ceiling on model cost for one session. A session that reaches it stops and asks a person, or stops and reports when there is nobody to ask.
-_Avoid_: budget, quota, limit, guardrail
-
-**Eval suite**:
-The written definition of correct for one standing agent. It runs on every change to that agent.
-_Avoid_: tests, benchmarks, QA
-
-**Sandbox**:
-The execution environment where a station reads a repository, runs commands and pushes a branch. The client provisions it from a sandbox provider, and it is a prerequisite we print.
-_Avoid_: container, VM, environment, our infrastructure
-
-**Demo instance**:
-The one deployment we host in our own account, to show a standing agent on a call. It is never what a client buys.
-_Avoid_: trial, sandbox, free tier, pilot
-
-## Working a backlog
-
-**Run**:
-One feature, from approved brief to a draft pull request that a named person signs.
-_Avoid_: task, ticket, sprint, engagement
-
-**Station**:
-One step of a run, worked by a subagent that does that step and nothing else. A run has four: triage, plan, implement and review.
-_Avoid_: stage, phase, pipeline
-
-**Review station**:
-The last station of a run. It judges the whole diff against the brief and reports evidence for each verdict. It never signs a merge.
-_Avoid_: reviewer (that is a person), QA, checker
-
-**Reviewer**:
-The named person who reads the whole diff and signs the merge. Managed, that is our engineer. Self-run, that is the client's.
-_Avoid_: our team, the reviewers, QA
-
-**Run record**:
-The full log of one run: every tool call, test result, review comment and decision.
-_Avoid_: audit log, transcript, report
-
-**Coding agent**:
-An agent that takes one run and stops.
-_Avoid_: bot, the AI
-
-## Ways to buy
-
-**Self-run**:
-The client runs the standing agent. We build it, deploy it into the client's own accounts and hand over the keys.
-
-**Managed**:
-We run the standing agent on the client's work. Our coding agents take the runs, and our reviewer signs every merge.
-
-**Build**:
-The fixed-price work of building one standing agent and deploying it into the client's own accounts.
-
-**Operate**:
-The monthly work of keeping one standing agent correct and current after it is live.
-
-**Sprint**:
-One brief, managed, two weeks, one fixed price.
-
-**Embedded**:
-Our coding agents and one of our engineers on the client's backlog, month to month.
-
-## The stack
-
-**Flue**:
-The agent harness framework we build every standing agent on. The Astro organisation publishes it under Apache-2.0. We name it on the page and link it.
-_Avoid_: our platform, our framework, our engine
+**Lead**:
+A company that has a vacancy open today for **work** that passes the **fit test**. The outreach email names the vacancy and offers the **finished work** in its place.
+_Avoid_: prospect, target, account

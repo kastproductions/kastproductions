@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-The record of what the KastProductions site sells, to whom, and what it must never claim. An agent wrote it on 2026-11-19 from the repository and the site rewrite spec (`.scratch/site-rewrite/spec.md`). The owner confirmed it on 2026-12-02, the buyer and the reading context included.
+The record of what the KastProductions site sells, to whom, and what it must never claim. Rewritten on 2026-12-13 from the outreach in `kstulgys/lt-ai-jobs-leads` (`scripts/emails.py`), after the owner chose the new offer, the languages, the price rule and the look (ADR-0008, ADR-0009, ADR-0010).
 
 ## Platform
 
@@ -10,52 +10,51 @@ web
 
 ## Users
 
-The buyer is a person at a company who wants work taken off their team: a founder, a head of engineering, an operations or finance lead. They come to the site from a search for "AI agent development company", from a link a peer shared in Slack or on LinkedIn, or from the founder's own network. They read on a laptop at work or on a phone between meetings. Their job on the site is to decide, in a few minutes, whether this company can build an agent for their work, what it costs, and who answers for it.
+The buyer is a person at a Lithuanian company who is about to hire, or has just failed to hire, someone for back-office work: a CEO or owner of a small or mid-size company, a finance director or chief accountant, an operations or HR lead, a compliance lead at a fintech. Most arrive from an outreach email that names their own open vacancy, so they already know the pitch in one paragraph; the site has to make it believable. Others come from a search in Lithuanian ("buhalterinės apskaitos paslaugos", "sąskaitų apdorojimas", "darbo užmokesčio skaičiavimas") or from a peer. They read on a laptop at work or on a phone between meetings. Their job on the site is to decide, in a few minutes, whether the work will be done right, who answers for it, where their documents go, and what it costs compared with the hire.
 
-A second reader is a buyer who wants coding agents to work on their repository without owning an agent. The `/backlog` page serves them.
+A second reader is the English-speaking finance team at a Vilnius fintech or shared-service centre. The `/en` twin serves them.
 
 Crawlers, unfurl scrapers and answer engines are readers too. What they read from the built export is tested (ADR-0001).
 
 ## Product Purpose
 
-KastProductions is a software agency in Vilnius, Lithuania, run by one founder. It builds one standing agent for one company, deploys it into that company's own accounts, and keeps it correct after it is live. The site exists to make a buyer write a brief. Success is a brief in the mailbox from a buyer who already knows what comes back: a spec and a fixed price within one working day.
+KastProductions is run by one founder in Vilnius, Lithuania. It delivers finished back-office work: an AI agent does most of it, the founder checks every result and answers for it, and the client pays one fixed monthly fee lower than the cost of the role. The site exists to make a buyer start the free two-week trial. Success is an email in the mailbox from a company that wants the trial on its real documents.
 
 ## Positioning
 
-The agent runs in the client's own accounts, with the client's keys, and the code belongs to the client. A named person at the client approves every outward action. A written definition of correct (the eval suite) runs on every change. The founder puts his name on the work and on every merge.
+The client buys the finished work, not software: nothing to install, learn or run. A named person checks every result and answers for it. The fee is fixed and lower than a hire, with no recruiting, training or holiday cover. The first two weeks run on the client's real documents, and a result that is not good enough costs nothing. Documents stay in the EU, or on the client's own servers.
 
 ## Operating Context
 
-A buyer takes a ready-made agent (issue to pull request) or has one built for their own work (custom). A build has a build price and a monthly price. The agent lives in the chat channels the team already uses, and systems such as GitHub, Stripe or Shopify can wake it. Calls to action are mailto links. There is no booking tool, and `bookingUrl` stays empty.
+The work the site names: bookkeeping (source documents, purchase and sales invoices, bank reconciliation, monthly VAT and i.SAF), invoices (accounts payable and receivable, matching to orders, chasing overdue payments), payroll (pay, timesheets, holiday pay, Sodra and VMI filings), order administration, financial reporting (month-end pack, variances, consolidation prep), KYC/AML first-pass checks, credit control and collections, insurance claims intake, HR administration, public procurement documents and customs declarations. Calls to action are mailto links. There is no booking tool, and `bookingUrl` stays empty.
 
 ## Capabilities and Constraints
 
-- The site is a Next.js 16 static export with Tailwind CSS v4 and shadcn/ui (ADR-0005). `bun run test` builds the site and tests the export.
-- `src/app/content.ts` is the one source of every fact and of every word that more than one page prints (ADR-0004).
-- Shipped copy is British English, in plain buyer language. The page says "agent". The internal terms in `CONTEXT.md` ("door", "standing agent", "station", "authority") stay off headings and calls to action.
-- Every existing URL keeps working with the same canonical.
+- The site is a Next.js 16 static export with Tailwind CSS v4 and shadcn/ui. `bun run test` builds the site and tests the export.
+- The content module is the one source of every fact and of every word more than one page prints, in both languages (ADR-0004, ADR-0009).
+- Lithuanian at `/`, English at `/en`, every page in both (ADR-0009). Lithuanian copy is natural business Lithuanian, the register of the outreach email; English copy is British English.
+- Every URL the old site served keeps working through a permanent redirect (ADR-0008).
 
 ## Brand Commitments
 
-- The name is KastProductions, written as one word. The legal name is in `company` in `content.ts`.
-- The design is Signed off (ADR-0007): a white page, ink, and one signature blue for the places a person acts. Light only, and no drawn pictures: where a page needs one, it shows what the agent makes, labelled as an example. `DESIGN.md` records the system.
-- Other people's names belong to them. Flue is named in text with a link, never as a logo.
+- The name is KastProductions, written as one word. The legal name is in `company` in the content module.
+- The design is Checked (ADR-0010). `DESIGN.md` records the system.
+- Other people's names belong to them. Claude and AWS are named in text where data residency is explained, never as logos.
 
 ## Evidence on Hand
 
-- 17 client companies the founder shipped for, in `clients` in `content.ts`.
-- 6 references with portraits, in `references` in `content.ts`, quoted as written.
-- The prices, in `content.ts`.
-- The channel lists, which are the channels Flue verifies.
+- 17 companies the founder built software for, and 6 references about him, quoted as written. They show who does the work; they are not clients of this offer and the page must not say they are.
+- The fit test and the list of work, from the lead pipeline.
+- The data residency facts: EU servers, Claude through the AWS Bedrock EU region, client infrastructure on request.
 
-There is no case study, metric, press mention or named client for any agent we have built. The agent console, the example spec, the run record and the work table are synthetic and carry a visible "Example" label. Do not invent a figure, a testimonial or a case study, and do not put an invented number in a slot that reads as a statistic. See "Claims" in `README.md`.
+There is no client, case study, metric or testimonial for this offer yet. Every example of a hand-back is synthetic and carries a visible "Example" label. Do not invent a figure, a client, a saving or a testimonial, and do not put an invented number in a slot that reads as a statistic.
 
 ## Product Principles
 
-1. **A real person answers.** Every promise points to a named person: the approver at the client, the engineer who owns the agent, the founder who signs.
-2. **State only what a reader can check.** Facts come from `content.ts`; examples say they are examples.
-3. **The buyer's words, not ours.** A buyer must not have to learn a term before the argument makes sense.
-4. **One offer at a time.** The home page sells the agent. Work on a backlog has its own page.
+1. **A real person answers.** Every result is checked by a named person, and the page says who.
+2. **State only what a reader can check.** Facts come from the content module; examples say they are examples.
+3. **The buyer's words.** Name the work the way the vacancy names it. Never make the buyer learn "agent" vocabulary to follow the argument.
+4. **One offer.** Finished work for a monthly fee, started with a free trial. Nothing else is sold on the site.
 
 ## Accessibility & Inclusion
 
