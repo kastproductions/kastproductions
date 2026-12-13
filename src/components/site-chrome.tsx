@@ -137,7 +137,7 @@ export function SiteHeader({ page }: Chrome) {
 
         <div className="ml-auto inline-flex shrink-0 items-center md:ml-0">
           <a
-            className={cn(buttonVariants({ size: "sm" }), "max-md:px-3 max-[22.5rem]:hidden")}
+            className={cn(buttonVariants({ size: "sm" }), "max-md:px-3 max-[28rem]:hidden")}
             href={trialHref(locale)}
           >
             {trial[locale].ctaShort}
