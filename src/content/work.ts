@@ -26,21 +26,21 @@ export const work: Work[] = [
   {
     name: localized({ lt: "Buhalterinė apskaita", en: "Bookkeeping" }),
     summary: localized({
-      lt: "suveda pirminius dokumentus, registruoja pirkimo ir pardavimo sąskaitas, suderina banko išrašus, parengia mėnesio PVM deklaraciją ir i.SAF rinkmeną",
+      lt: "suveda pirminius dokumentus, registruoja pirkimo ir pardavimo sąskaitas faktūras, suderina banko išrašus, parengia mėnesio PVM deklaraciją ir i.SAF rinkmeną",
       en: "enters source documents, posts purchase and sales invoices, reconciles the bank, prepares the monthly VAT return and i.SAF file",
     }),
   },
   {
     name: localized({ lt: "Sąskaitų apdorojimas", en: "Invoice processing" }),
     summary: localized({
-      lt: "nuskaito gaunamas sąskaitas, sutikrina jas su užsakymais, užregistruoja ir primena apie vėluojančius mokėjimus",
+      lt: "nuskaito gaunamas sąskaitas, sutikrina jas su užsakymais, užregistruoja ir primena apie pradelstus mokėjimus",
       en: "reads incoming invoices, matches them to orders, posts them and chases overdue payments",
     }),
   },
   {
     name: localized({ lt: "Darbo užmokestis", en: "Payroll" }),
     summary: localized({
-      lt: "apskaičiuoja darbo užmokestį ir atostoginius, tvarko darbo laiko žiniaraščius, parengia „Sodros“ ir VMI deklaracijas",
+      lt: "apskaičiuoja darbo užmokestį ir atostoginius, tvarko darbo laiko žiniaraščius, parengia pranešimus „Sodrai“ ir deklaracijas VMI",
       en: "calculates pay, timesheets and holiday pay, and prepares the Sodra and VMI filings",
     }),
   },
@@ -61,7 +61,7 @@ export const work: Work[] = [
   {
     name: localized({ lt: "KYC ir AML patikros", en: "KYC/AML checks" }),
     summary: localized({
-      lt: "atlieka pirminę KYC bylų peržiūrą, sankcijų ir PEP patikras, peržiūri įspėjimus dėl operacijų; galutinį sprendimą priima jūsų atitikties pareigūnas",
+      lt: "atlieka pirminę KYC bylų peržiūrą, sankcijų ir PEP patikras, peržiūri operacijų stebėsenos įspėjimus; galutinį sprendimą priima jūsų atitikties pareigūnas",
       en: "reviews KYC files first, screens for sanctions and PEPs, and reviews transaction alerts; the final call stays with your compliance officer",
     }),
   },
@@ -82,7 +82,7 @@ export const work: Work[] = [
   {
     name: localized({ lt: "Personalo administravimas", en: "HR administration" }),
     summary: localized({
-      lt: "rengia darbo sutartis, įsakymus ir „Sodros“ pranešimus, tvarko darbo laiko žiniaraščius ir atostogų apskaitą",
+      lt: "rengia darbo sutartis, įsakymus ir pranešimus „Sodrai“, tvarko darbo laiko žiniaraščius ir atostogų apskaitą",
       en: "drafts employment contracts, orders and Sodra notifications, and keeps the timesheets and leave records",
     }),
   },
@@ -158,7 +158,7 @@ export const workPageList: WorkPage[] = [
         title: "Buhalterinės apskaitos paslaugos su AI",
         name: "Buhalterinė apskaita",
         description:
-          "Pirminiai dokumentai, pirkimo ir pardavimo sąskaitos, banko suderinimas, PVM deklaracija ir i.SAF. Atlieka AI agentas, tikrina žmogus. Dvi savaitės nemokamai.",
+          "Pirminiai dokumentai, sąskaitos faktūros, banko išrašų suderinimas, PVM deklaracija ir i.SAF. Atlieka AI agentas, tikrina žmogus. Dvi savaitės nemokamai.",
         date: "2026-12-13",
       },
       en: {
@@ -173,48 +173,48 @@ export const workPageList: WorkPage[] = [
     copy: localized<WorkPageCopy>({
       lt: {
         heading: "Buhalterinė apskaita, atlikta ir patikrinta kiekvieną mėnesį.",
-        lede: "AI agentas suveda pirminius dokumentus, registruoja pirkimo ir pardavimo sąskaitas, suderina banko išrašus ir parengia PVM deklaraciją bei i.SAF rinkmeną. Kiekvieną rezultatą patikrinu aš, o deklaraciją pateikia jūsų atsakingas asmuo.",
+        lede: "AI agentas suveda pirminius dokumentus, registruoja pirkimo ir pardavimo sąskaitas faktūras, suderina banko išrašus ir parengia PVM deklaraciją bei i.SAF rinkmeną. Kiekvieną rezultatą patikrinu aš, o deklaraciją pateikia jūsų atsakingas asmuo.",
         send: [
-          "Pirkimo ir pardavimo sąskaitas: PDF, nuotraukas ar e. sąskaitas, kaip jas gaunate dabar",
+          "Pirkimo ir pardavimo sąskaitas faktūras: PDF failus, nuotraukas ar e. sąskaitas, kaip jas gaunate dabar",
           "Mėnesio banko išrašus",
-          "Kitus pirminius dokumentus: kasos čekius, avanso apyskaitas, sutartis, jei jos keičia įrašus",
+          "Kitus pirminius dokumentus: kasos čekius, avanso apyskaitas, sutartis, jei jos turi įtakos apskaitos įrašams",
           "Prieigą prie apskaitos sistemos, kurią jau naudojate",
         ],
         steps: [
           {
             title: "Surenka dokumentus",
-            body: "Agentas paima mėnesio dokumentus iš sutartos pašto dėžutės ar aplanko ir patikrina, ar nė vieno netrūksta ir nė vienas nepasikartoja.",
+            body: "Agentas paima mėnesio dokumentus iš sutartos el. pašto dėžutės ar aplanko ir patikrina, ar nė vieno netrūksta ir ar nėra pasikartojančių.",
           },
           {
             title: "Nuskaito ir suveda",
-            body: "Iš kiekvieno dokumento nuskaito tiekėją ar pirkėją, datą, sumas, PVM tarifą ir kodą ir suveda įrašą į jūsų apskaitos sistemą pagal jūsų sąskaitų planą.",
+            body: "Iš kiekvieno dokumento nuskaito tiekėjo ar pirkėjo duomenis, datą, sumas, PVM tarifą ir kodą, tada suveda įrašą į jūsų apskaitos sistemą pagal jūsų sąskaitų planą.",
           },
           {
-            title: "Suderina banką",
-            body: "Kiekvieną banko operaciją susieja su sąskaita ar kitu dokumentu. Operacijos be dokumento lieka atskirame sąraše.",
+            title: "Suderina banko išrašus",
+            body: "Kiekvieną banko operaciją susieja su sąskaita ar kitu dokumentu. Operacijos, kurioms dokumento nėra, surašomos į atskirą sąrašą.",
           },
           {
             title: "Parengia PVM deklaraciją ir i.SAF",
-            body: "Iš užregistruotų sąskaitų parengia mėnesio PVM deklaracijos (FR0600) juodraštį ir i.SAF rinkmeną ir sutikrina jas tarpusavyje.",
+            body: "Iš užregistruotų sąskaitų parengia mėnesio PVM deklaracijos (FR0600) juodraštį bei i.SAF rinkmeną ir jas tarpusavyje sutikrina.",
           },
           {
             title: "Perduoda patikrinti",
-            body: "Viską, ką padarė, agentas perduoda man kartu su sąrašu, kas neaišku. Aš patikrinu ir grąžinu jums.",
+            body: "Atliktą darbą agentas perduoda man kartu su neaiškių vietų sąrašu. Patikrinu ir grąžinu jums.",
           },
         ],
         checks: [
           "Ar kiekvienas įrašas atitinka dokumentą: sumos, datos, PVM tarifas ir kodas",
           "Ar nė viena sąskaita neužregistruota du kartus",
           "Ar banko likutis mėnesio pabaigoje sutampa su apskaitos likučiu",
-          "Ar PVM deklaracijos sumos sutampa su i.SAF rinkmena ir registrais",
+          "Ar PVM deklaracijos sumos sutampa su i.SAF rinkmena ir apskaitos registrais",
         ],
         stops: [
-          "Dokumentas neaiškus arba jo trūksta: agentas neatspėja, o klausia jūsų",
-          "Operacijai reikia sprendimo, kurio nėra jūsų taisyklėse, pavyzdžiui, kaip apskaityti naujos rūšies išlaidas",
+          "Dokumentas neaiškus arba jo trūksta: agentas klausia jūsų",
+          "Operacijai reikia sprendimo, kurio jūsų taisyklės nenumato, pavyzdžiui, kaip apskaityti naujos rūšies išlaidas",
           "Įrašas keistų jau uždarytą laikotarpį",
         ],
         signatory:
-          "Jūsų vyriausiasis buhalteris ar mokesčių specialistas. Jis patvirtina PVM deklaraciją ir i.SAF rinkmeną ir pateikia jas VMI.",
+          "Jūsų vyriausiasis buhalteris arba mokesčių specialistas: jis patvirtina PVM deklaraciją bei i.SAF rinkmeną ir pateikia jas VMI.",
         example: {
           title: "Lapkričio apskaita",
           done: [
@@ -224,7 +224,7 @@ export const workPageList: WorkPage[] = [
             "i.SAF rinkmena parengta ir sutikrinta su deklaracija",
           ],
           waiting: [
-            "Mokėjimas tiekėjui, kurio sąskaitos negavome",
+            "Mokėjimas tiekėjui, kurio sąskaita dar negauta",
             "Nauja programinės įrangos licencija: sąnaudos ar nematerialusis turtas?",
           ],
         },
@@ -267,7 +267,7 @@ export const workPageList: WorkPage[] = [
           "The VAT return’s totals against the i.SAF file and the ledgers",
         ],
         stops: [
-          "A document is unclear or missing: the agent does not guess, it asks you",
+          "A document is unclear or missing: the agent asks you",
           "A transaction needs a decision your rules do not cover, such as how to treat a new kind of expense",
           "An entry would change a period that is already closed",
         ],
@@ -297,7 +297,7 @@ export const workPageList: WorkPage[] = [
         title: "Sąskaitų apdorojimo paslauga su AI",
         name: "Sąskaitų apdorojimas",
         description:
-          "Gaunamos sąskaitos nuskaitomos, sutikrinamos su užsakymais ir užregistruojamos, o apie vėluojančius mokėjimus primenama. Kiekvieną rezultatą patikrina žmogus.",
+          "Gaunamos sąskaitos nuskaitomos, sutikrinamos su užsakymais ir užregistruojamos, o apie pradelstus mokėjimus primenama. Kiekvieną rezultatą patikrina žmogus.",
         date: "2026-12-13",
       },
       en: {
@@ -312,22 +312,22 @@ export const workPageList: WorkPage[] = [
     copy: localized<WorkPageCopy>({
       lt: {
         heading: "Sąskaitos nuskaitytos, sutikrintos ir užregistruotos.",
-        lede: "AI agentas nuskaito gaunamas sąskaitas, sutikrina jas su užsakymais, užregistruoja jūsų sistemoje ir primena klientams apie vėluojančius mokėjimus. Kiekvieną rezultatą patikrinu aš, o mokėjimus tvirtinate jūs.",
+        lede: "AI agentas nuskaito gaunamas sąskaitas, sutikrina jas su užsakymais, užregistruoja jūsų sistemoje ir primena klientams apie pradelstus mokėjimus. Kiekvieną rezultatą patikrinu aš, o mokėjimus tvirtinate jūs.",
         send: [
-          "Gaunamas sąskaitas: pašto dėžutę ar aplanką, į kurį jos ateina",
+          "Gaunamas sąskaitas: el. pašto dėžutę ar aplanką, į kurį jos patenka",
           "Užsakymus ir, jei juos turite, prekių gavimo dokumentus",
-          "Pardavimo sąskaitų ir apmokėjimų sąrašą, iš kurio matyti, kas vėluoja",
+          "Pardavimo sąskaitų ir apmokėjimų sąrašą, iš kurio matyti, kurios sąskaitos pradelstos",
           "Priminimų tvarką: kada, kam ir kokiu tonu rašyti",
           "Prieigą prie sistemos, kurią jau naudojate",
         ],
         steps: [
           {
             title: "Nuskaito sąskaitą",
-            body: "Agentas nuskaito tiekėją, sąskaitos numerį, datą, eilutes, sumas ir PVM, nesvarbu, ar sąskaita atėjo kaip PDF, nuotrauka ar e. sąskaita.",
+            body: "Agentas nuskaito sąskaitos duomenis: tiekėją, numerį, datą, eilutes, sumas ir PVM. Nesvarbu, ar sąskaita gauta PDF failu, nuotrauka ar kaip e. sąskaita.",
           },
           {
             title: "Sutikrina su užsakymu",
-            body: "Sąskaitą sulygina su užsakymu ir, jei yra, su prekių gavimo dokumentu: kiekiai, kainos ir sąlygos turi sutapti.",
+            body: "Sąskaitą sutikrina su užsakymu ir, jei yra, su prekių gavimo dokumentu: kiekiai, kainos ir sąlygos turi sutapti.",
           },
           {
             title: "Patikrina, ar nėra dublikatų",
@@ -335,15 +335,15 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Užregistruoja",
-            body: "Sutampančią sąskaitą užregistruoja jūsų sistemoje su teisinga sąskaita ir PVM kodu ir pažymi apmokėjimo terminą.",
+            body: "Su užsakymu sutampančią sąskaitą užregistruoja jūsų sistemoje, priskiria tinkamai apskaitos sąskaitai ir PVM kodui ir nurodo apmokėjimo terminą.",
           },
           {
-            title: "Primena apie vėlavimus",
-            body: "Pagal jūsų tvarką parengia priminimus klientams, kurių mokėjimai vėluoja, ir seka, kas sumokėjo.",
+            title: "Primena apie pradelstus mokėjimus",
+            body: "Pagal jūsų nustatytą tvarką parengia priminimus klientams, kurių mokėjimai vėluoja, ir stebi, kas jau sumokėjo.",
           },
           {
             title: "Perduoda patikrinti",
-            body: "Viską perduoda man kartu su neatitikimų sąrašu. Aš patikrinu ir grąžinu jums.",
+            body: "Viską perduoda man kartu su neatitikimų sąrašu. Patikrinu ir grąžinu jums.",
           },
         ],
         checks: [
@@ -355,21 +355,21 @@ export const workPageList: WorkPage[] = [
         stops: [
           "Sąskaita nesutampa su užsakymu: skiriasi kaina, kiekis ar sąlygos",
           "Tiekėjas naujas arba pasikeitė jo banko sąskaita",
-          "Vėlavimui reikia daugiau nei priminimo: mokėjimo grafiko ar perdavimo išieškoti",
+          "Priminimo neužtenka: reikia sudaryti mokėjimo grafiką arba perduoti skolą išieškoti",
         ],
         signatory:
-          "Jūsų įmonės asmuo, kuris tvirtina mokėjimus. Agentas pats nieko nemoka.",
+          "Jūsų įmonės darbuotojas, kuris tvirtina mokėjimus. Agentas pats jokių mokėjimų neatlieka.",
         example: {
           title: "Savaitės sąskaitos",
           done: [
             "Gautos sąskaitos nuskaitytos ir sutikrintos su užsakymais",
             "Sutampančios sąskaitos užregistruotos su apmokėjimo terminais",
-            "Rastas vienas dublikatas, jis neužregistruotas",
-            "Priminimai parengti trims vėluojantiems klientams",
+            "Rastas vienas dublikatas; jis neužregistruotas",
+            "Priminimai parengti trims klientams, kurių mokėjimai vėluoja",
           ],
           waiting: [
             "Sąskaitoje kaina didesnė nei užsakyme: patvirtinti ar grąžinti tiekėjui?",
-            "Tiekėjas nurodė naują banko sąskaitą: patvirtinkite ją telefonu prieš mokėdami",
+            "Tiekėjas nurodė naują banko sąskaitą: prieš mokėdami pasitikrinkite ją telefonu",
           ],
         },
       },
@@ -446,7 +446,7 @@ export const workPageList: WorkPage[] = [
         title: "Darbo užmokesčio skaičiavimas su AI",
         name: "Darbo užmokestis",
         description:
-          "Darbo užmokestis, žiniaraščiai ir atostoginiai apskaičiuoti, „Sodros“ ir VMI deklaracijos parengtos. Skaičiuoja AI agentas, kiekvieną rezultatą tikrina žmogus.",
+          "Darbo užmokestis ir atostoginiai apskaičiuoti, žiniaraščiai sudaryti, pranešimai „Sodrai“ ir deklaracijos VMI parengti. Skaičiuoja AI agentas, tikrina žmogus.",
         date: "2026-12-13",
       },
       en: {
@@ -461,17 +461,17 @@ export const workPageList: WorkPage[] = [
     copy: localized<WorkPageCopy>({
       lt: {
         heading: "Darbo užmokestis apskaičiuotas, deklaracijos parengtos.",
-        lede: "AI agentas apskaičiuoja darbo užmokestį ir atostoginius pagal darbo laiko žiniaraščius ir parengia „Sodros“ bei VMI deklaracijas. Kiekvieną rezultatą patikrinu aš, o žiniaraštį tvirtina ir deklaracijas pateikia jūsų atsakingas asmuo.",
+        lede: "AI agentas apskaičiuoja darbo užmokestį ir atostoginius pagal darbo laiko žiniaraščius ir parengia pranešimus „Sodrai“ bei deklaracijas VMI. Kiekvieną rezultatą patikrinu aš, o darbo užmokesčio žiniaraštį tvirtina ir pranešimus bei deklaracijas pateikia jūsų atsakingas asmuo.",
         send: [
           "Darbo laiko apskaitos žiniaraščius arba duomenis, iš kurių jie sudaromi",
-          "Mėnesio pokyčius: priimtus ir atleistus darbuotojus, atostogas, ligas, priedus",
-          "Darbo sutarčių sąlygas: atlygį, darbo laiką, priedų taisykles",
+          "Mėnesio pokyčius: priimtus ir atleistus darbuotojus, atostogas, ligos atvejus, priedus",
+          "Darbo sutarčių sąlygas: darbo užmokestį, darbo laiko režimą, priedų skyrimo tvarką",
           "Prieigą prie darbo užmokesčio sistemos, kurią jau naudojate",
         ],
         steps: [
           {
             title: "Sudaro žiniaraščius",
-            body: "Agentas sutvarko darbo laiko duomenis į žiniaraščius: dirbtas valandas, viršvalandžius, naktinį darbą, poilsio ir švenčių dienas.",
+            body: "Iš darbo laiko duomenų agentas sudaro žiniaraščius: dirbtas valandas, viršvalandžius, naktinį darbą, poilsio ir švenčių dienas.",
           },
           {
             title: "Apskaičiuoja darbo užmokestį",
@@ -479,30 +479,30 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Apskaičiuoja atostoginius ir ligos išmokas",
-            body: "Atostoginius ir ligos dienas, už kurias moka darbdavys, apskaičiuoja pagal vidutinį darbo užmokestį.",
+            body: "Atostoginius ir ligos išmoką už dienas, kurias apmoka darbdavys, apskaičiuoja pagal vidutinį darbo užmokestį.",
           },
           {
-            title: "Parengia deklaracijas",
+            title: "Parengia pranešimus ir deklaracijas",
             body: "Parengia mėnesio pranešimus „Sodrai“ ir GPM deklaraciją VMI, taip pat pranešimus apie priimtus ir atleistus darbuotojus.",
           },
           {
             title: "Perduoda patikrinti",
-            body: "Algalapius ir deklaracijas perduoda man kartu su pokyčių nuo praėjusio mėnesio sąrašu. Aš patikrinu ir grąžinu jums.",
+            body: "Algalapius, pranešimus ir deklaracijas perduoda man kartu su sąrašu, kas pasikeitė nuo praėjusio mėnesio. Patikrinu ir grąžinu jums.",
           },
         ],
         checks: [
-          "Ar žiniaraščiai sutampa su atostogų, ligų ir priėmimų duomenimis",
+          "Ar žiniaraščiai sutampa su atostogų, ligos ir priėmimo į darbą duomenimis",
           "Ar darbo užmokestis, GPM ir „Sodros“ įmokos apskaičiuoti pagal galiojančius tarifus ir sutarčių sąlygas",
-          "Ar atostoginiai apskaičiuoti nuo teisingo vidutinio darbo užmokesčio",
-          "Ar deklaracijų sumos sutampa su algalapiais",
+          "Ar atostoginiai apskaičiuoti pagal teisingai nustatytą vidutinį darbo užmokestį",
+          "Ar pranešimų ir deklaracijų sumos sutampa su algalapiais",
         ],
         stops: [
-          "Sutartyje ar žiniaraštyje kas nors neaišku: agentas neatspėja, o klausia",
-          "Pokytis, kurio nėra jūsų taisyklėse: naujas priedas, išskaita ar sutarties pakeitimas",
+          "Sutartyje ar žiniaraštyje kas nors neaišku: agentas klausia jūsų",
+          "Pokytis, kurio jūsų taisyklės nenumato: naujas priedas, išskaita ar sutarties pakeitimas",
           "Išskaita pagal antstolio patvarkymą ar kitas neįprastas atvejis",
         ],
         signatory:
-          "Jūsų vadovas ar kitas atsakingas asmuo. Jis tvirtina darbo užmokesčio žiniaraštį ir pateikia deklaracijas „Sodrai“ ir VMI.",
+          "Jūsų įmonės vadovas ar kitas atsakingas asmuo: jis tvirtina darbo užmokesčio žiniaraštį ir pateikia pranešimus „Sodrai“ bei deklaracijas VMI.",
         example: {
           title: "Lapkričio darbo užmokestis",
           done: [
@@ -512,7 +512,7 @@ export const workPageList: WorkPage[] = [
             "Pranešimai „Sodrai“ ir GPM deklaracija VMI parengti",
           ],
           waiting: [
-            "Žiniaraštyje viršvalandžiai be vadovo patvirtinimo: apmokėti?",
+            "Žiniaraštyje yra viršvalandžių, kurių vadovas nepatvirtino: apmokėti?",
             "Naujo darbuotojo sutartyje nenurodytas priedo dydis",
           ],
         },
@@ -555,7 +555,7 @@ export const workPageList: WorkPage[] = [
           "The filings’ totals against the payslips",
         ],
         stops: [
-          "Something in a contract or a timesheet is unclear: the agent does not guess, it asks",
+          "Something in a contract or a timesheet is unclear: the agent asks you",
           "A change your rules do not cover: a new bonus, a deduction or a contract amendment",
           "A deduction ordered by a bailiff, or another unusual case",
         ],
@@ -602,7 +602,7 @@ export const workPageList: WorkPage[] = [
         heading: "Užsakymai suvesti, patvirtinti ir sutvarkyti.",
         lede: "AI agentas suveda užsakymus į jūsų sistemą, patvirtina juos klientams ir sutvarko lydimuosius dokumentus. Kiekvieną rezultatą patikrinu aš, o dėl nestandartinių užsakymų sprendžia jūsų vadybininkai.",
         send: [
-          "Užsakymus taip, kaip juos gaunate: el. laiškais, PDF, skaičiuoklėmis",
+          "Užsakymus taip, kaip juos gaunate: el. laiškais, PDF failais ar skaičiuoklėmis",
           "Kainoraščius ir klientų sąlygas",
           "Patvirtinimo laiško ir dokumentų šablonus, jei juos turite",
           "Prieigą prie sistemos, kurią jau naudojate",
@@ -610,15 +610,15 @@ export const workPageList: WorkPage[] = [
         steps: [
           {
             title: "Nuskaito užsakymą",
-            body: "Agentas nuskaito klientą, prekes ar paslaugas, kiekius, kainas, pristatymo adresą ir datą.",
+            body: "Agentas iš užsakymo nuskaito kliento duomenis, prekes ar paslaugas, kiekius, kainas, pristatymo adresą ir datą.",
           },
           {
             title: "Sutikrina",
-            body: "Sulygina kainas su kainoraščiu ir kliento sąlygomis, patikrina, ar prekių pakanka, ir pažymi, kas nesutampa.",
+            body: "Palygina kainas su kainoraščiu ir kliento sąlygomis, patikrina prekių likučius ir pažymi, kas nesutampa.",
           },
           {
             title: "Suveda į sistemą",
-            body: "Sutampantį užsakymą suveda į jūsų sistemą.",
+            body: "Užsakymą, kuriame neatitikimų nėra, suveda į jūsų sistemą.",
           },
           {
             title: "Parengia patvirtinimą",
@@ -626,11 +626,11 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Sutvarko dokumentus",
-            body: "Parengia lydimuosius dokumentus (sąskaitą, važtaraštį, prireikus ir CMR) ir susieja juos su užsakymu.",
+            body: "Parengia lydimuosius dokumentus (sąskaitą faktūrą, važtaraštį, prireikus ir CMR važtaraštį) ir susieja juos su užsakymu.",
           },
           {
             title: "Perduoda patikrinti",
-            body: "Užsakymus ir dokumentus perduoda man kartu su neatitikimų sąrašu. Aš patikrinu, ir tik tada patvirtinimai išsiunčiami klientams.",
+            body: "Užsakymus ir dokumentus perduoda man kartu su neatitikimų sąrašu. Juos patikrinu, ir tik tada patvirtinimai išsiunčiami klientams.",
           },
         ],
         checks: [
@@ -653,7 +653,7 @@ export const workPageList: WorkPage[] = [
           ],
           waiting: [
             "Klientas užsakė pagal praėjusių metų kainą: taikyti ją ar dabartinę?",
-            "Vienos prekės sandėlyje trūksta: dalinis pristatymas ar vėlesnė data?",
+            "Vienos prekės sandėlyje trūksta: pristatyti dalį ar nukelti datą?",
           ],
         },
       },
@@ -746,7 +746,7 @@ export const workPageList: WorkPage[] = [
           "Prieigą prie apskaitos sistemos arba mėnesio didžiąją knygą ir bandomąjį balansą",
           "Biudžetą ar prognozę, su kuria lyginama",
           "Ataskaitų rinkinio formą, kurią naudojate dabar arba kurią nori matyti vadovybė",
-          "Grupės įmonių sąrašą ir jų tarpusavio sandorius, jei konsoliduojate",
+          "Grupės įmonių sąrašą ir jų tarpusavio sandorius, jei rengiate konsoliduotąsias ataskaitas",
         ],
         steps: [
           {
@@ -755,43 +755,43 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Parengia ataskaitų rinkinį",
-            body: "Užpildo jūsų formą: pelno (nuostolių) ataskaitą, balansą, pinigų srautus ir rodiklius, kuriuos stebi vadovybė.",
+            body: "Užpildo jūsų formą: pelno (nuostolių) ataskaitą, balansą, pinigų srautų ataskaitą ir rodiklius, kuriuos stebi vadovybė.",
           },
           {
             title: "Išanalizuoja nuokrypius",
             body: "Palygina rezultatus su biudžetu ir praėjusiu laikotarpiu ir kiekvieną reikšmingą nuokrypį paaiškina įrašais, kurie jį lėmė.",
           },
           {
-            title: "Paruošia konsolidavimui",
-            body: "Suderina grupės įmonių tarpusavio likučius ir sandorius ir sulygina jų sąskaitų planus, kad duomenis būtų galima konsoliduoti.",
+            title: "Parengia duomenis konsolidavimui",
+            body: "Suderina grupės įmonių tarpusavio likučius ir sandorius, susieja jų sąskaitų planus, kad duomenis būtų galima konsoliduoti.",
           },
           {
             title: "Perduoda patikrinti",
-            body: "Rinkinį perduoda man kartu su sąrašu, kas neaišku. Aš patikrinu ir grąžinu jums.",
+            body: "Rinkinį perduoda man kartu su neaiškių vietų sąrašu. Patikrinu ir grąžinu jums.",
           },
         ],
         checks: [
-          "Ar ataskaitų skaičiai sutampa su apskaita",
+          "Ar ataskaitų skaičiai sutampa su apskaitos duomenimis",
           "Ar kiekvienas nuokrypio paaiškinimas pagrįstas konkrečiais įrašais",
           "Ar grupės įmonių tarpusavio likučiai sutampa abiejose pusėse",
         ],
         stops: [
-          "Nuokrypio negalima paaiškinti įrašais: reikia žinoti, kas įvyko versle",
-          "Reikia vertinimo: atidėjinių, sukauptų sąnaudų ar vertės sumažėjimo",
+          "Nuokrypio negalima paaiškinti įrašais: reikia žinoti, kas nutiko versle",
+          "Reikia profesinio vertinimo: atidėjinių, sukauptų sąnaudų ar vertės sumažėjimo",
           "Tarpusavio likučiai nesutampa ir neaišku, kuri pusė teisi",
         ],
         signatory:
-          "Jūsų finansų vadovas ar kontrolierius. Jis patvirtina ataskaitas, prieš joms pasiekiant vadovybę ar akcininkus.",
+          "Jūsų finansų vadovas ar kontrolierius: jis patvirtina ataskaitas, prieš jas pateikiant vadovybei ar akcininkams.",
         example: {
           title: "Lapkričio ataskaitų rinkinys",
           done: [
-            "Pelno (nuostolių) ataskaita, balansas ir pinigų srautai parengti",
+            "Pelno (nuostolių) ataskaita, balansas ir pinigų srautų ataskaita parengti",
             "Nuokrypiai nuo biudžeto paaiškinti įrašais",
             "Grupės tarpusavio likučiai suderinti",
           ],
           waiting: [
             "Rinkodaros išlaidos gerokai viršija biudžetą: vienkartinė kampanija ar nauja kryptis?",
-            "Metinę premiją kaupti lapkritį ar gruodį?",
+            "Metinės premijos sąnaudas kaupti lapkritį ar gruodį?",
           ],
         },
       },
@@ -861,7 +861,7 @@ export const workPageList: WorkPage[] = [
         title: "KYC ir AML patikros su AI",
         name: "KYC ir AML patikros",
         description:
-          "Pirminė KYC bylų peržiūra, sankcijų ir PEP patikros, operacijų įspėjimų peržiūra. Kiekvieną rezultatą tikrina žmogus, sprendžia jūsų atitikties pareigūnas.",
+          "Pirminė KYC bylų peržiūra, sankcijų ir PEP patikros, operacijų įspėjimų peržiūra. Kiekvieną rezultatą tikrina žmogus, o sprendžia jūsų atitikties pareigūnas.",
         date: "2026-12-13",
       },
       en: {
@@ -875,8 +875,8 @@ export const workPageList: WorkPage[] = [
     }),
     copy: localized<WorkPageCopy>({
       lt: {
-        heading: "KYC bylos peržiūrėtos, galutinis sprendimas – jūsų.",
-        lede: "AI agentas atlieka pirminę KYC bylų peržiūrą, tikrina klientus sankcijų ir PEP sąrašuose ir peržiūri įspėjimus dėl operacijų. Kiekvieną rezultatą patikrinu aš, o galutinį sprendimą priima jūsų atitikties pareigūnas.",
+        heading: "KYC bylos peržiūrėtos, galutinis sprendimas lieka jums.",
+        lede: "AI agentas atlieka pirminę KYC bylų peržiūrą, tikrina klientus pagal sankcijų ir PEP sąrašus ir peržiūri operacijų stebėsenos įspėjimus. Kiekvieną rezultatą patikrinu aš, o galutinį sprendimą priima jūsų atitikties pareigūnas.",
         send: [
           "Klientų bylas: dokumentus, anketas, registrų išrašus",
           "Jūsų KYC ir AML politiką bei rizikos vertinimo taisykles",
@@ -890,23 +890,23 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Sutikrina duomenis",
-            body: "Sulygina asmens ir įmonės duomenis dokumentuose, anketoje ir registruose ir nustato naudos gavėjus.",
+            body: "Palygina asmens ir įmonės duomenis dokumentuose, anketoje ir registruose bei nustato naudos gavėjus.",
           },
           {
             title: "Tikrina sankcijų ir PEP sąrašus",
-            body: "Patikrina klientą ir naudos gavėjus ES ir JT sankcijų sąrašuose, kituose jūsų politikoje nurodytuose sąrašuose ir PEP duomenyse.",
+            body: "Patikrina klientą ir naudos gavėjus pagal ES ir JT sankcijų sąrašus, kitus jūsų politikoje nurodytus sąrašus ir PEP duomenis.",
           },
           {
             title: "Peržiūri įspėjimus",
-            body: "Kiekvienam operacijų įspėjimui surenka kontekstą: kliento profilį, ankstesnes operacijas ir priežastį, dėl kurios įspėjimas suveikė.",
+            body: "Kiekvienam operacijų įspėjimui surenka reikiamą informaciją: kliento profilį, ankstesnes operacijas ir priežastį, dėl kurios įspėjimas atsirado.",
           },
           {
             title: "Parengia išvadą",
-            body: "Kiekvienai bylai ar įspėjimui parengia trumpą išvadą su rizikos įvertinimu ir pasiūlymu pagal jūsų taisykles.",
+            body: "Kiekvienai bylai ar įspėjimui parengia trumpą išvadą su rizikos įvertinimu ir rekomendacija pagal jūsų taisykles.",
           },
           {
             title: "Perduoda patikrinti",
-            body: "Išvadas perduoda man. Aš patikrinu ir perduodu jas jūsų atitikties pareigūnui.",
+            body: "Išvadas perduoda man. Patikrinu jas ir perduodu jūsų atitikties pareigūnui.",
           },
         ],
         checks: [
@@ -915,7 +915,7 @@ export const workPageList: WorkPage[] = [
           "Ar išvada pagrįsta byla ir atitinka jūsų politiką",
         ],
         stops: [
-          "Kiekvienas sprendimas priimti klientą, jį atmesti ar nutraukti su juo santykius",
+          "Kiekvienas sprendimas priimti klientą, jį atmesti ar nutraukti su juo dalykinius santykius",
           "Tikras ar galimas sankcijų ar PEP sutapimas",
           "Įtartina operacija: ar pranešti FNTT, sprendžia jūsų atitikties pareigūnas",
         ],
@@ -925,17 +925,17 @@ export const workPageList: WorkPage[] = [
           title: "Savaitės KYC peržiūra",
           done: [
             "Naujų klientų bylos patikrintos pagal jūsų politiką",
-            "Klientai ir naudos gavėjai patikrinti sankcijų ir PEP sąrašuose",
+            "Klientai ir naudos gavėjai patikrinti pagal sankcijų ir PEP sąrašus",
             "Operacijų įspėjimai peržiūrėti, kiekvienam parengta išvada",
           ],
           waiting: [
-            "Naudos gavėjo vardas panašus į asmens PEP sąraše: reikia jūsų sprendimo",
-            "Byloje trūksta adreso įrodymo: prašyti kliento ar atsisakyti?",
+            "Naudos gavėjo vardas panašus į PEP sąraše esančio asmens vardą: reikia jūsų sprendimo",
+            "Byloje trūksta adresą patvirtinančio dokumento: paprašyti kliento ar atsisakyti?",
           ],
         },
       },
       en: {
-        heading: "KYC files reviewed first, the final call yours.",
+        heading: "KYC files reviewed first; the final call is yours.",
         lede: "An AI agent does the first review of KYC files, screens customers against sanctions and PEP lists, and reviews transaction alerts. I check every result, and your compliance officer makes the final decision.",
         send: [
           "The customer files: documents, questionnaires, register extracts",
