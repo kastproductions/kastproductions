@@ -46,11 +46,11 @@ const copy = localized({
     heading: "Pradėkite nemokamą bandymą arba tiesiog parašykite.",
     lede: "Parašykite, koks tai darbas, kiek maždaug dokumentų susidaro per mėnesį ir kokią sistemą naudojate dabar. Laiško juodraštis jau paruoštas – užtenka atsakyti į tris klausimus.",
     nextTitle: "Kas nutinka, kai parašote",
+    privacyLink: "Kur keliauja jūsų dokumentai",
     next: [
       {
         term: "Atsakau aš pats",
         value: "Jei darbas tinka, susitariame, kokį darbą apima bandymas ir kokius dokumentus atsiunčiate.",
-        privacyLink: "Kur keliauja jūsų dokumentai",
       },
       {
         term: "Dvi savaites",
@@ -70,11 +70,11 @@ const copy = localized({
     heading: "Start the free trial, or simply write.",
     lede: "Tell me which work it is, roughly how many documents it takes a month, and which system you use today. The mail is drafted for you: answer the three questions in it.",
     nextTitle: "What happens once you write",
+    privacyLink: "Where your documents go",
     next: [
       {
         term: "I reply myself",
         value: "If the work fits, we agree which work the trial covers and which documents you send.",
-        privacyLink: "Where your documents go",
       },
       {
         term: "Two weeks",
@@ -119,20 +119,17 @@ export function ContactPage({ locale }: { locale: Locale }) {
 
       <Band aria-labelledby="next-title">
         <Unit>
-          <UnitHead title={words.nextTitle} titleId="next-title" />
+          <UnitHead title={words.nextTitle} titleId="next-title">
+            <PullLink className="mt-3" href={privacyPage[locale].path}>
+              {words.privacyLink}
+            </PullLink>
+          </UnitHead>
           <UnitBody>
             <FactRows>
               {words.next.map((step) => (
                 <Row stack key={step.term}>
                   <FactTerm>{step.term}</FactTerm>
                   <FactValue>{step.value}</FactValue>
-                  {"privacyLink" in step ? (
-                    <dd className="mt-0.5">
-                      <PullLink href={privacyPage[locale].path}>
-                        {step.privacyLink}
-                      </PullLink>
-                    </dd>
-                  ) : null}
                 </Row>
               ))}
             </FactRows>

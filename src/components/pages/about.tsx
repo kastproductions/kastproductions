@@ -66,7 +66,7 @@ const copy = localized({
     whyTitle: "Kodėl finansų darbą atlieka programuotojas",
     why: [
       "AI agentas jau gali atlikti didžiąją dalį pasikartojančio darbo su dokumentais, už kurį finansų skyrius šiandien moka žmogui: perskaityti sąskaitas, užregistruoti įrašus, suderinti banką, parengti deklaracijas. Tačiau jis vis dar klysta, o finansų darbe klaida brangiai kainuoja.",
-      "Kad agentas šį darbą atliktų gerai, reikia programuotojo darbo: prijungti jį prie jūsų sistemų, išbandyti su jūsų dokumentais ir pakeisti, kai keičiasi jūsų procesas. Tokį darbą įmonėms dariau daug metų.",
+      "Kad agentas šį darbą atliktų gerai, reikia programuotojo darbo: prijungti jį prie jūsų sistemų, išbandyti su jūsų dokumentais ir pakeisti, kai keičiasi jūsų procesas. Programinę įrangą įmonėms kūriau daug metų.",
       "Todėl agento jums neparduodu. Su juo dirbu aš: patikrinu kiekvieną jo rezultatą ir už jį atsakau. Jūs gaunate atliktą darbą, o niekam jūsų komandoje nereikia mokytis naujos programos.",
     ],
     clientsHeading: "Prieš tai kūriau programinę įrangą šioms įmonėms",
@@ -92,7 +92,7 @@ const copy = localized({
     whyTitle: "Why a software engineer does finance work",
     why: [
       "An AI agent can now do most of the repetitive document work a finance team pays a person for: reading invoices, posting entries, reconciling the bank, preparing returns. It still makes mistakes, and in finance work a mistake is expensive.",
-      "Getting an agent to do this work well is a software engineer’s job: connecting it to your systems, testing it on your documents, and changing it when your process changes. It is the work I did for companies for years.",
+      "Getting an agent to do this work well is a software engineer’s job: connecting it to your systems, testing it on your documents, and changing it when your process changes. Building software is what I did for companies for years.",
       "So I don’t sell you the agent. I run it, check every result it produces, and answer for it. You get the finished work, and nobody on your team has to learn a new tool.",
     ],
     clientsHeading: "Before this, I built software for these companies",

@@ -94,13 +94,15 @@ for (const locale of locales) {
   });
 }
 
-test("no page claims a certification, insurance or a review note", () => {
+test("no page claims a certification, insurance cover or a review note", () => {
   /* The offer makes no claim it cannot show (PRODUCT.md): no certificate, no
-   * standard it is audited against, no insurance. And the note that asks the
+   * standard it is audited against, no insurance cover. The words are narrow
+   * on purpose: insurance claims intake is a kind of work, and a certificate
+   * of origin is a document the work handles. And the note that asks the
    * owner to review a legal text lives in the content module, never on a
    * page. */
   const claim =
-    /certif|sertifik|\bISO\s?\d{4,5}|\bSOC\s?2\b|insur|GDPR[- ]compliant|atitinka BDAR|OWNER REVIEW/i;
+    /\bcertified\b|\bcertification\b|sertifikuot|sertifikavim|\bISO\s?(?:27001|9001)\b|\bSOC\s?2\b|GDPR[- ]compliant|atitinka BDAR|indemnity|liability insurance|insured\b|atsakomybės draudim|OWNER REVIEW/i;
   for (const route of indexableRoutes) {
     const text = decodeEntities(mainOf(route.file).replace(/<[^>]+>/g, " "));
     expect({ path: route.path, claim: claim.exec(text)?.[0] ?? null }).toEqual({
