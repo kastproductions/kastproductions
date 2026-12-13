@@ -24,9 +24,9 @@ function Party({ label, words, party }: { label: string; words: Words["invoice"]
       <PaperLabel>{label}</PaperLabel>
       <p className="mt-1 font-semibold">{party.name}</p>
       <p className="text-label text-prose">
-        {words.codeLabel} {party.code}
+        {words.codeLabel} <Figure value={party.code} />
         <br />
-        {words.vatCodeLabel} {party.vatCode}
+        {words.vatCodeLabel} <Figure value={party.vatCode} />
         <br />
         {party.address}
       </p>

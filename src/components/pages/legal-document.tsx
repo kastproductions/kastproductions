@@ -1,15 +1,6 @@
 import type { ReactNode } from "react";
-import { PageShell } from "@/components/page-shell";
-import {
-  HeroTitle,
-  Lede,
-  Note,
-  PageHero,
-  Prose,
-  Section,
-  SplitBody,
-  SplitHead,
-} from "@/components/section";
+import { DocumentPage } from "@/components/document-page";
+import { Note, Prose } from "@/components/section";
 import type { PageRecord } from "@/content";
 
 /* One section of a legal text: a heading and its paragraphs. */
@@ -25,33 +16,27 @@ export type LegalCopy = {
 };
 
 /*
- * A legal text as the privacy page and the terms print it: the heading and
- * the lede, then one band per section, and under the last one the day the
- * copy last changed, read off the page record.
+ * A legal text as the privacy page and the terms print it: set as a
+ * document (`DocumentPage`), its sections listed in the contents and read
+ * in one column, and under the last one the day the copy last changed, read
+ * off the page record.
  */
 export function LegalDocument({ page, copy }: { page: PageRecord; copy: LegalCopy }) {
   return (
-    <PageShell page={page}>
-      <PageHero>
-        <HeroTitle>{copy.heading}</HeroTitle>
-        <Lede>{copy.lede}</Lede>
-      </PageHero>
-
-      {copy.sections.map((section, index) => (
-        <Section aria-labelledby={`${section.id}-title`} key={section.id}>
-          <SplitHead title={section.title} titleId={`${section.id}-title`} />
-          <SplitBody>
-            {section.body.map((paragraph, at) => (
-              <Prose key={at}>{paragraph}</Prose>
-            ))}
-            {index === copy.sections.length - 1 ? (
-              <Note>
-                {copy.changed} <time dateTime={page.date}>{page.date}</time>.
-              </Note>
-            ) : null}
-          </SplitBody>
-        </Section>
-      ))}
-    </PageShell>
+    <DocumentPage
+      after={
+        <Note className="mt-0 border-t border-rule pt-5">
+          {copy.changed} <time dateTime={page.date}>{page.date}</time>.
+        </Note>
+      }
+      heading={copy.heading}
+      lede={copy.lede}
+      page={page}
+      sections={copy.sections.map((section) => ({
+        id: section.id,
+        title: section.title,
+        body: section.body.map((paragraph, at) => <Prose key={at}>{paragraph}</Prose>),
+      }))}
+    />
   );
 }

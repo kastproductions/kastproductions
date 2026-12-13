@@ -195,6 +195,21 @@ function WorkIndex({ locale }: { locale: Locale }) {
   );
 }
 
+/* Schibsted Grotesk sets its en dash short and tight against the figures,
+ * so "1–14 diena" reads as a hyphen; the dash gets a little air of its own. */
+function withAiredDash(text: string) {
+  return text.split("–").flatMap((part, index) =>
+    index === 0
+      ? [part]
+      : [
+          <span className="mx-[0.12em]" key={index}>
+            –
+          </span>,
+          part,
+        ],
+  );
+}
+
 /* The trial, then the month, as a timeline across the twelve columns: one
  * ink line, a tick down from it at each stop. On a phone it runs down the
  * left edge instead. */
@@ -212,7 +227,7 @@ function HowSection({ locale }: { locale: Locale }) {
             className="relative flex flex-col gap-3 before:absolute before:bg-ink max-md:pl-7 max-md:before:top-3 max-md:before:left-0 max-md:before:h-px max-md:before:w-4 md:pt-8 md:before:top-0 md:before:left-0 md:before:h-5 md:before:w-px"
             key={step.label}
           >
-            <span className="text-note font-medium text-faint">{step.when}</span>
+            <span className="text-note font-medium text-faint">{withAiredDash(step.when)}</span>
             <h3 className="font-heading text-title font-normal">{step.label}</h3>
             <p className="max-w-[34ch] text-body text-prose">{step.text}</p>
           </li>
@@ -263,7 +278,6 @@ function DataSection({ locale }: { locale: Locale }) {
 function PriceSection({ locale }: { locale: Locale }) {
   const words = home[locale].price;
   const columns = [words.hire, words.fee];
-  const depth = Math.max(words.hire.items.length, words.fee.items.length);
   const head = "w-1/2 pb-3 text-left align-bottom font-heading text-title font-normal";
   const body = "w-1/2 border-b border-rule py-3.5 align-top text-body";
   return (
@@ -288,10 +302,10 @@ function PriceSection({ locale }: { locale: Locale }) {
             </tr>
           </thead>
           <tbody>
-            {Array.from({ length: depth }, (_, row) => (
-              <tr key={row}>
-                <td className={cn(body, "pr-4 text-prose")}>{words.hire.items[row] ?? ""}</td>
-                <td className={cn(body, "border-l border-rule pl-4 text-ink md:pl-6")}>{words.fee.items[row] ?? ""}</td>
+            {words.rows.map((row) => (
+              <tr key={row.hire}>
+                <td className={cn(body, "pr-4 text-prose")}>{row.hire}</td>
+                <td className={cn(body, "border-l border-rule pl-4 text-ink md:pl-6")}>{row.fee}</td>
               </tr>
             ))}
           </tbody>

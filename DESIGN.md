@@ -181,6 +181,17 @@ Content sits in `wrap` (at most 85rem inside margins of 20–56px) on `grid-page
 
 A page is a stack of `Section`s, each under a full-width ink rule. The first screen is `PageHero`: the copy (h1, lede, action) in columns 1–7 and the page's document artefact in columns 8–12, after the action on a phone; a page with no artefact lets the copy run to column 10. The last is `TrialBlock`.
 
+### A work page's forms
+
+1. Hero: the back link, heading, lede and trial; the work's own document right (an invoice and its entry, an invoice matched to its order, a payslip, an order confirmation, a variance table, a KYC file note), its ticks the page's one entrance.
+2. What you send: a list of enclosures across the page, the form each comes in as a plain tag.
+3. What the agent does: a numbered sequence under ink rules, five in a row or six in two rows of three.
+4. What I check: the checker's list on a sheet, a red tick beside each line.
+5. Where it stops: the cases on rules beside the heading, then the signature row (prepares, checks, signs).
+6. The price rule as one statement, then the closing block.
+
+About: Karolis's statement as the h1, the register facts in three ruled cells, the why in two editorial columns, the references as pull quotes two to a row with square portraits.
+
 Breakpoints: `sm` 35.0625rem, `md` 55.0625rem, `lg` 67.5625rem. Every page reads at 390px and 1440px in both languages with no sideways scroll; check the Lithuanian page first, it runs longer.
 
 ### The home page's forms
@@ -201,7 +212,8 @@ Breakpoints: `sm` 35.0625rem, `md` 55.0625rem, `lg` 67.5625rem. Every page reads
 - **Buttons** (`src/components/ui/button.tsx`): square. `default` is the pen with white type (the trial, one per view); `outline` an ink edge on paper (the header's trial, the menu button); `paper` white with ink type, on the pen block.
 - **The trial action** (`TrialAction` in `src/components/section.tsx`): the pen button, the trial promise and the mailbox in plain text. `TrialBlock` closes a page with it on the pen.
 - **Links**: ink with an underline; a link that leads on (`PullLink`) turns to the pen on hover.
-- **Document parts** (`src/components/document.tsx`): `Artefact` (the figure, its `ExampleLabel` and caption, `data-example`, and `data-entrance` for the page's one entrance), `Paper` (the sheet), `PaperHead`, `PaperLabel`, `Figure`, `PenTick` (the checker's tick, an icon built with lucide-react's factory) and `CheckedBy` (the checker's line). The home page's invoice is `src/components/hero-invoice.tsx`.
+- **Document parts** (`src/components/document.tsx`): `Artefact` (the figure, its `ExampleLabel` and caption, `data-example`, and `data-entrance` for the page's one entrance), `Paper` (the sheet), `PaperHead`, `PaperLabel`, `Figure`, `PenTick` (the checker's tick, an icon built with lucide-react's factory) and `CheckedBy` (the checker's line). The home page's invoice is `src/components/hero-invoice.tsx`. Each work page's document is `src/components/work-document.tsx`, set from its record in `src/content/work-documents.ts`: the parties, the tables, a tick beside each line the checker matched and an open ring beside the one that waits for the client, the question it leaves, and the checker's line. Every company or VAT code in an example is one repeated digit (111111111, LT222222222222), and a currency stands in a column or row heading, never beside a figure.
+- **Document page** (`src/components/document-page.tsx`): contact, privacy, terms and imprint. The text in one 65ch reading column, its contents listed on the left from md.
 - **Accordion** (`src/components/ui/accordion.tsx`): questions in the serif between ink rules, a plus that turns to a cross.
 - **Header**: the wordmark left; the page links, the language switch (printed in the language it leads to) and the outline trial right; a full-width ink rule under it. Below `md` the links fold into a sheet.
 - **Footer**: an ink rule, link columns on the grid, the register facts in small sans.

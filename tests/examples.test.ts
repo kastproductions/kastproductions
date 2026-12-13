@@ -8,9 +8,14 @@
  * A page marks a synthetic block with `data-example`, and this suite holds
  * every such block to carrying that label (`ExampleLabel` in
  * `src/components/document.tsx`, `data-slot="example-label"`).
+ *
+ * An example is made up, so nobody in it is real but the person who checks
+ * it: each names the founder as its checker. And a company code or a VAT
+ * code printed in one is set from one repeated digit (111111111,
+ * LT222222222222), so it can never match a real entry in the register.
  */
 import { expect, test } from "bun:test";
-import { chrome } from "../src/content";
+import { chrome, founder } from "../src/content";
 import { decodeEntities, everyPage, localeOf, mainOf } from "./export";
 
 type Block = { text: string; labels: string[] };
@@ -63,6 +68,25 @@ for (const file of everyPage) {
     const label = chrome[localeOf(file)].example.toLowerCase();
     for (const block of blocks) {
       expect(block.labels.map((text) => text.toLowerCase())).toContain(label);
+    }
+  });
+}
+
+/* A Lithuanian company code (nine digits) or VAT code (LT and nine or twelve
+ * digits), wherever an example prints one. */
+const registerCode = /(?<!\d)(?:LT)?\d{9}(?:\d{3})?(?!\d)/g;
+
+for (const file of everyPage) {
+  test(`${file}: every synthetic part names the founder as its checker`, () => {
+    for (const block of readBlocks(mainOf(file)).blocks) {
+      expect(block.text).toContain(founder);
+    }
+  });
+
+  test(`${file}: every register code in a synthetic part is plainly made up`, () => {
+    for (const block of readBlocks(mainOf(file)).blocks) {
+      const codes = block.text.match(registerCode) ?? [];
+      expect(codes.filter((code) => !/^(?:LT)?(\d)\1+$/.test(code))).toEqual([]);
     }
   });
 }

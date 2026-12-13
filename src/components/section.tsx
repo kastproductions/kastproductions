@@ -80,15 +80,18 @@ export function SplitBody({ className, ...props }: ComponentProps<"div">) {
 /* The first screen of a page: the copy column flush left in columns 1–7
  * (the `HeroTitle`, the `Lede`, the action), and the page's document
  * artefact in columns 8–12 where it has one (below the action on a phone).
- * A page with words only lets the copy run to column 10. */
+ * A page with words only lets the copy run to column 10. Its id is "hero",
+ * which `tests/anti-slop.test.ts` reads on every page. */
 export function PageHero({
   aside,
+  id = "hero",
   children,
   ...props
 }: ComponentProps<"section"> & { aside?: ReactNode }) {
   return (
     <Section
       className="pt-[clamp(2rem,4vw,3.5rem)] pb-[clamp(3.5rem,6vw,6rem)]"
+      id={id}
       inner="gap-y-12 items-start"
       rule={false}
       {...props}
@@ -271,26 +274,6 @@ const rowsClass = "flex flex-col border-t border-rule [&>*]:border-b [&>*]:borde
 const rowLabelClass = "text-body font-semibold text-foreground";
 const rowTextClass = "max-w-(--measure) text-body text-prose [&_a]:text-ink";
 
-/* Rows of a label and its body between ink rules. `sequence` numbers them,
- * which only a list that really is steps in order may do. */
-export function Rows({
-  sequence = false,
-  className,
-  ...props
-}: ComponentProps<"ul"> & { sequence?: boolean }) {
-  const classes = cn(
-    rowsClass,
-    sequence &&
-      "[counter-reset:seq] *:[counter-increment:seq] **:data-[slot=row-label]:before:mr-3 **:data-[slot=row-label]:before:font-normal **:data-[slot=row-label]:before:text-faint **:data-[slot=row-label]:before:tabular-nums **:data-[slot=row-label]:before:content-[counter(seq)'.']",
-    className,
-  );
-  return sequence ? (
-    <ol className={classes} {...(props as ComponentProps<"ol">)} />
-  ) : (
-    <ul className={classes} {...props} />
-  );
-}
-
 /* One row. From md the label takes its own column unless `stack` is set.
  * Anything after the body (a note, a pull link) sits under the body. */
 export function Row({
@@ -310,17 +293,8 @@ export function Row({
   );
 }
 
-export function RowLabel({ className, ...props }: ComponentProps<"span">) {
-  return <span data-slot="row-label" className={cn(rowLabelClass, className)} {...props} />;
-}
-
-export function RowText({ className, ...props }: ComponentProps<"p">) {
-  return <p className={cn(rowTextClass, className)} {...props} />;
-}
-
-/* The same rows as a definition list, for a page that states facts as a
- * term and its value: each `Row` inside holds one `FactTerm` and its
- * `FactValue`. */
+/* Rows of a term and its value between ink rules, as a definition list:
+ * each `Row` inside holds one `FactTerm` and its `FactValue`. */
 export function FactRows({ className, ...props }: ComponentProps<"dl">) {
   return <dl className={cn(rowsClass, className)} {...props} />;
 }

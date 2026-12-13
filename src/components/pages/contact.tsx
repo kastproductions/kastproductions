@@ -1,18 +1,12 @@
 import Link from "next/link";
-import { PageShell } from "@/components/page-shell";
+import { DocumentPage } from "@/components/document-page";
 import {
   FactRows,
   FactTerm,
   FactValue,
-  HeroTitle,
-  Lede,
-  PageHero,
+  Prose,
   PullLink,
   Row,
-  Section,
-  SplitBody,
-  SplitHead,
-  SplitNote,
   TrialAction,
 } from "@/components/section";
 import {
@@ -38,7 +32,8 @@ import {
  * time and no start date. The register holds the legal name, the numbers and
  * the registered address; the founder works in Vilnius, which is why the two
  * addresses differ. The full entry is on the imprint, and this page points
- * there rather than printing it twice.
+ * there rather than printing it twice. The page is set as a document
+ * (`DocumentPage`): its two sections listed on the left, read in one column.
  */
 const copy = localized({
   lt: {
@@ -107,52 +102,55 @@ export function ContactPage({ locale }: { locale: Locale }) {
     { label: words.worksFrom, value: `${location.city}, ${location.country[locale]}` },
   ];
   return (
-    <PageShell page={page}>
-      <PageHero>
-        <HeroTitle>{words.heading}</HeroTitle>
-        <Lede>{words.lede}</Lede>
-        <TrialAction locale={locale} />
-      </PageHero>
-
-      <Section aria-labelledby="next-title">
-        <SplitHead title={words.nextTitle} titleId="next-title">
-          <PullLink className="mt-3" href={privacyPage[locale].path}>
-            {words.privacyLink}
-          </PullLink>
-        </SplitHead>
-        <SplitBody>
-          <FactRows>
-            {words.next.map((step) => (
-              <Row stack key={step.term}>
-                <FactTerm>{step.term}</FactTerm>
-                <FactValue>{step.value}</FactValue>
-              </Row>
-            ))}
-          </FactRows>
-        </SplitBody>
-      </Section>
-
-      <Section aria-labelledby="identity-title">
-        <SplitHead title={words.identityTitle} titleId="identity-title">
-          <SplitNote>
-            {words.identityNote} <Link href={imprintPage[locale].path}>{words.identityLink}</Link>.
-          </SplitNote>
-        </SplitHead>
-        <SplitBody>
-          <FactRows>
-            {identity.map((line) => (
-              <Row stack key={line.label}>
-                <FactTerm>{line.label}</FactTerm>
-                <FactValue translate={line.machine ? "no" : undefined}>{line.value}</FactValue>
-              </Row>
-            ))}
-            <Row stack>
-              <FactTerm>{labels.email}</FactTerm>
-              <FactValue>{mailbox}</FactValue>
-            </Row>
-          </FactRows>
-        </SplitBody>
-      </Section>
-    </PageShell>
+    <DocumentPage
+      action={<TrialAction locale={locale} />}
+      heading={words.heading}
+      lede={words.lede}
+      page={page}
+      sections={[
+        {
+          id: "next",
+          title: words.nextTitle,
+          body: (
+            <>
+              <FactRows>
+                {words.next.map((step) => (
+                  <Row stack key={step.term}>
+                    <FactTerm>{step.term}</FactTerm>
+                    <FactValue>{step.value}</FactValue>
+                  </Row>
+                ))}
+              </FactRows>
+              <PullLink className="mt-5 inline-block text-body" href={privacyPage[locale].path}>
+                {words.privacyLink}
+              </PullLink>
+            </>
+          ),
+        },
+        {
+          id: "identity",
+          title: words.identityTitle,
+          body: (
+            <>
+              <Prose className="mb-5">
+                {words.identityNote} <Link href={imprintPage[locale].path}>{words.identityLink}</Link>.
+              </Prose>
+              <FactRows>
+                {identity.map((line) => (
+                  <Row stack key={line.label}>
+                    <FactTerm>{line.label}</FactTerm>
+                    <FactValue translate={line.machine ? "no" : undefined}>{line.value}</FactValue>
+                  </Row>
+                ))}
+                <Row stack>
+                  <FactTerm>{labels.email}</FactTerm>
+                  <FactValue>{mailbox}</FactValue>
+                </Row>
+              </FactRows>
+            </>
+          ),
+        },
+      ]}
+    />
   );
 }

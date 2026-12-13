@@ -4,8 +4,8 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Each work page has its own artefact of that work, labelled as an example
-- [ ] The anti-slop rules hold on every page (assertions extended to all pages)
-- [ ] `bun run lint` and `bun run test` pass; screenshots of one work page and /apie checked at 1280 and 390
+- [x] Each work page has its own artefact of that work, labelled as an example
+- [x] The anti-slop rules hold on every page (assertions extended to all pages)
+- [x] `bun run lint` and `bun run test` pass; screenshots of one work page and /apie checked at 1280 and 390

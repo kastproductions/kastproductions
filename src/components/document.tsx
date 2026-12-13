@@ -102,17 +102,30 @@ export function PaperHead({ title, meta }: { title: ReactNode; meta?: ReactNode 
 
 /* A figure inside a document: its digits in tabular numerals, so a column
  * of amounts lines up, and its comma, point or hyphen at their own width,
- * because the face's tabular punctuation would open a gap around them. */
+ * because the face's tabular punctuation would open a gap around them. A
+ * date (2029-04-30) holds together on one line rather than breaking at a
+ * hyphen. */
 export function Figure({ value }: { value: string }) {
-  return value.split(/(\d+)/).map((part, index) =>
-    /^\d+$/.test(part) ? (
+  return value.split(/(\d{4}-\d{2}-\d{2}|\d+)/).map((part, index) => {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(part))
+      return (
+        <span className="whitespace-nowrap" key={index}>
+          {part.split("-").map((digits, at) => (
+            <span key={at}>
+              {at > 0 ? "-" : null}
+              <span className="tabular-nums">{digits}</span>
+            </span>
+          ))}
+        </span>
+      );
+    return /^\d+$/.test(part) ? (
       <span className="tabular-nums" key={index}>
         {part}
       </span>
     ) : (
       part
-    ),
-  );
+    );
+  });
 }
 
 /* A small label inside a document: "Pardavėjas", "Debetas". */

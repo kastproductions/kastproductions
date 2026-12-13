@@ -1,19 +1,14 @@
 import { ClientsStrip } from "@/components/clients-strip";
 import { PageShell } from "@/components/page-shell";
 import {
-  FactRows,
-  FactTerm,
-  FactValue,
   HeroTitle,
   Lede,
   PageHero,
   Prose,
   PullLink,
-  Row,
   Section,
-  SplitBody,
-  SplitHead,
-  SplitNote,
+  SectionTitle,
+  Statement,
   TrialBlock,
 } from "@/components/section";
 import {
@@ -113,75 +108,84 @@ export function AboutPage({ locale }: { locale: Locale }) {
         <Lede>{words.lede}</Lede>
       </PageHero>
 
-      <Section id="founder" aria-labelledby="founder-title">
-        <SplitHead title={words.founderTitle} titleId="founder-title">
-          <SplitNote>{words.founderNote}</SplitNote>
-        </SplitHead>
-        <SplitBody>
-          <FactRows>
-            <Row stack>
-              <FactTerm>{words.worksFrom}</FactTerm>
-              <FactValue>{words.worksFromValue}</FactValue>
-            </Row>
-            <Row stack>
-              <FactTerm>{words.register}</FactTerm>
-              <FactValue>{words.registerValue}</FactValue>
-              <dd className="mt-0.5">
-                <PullLink href={imprintPage[locale].path}>{words.registerLink}</PullLink>
+      {/* Who answers for the work: what the register says, as a statement,
+       * then the facts in three ruled cells, like the head of a file. */}
+      <Section aria-labelledby="founder-title" id="founder" inner="gap-y-10">
+        <SectionTitle className="md:col-span-5" id="founder-title">
+          {words.founderTitle}
+        </SectionTitle>
+        <Statement className="md:col-span-7 md:pt-2">{words.founderNote}</Statement>
+        <dl className="grid gap-y-6 border-t border-rule pt-6 md:col-span-12 md:grid-cols-3 md:gap-x-(--gutter)">
+          <div className="flex flex-col gap-1.5 md:border-l md:border-rule md:pl-5 md:first:border-l-0 md:first:pl-0">
+            <dt className="text-note font-medium text-faint">{words.worksFrom}</dt>
+            <dd className="font-heading text-title">{words.worksFromValue}</dd>
+          </div>
+          <div className="flex flex-col gap-1.5 md:border-l md:border-rule md:pl-5">
+            <dt className="text-note font-medium text-faint">{words.register}</dt>
+            <dd className="font-heading text-title">{words.registerValue}</dd>
+            <dd className="mt-1 text-body">
+              <PullLink href={imprintPage[locale].path}>{words.registerLink}</PullLink>
+            </dd>
+          </div>
+          <div className="flex flex-col gap-1.5 md:border-l md:border-rule md:pl-5">
+            <dt className="text-note font-medium text-faint">{words.profilesTerm}</dt>
+            <dd className="text-body text-prose">{words.profilesValue}</dd>
+            {profiles.map((profile) => (
+              <dd className="text-body" key={profile.href}>
+                <PullLink href={profile.href} rel="me noreferrer" translate="no">
+                  {profile.label}
+                </PullLink>
               </dd>
-            </Row>
-            <Row stack>
-              <FactTerm>{words.profilesTerm}</FactTerm>
-              <FactValue>{words.profilesValue}</FactValue>
-              {profiles.map((profile) => (
-                <dd className="mt-0.5" key={profile.href}>
-                  <PullLink href={profile.href} rel="me noreferrer" translate="no">
-                    {profile.label}
-                  </PullLink>
-                </dd>
-              ))}
-            </Row>
-          </FactRows>
-        </SplitBody>
+            ))}
+          </div>
+        </dl>
       </Section>
 
-      <Section id="why" aria-labelledby="why-title">
-        <SplitHead title={words.whyTitle} titleId="why-title" />
-        <SplitBody>
+      {/* Why: the heading over the text set in two editorial columns. */}
+      <Section aria-labelledby="why-title" id="why" inner="gap-y-10">
+        <SectionTitle className="md:col-span-10 lg:col-span-8" id="why-title">
+          {words.whyTitle}
+        </SectionTitle>
+        <div className="gap-x-(--gutter) md:col-span-12 lg:columns-2 [&>p]:break-inside-avoid">
           {words.why.map((paragraph) => (
-            <Prose key={paragraph}>{paragraph}</Prose>
+            <Prose className="mt-0 mb-5 max-w-none text-ink" key={paragraph}>
+              {paragraph}
+            </Prose>
           ))}
-        </SplitBody>
+        </div>
       </Section>
 
       <ClientsStrip heading={words.clientsHeading} />
 
-      <Section id="references" aria-labelledby="references-title">
-        <SplitHead title={words.referencesTitle} titleId="references-title">
-          <SplitNote>{words.referencesNote}</SplitNote>
-        </SplitHead>
-        <ul className="grid min-w-0 divide-y divide-rule">
+      {/* The references: pull quotes, two to a row, each under an ink rule
+       * with its square portrait. */}
+      <Section aria-labelledby="references-title" id="references" inner="gap-y-12">
+        <SectionTitle className="md:col-span-6" id="references-title">
+          {words.referencesTitle}
+        </SectionTitle>
+        <p className="max-w-[46ch] text-body text-ink md:col-span-6 md:pt-3">{words.referencesNote}</p>
+        <ul className="grid gap-x-(--gutter) gap-y-14 md:col-span-12 md:grid-cols-2">
           {references.map((reference) => (
-            <li className="py-8 first:pt-0" key={reference.name}>
-              <figure>
+            <li className="border-t border-rule pt-6" key={reference.name}>
+              <figure className="flex h-full flex-col">
                 <blockquote lang="en">
-                  <p className="max-w-[60ch] text-lede text-ink">
-                    {reference.quote}
+                  <p className="max-w-[48ch] font-heading text-title text-pretty">
+                    &ldquo;{reference.quote}&rdquo;
                   </p>
                 </blockquote>
-                <figcaption className="mt-4 flex items-center gap-3.5">
+                <figcaption className="mt-6 flex items-center gap-4">
                   <img
-                    className="size-14 object-cover"
-                    src={reference.portrait}
                     alt={`${reference.name}, ${reference.position}`}
-                    width={176}
+                    className="size-16 object-cover"
+                    decoding="async"
                     height={176}
                     loading="lazy"
-                    decoding="async"
+                    src={reference.portrait}
+                    width={176}
                   />
-                  <span className="flex flex-col text-note leading-[1.35]">
-                    <b className="font-semibold text-foreground">{reference.name}</b>
-                    <span className="text-small text-faint">{reference.position}</span>
+                  <span className="flex flex-col text-body leading-snug">
+                    <b className="font-semibold">{reference.name}</b>
+                    <span className="text-faint">{reference.position}</span>
                   </span>
                 </figcaption>
               </figure>

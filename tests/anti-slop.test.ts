@@ -6,9 +6,11 @@
  * the tells: rounded cards on soft shadows, pill badges and buttons, a
  * centred hero, tinted bands. Breaking one of these rules is a bug, so the
  * rules a page's markup can carry are held here, on every page: no rounded
- * corner and no shadow. The home page is held to the rest: its heading set
- * flush left, one full-bleed colour block (the closing trial), and a hero
- * artefact that says it is an example and names the person who checked it.
+ * corner and no shadow, the hero heading set flush left, at most one
+ * full-bleed colour block (the closing trial), and a range of numbers set
+ * with an en dash. The home page closes on that block, and its hero
+ * artefact says it is an example and names the person who checked it;
+ * `tests/examples.test.ts` holds every other artefact to the same.
  *
  * Every assertion reads the emitted export, never a component.
  */
@@ -45,11 +47,9 @@ function sectionOf(main: string, id: string): string {
 const textOf = (html: string) =>
   decodeEntities(html.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 
-for (const locale of ["lt", "en"] as const) {
-  const home = homeOf(locale);
-
-  test(`${home.path} sets its hero flush left`, () => {
-    const hero = sectionOf(mainOf(fileFor(home.path)), "hero");
+for (const file of everyPage) {
+  test(`${file} sets its hero flush left`, () => {
+    const hero = sectionOf(mainOf(file), "hero");
     expect(hero).toMatch(/<h1\b/);
     /* Nothing in the hero centres its text, and the heading itself is not
      * pushed to the middle of its column. */
@@ -60,13 +60,28 @@ for (const locale of ["lt", "en"] as const) {
     expect(own).not.toContain("self-center");
   });
 
-  test(`${home.path} carries one full-bleed colour block, and it is the closing trial`, () => {
-    const main = mainOf(fileFor(home.path));
-    const blocks = [...main.matchAll(/<(\w+)\b[^>]*\bclass="([^"]*)"[^>]*>/g)].filter(([, , value]) =>
+  test(`${file} carries at most one full-bleed colour block, and only the closing trial`, () => {
+    const blocks = [...mainOf(file).matchAll(/<(\w+)\b[^>]*\bclass="([^"]*)"[^>]*>/g)].filter(([, , value]) =>
       value.split(/\s+/).map(utility).includes("bg-pen"),
     );
-    expect(blocks.length).toBe(1);
-    expect(blocks[0][0]).toMatch(/\sid="trial"/);
+    expect(blocks.length).toBeLessThanOrEqual(1);
+    for (const [tag] of blocks) expect(tag).toMatch(/\sid="trial"/);
+  });
+
+  test(`${file} writes a range of numbers with an en dash, never a hyphen`, () => {
+    /* "1–14 diena", not "1-14 diena". A date such as 2026-11-28 is not a
+     * range, so a run of digits joined to another by a hyphen on both sides
+     * is left alone. */
+    expect(/(?<![\d-])\d{1,3}-\d{1,3}(?![\d-])/.exec(textOf(mainOf(file)))?.[0] ?? null).toBeNull();
+  });
+}
+
+for (const locale of ["lt", "en"] as const) {
+  const home = homeOf(locale);
+
+  test(`${home.path} closes on the full-bleed trial block`, () => {
+    const trial = /<section\b[^>]*\sid="trial"[^>]*>/.exec(mainOf(fileFor(home.path)))?.[0] ?? "";
+    expect(classesOf(trial).map(utility)).toContain("bg-pen");
   });
 
   test(`${home.path} shows its hero artefact as an example, checked by the founder`, () => {

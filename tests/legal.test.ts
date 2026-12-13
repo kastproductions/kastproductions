@@ -111,3 +111,18 @@ test("no page claims a certification, insurance cover or a review note", () => {
     });
   }
 });
+
+/* The pages set as a document: a contents list beside a reading column.
+ * Every section of the text is linked from the contents, so a reader who
+ * came to check one thing finds it. */
+for (const locale of locales) {
+  for (const page of [privacyPage[locale], termsPage[locale]]) {
+    test(`${page.path} lists every section of its text in its contents`, () => {
+      const main = mainOf(fileFor(page.path));
+      const contents = /<nav\b[^>]*>([\s\S]*?)<\/nav>/.exec(main)?.[1] ?? "";
+      const ids = [...main.matchAll(/<h2\b[^>]*\sid="([^"]*)"/g)].map(([, id]) => id);
+      expect(ids.length).toBeGreaterThan(1);
+      for (const id of ids) expect(contents).toContain(`href="#${id}"`);
+    });
+  }
+}

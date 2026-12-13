@@ -46,14 +46,14 @@ export const exampleInvoice = {
   checkedOn: "2026-12-02",
   seller: {
     name: "UAB „Pavyzdys“",
-    code: "300000003",
-    vatCode: "LT100000000313",
+    code: "111111111",
+    vatCode: "LT111111111111",
     address: "Pavyzdžių g. 1, Vilnius",
   },
   buyer: {
     name: "UAB „Jūsų įmonė“",
-    code: "301234564",
-    vatCode: "LT100012345613",
+    code: "222222222",
+    vatCode: "LT222222222222",
     address: "Pavyzdžių g. 7, Vilnius",
   },
   net: "382,00",
@@ -181,26 +181,15 @@ export const home = localized({
     },
     price: {
       heading: "Kiek kainuoja",
-      hire: {
-        title: "Naujas darbuotojas",
-        total: "Penkios sąnaudų eilutės",
-        items: [
-          "Bruto darbo užmokestis",
-          "Darbdavio „Sodros“ įmokos",
-          "Atranka",
-          "Mokymas",
-          "Pavadavimas atostogų ir ligos metu",
-        ],
-      },
-      fee: {
-        title: "Atliktas darbas",
-        total: "Viena fiksuota kaina, visada mažesnė",
-        items: [
-          "Viena fiksuota mėnesio kaina",
-          "Nustatoma po bandymo pagal tikrą darbų apimtį",
-          "Visada mažesnė, nei jums kainuoja ši pozicija",
-        ],
-      },
+      hire: { title: "Naujas darbuotojas", total: "Penkios sąnaudų eilutės" },
+      fee: { title: "Atliktas darbas", total: "Viena fiksuota kaina, visada mažesnė" },
+      rows: [
+        { hire: "Bruto darbo užmokestis", fee: "Viena fiksuota mėnesio kaina" },
+        { hire: "Darbdavio „Sodros“ įmokos", fee: "Įskaičiuota" },
+        { hire: "Atranka", fee: "Nereikia" },
+        { hire: "Mokymas", fee: "Nereikia" },
+        { hire: "Pavadavimas atostogų ir ligos metu", fee: "Nereikia" },
+      ],
       note: "Konkrečios sumos čia nenurodau: kaina priklauso nuo jūsų darbų apimties, o ją parodo bandymas.",
     },
     founder: {
@@ -357,26 +346,15 @@ export const home = localized({
     },
     price: {
       heading: "What it costs",
-      hire: {
-        title: "A new hire",
-        total: "Five lines of cost",
-        items: [
-          "Gross salary",
-          "The employer’s social security contributions",
-          "Recruiting",
-          "Training",
-          "Cover for holidays and sick days",
-        ],
-      },
-      fee: {
-        title: "The finished work",
-        total: "One fixed fee, always lower",
-        items: [
-          "One fixed monthly fee",
-          "Set after the trial from the real volume",
-          "Always lower than the role costs you",
-        ],
-      },
+      hire: { title: "A new hire", total: "Five lines of cost" },
+      fee: { title: "The finished work", total: "One fixed fee, always lower" },
+      rows: [
+        { hire: "Gross salary", fee: "One fixed monthly fee" },
+        { hire: "The employer’s social security contributions", fee: "Included" },
+        { hire: "Recruiting", fee: "Not needed" },
+        { hire: "Training", fee: "Not needed" },
+        { hire: "Cover for holidays and sick days", fee: "Not needed" },
+      ],
       note: "I don’t print a number here: the fee depends on your volume, and the trial shows what that is.",
     },
     founder: {

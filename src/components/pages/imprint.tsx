@@ -1,15 +1,5 @@
-import { PageShell } from "@/components/page-shell";
-import {
-  FactRows,
-  FactTerm,
-  FactValue,
-  HeroTitle,
-  PageHero,
-  Row,
-  Section,
-  SplitBody,
-  SplitHead,
-} from "@/components/section";
+import { DocumentPage } from "@/components/document-page";
+import { FactRows, FactTerm, FactValue, Row } from "@/components/section";
 import {
   company,
   contactEmail,
@@ -27,7 +17,7 @@ import {
  * reader is here to check the company against the register, so a line the
  * register does not hold is worse than a line missing: nothing is added to
  * these six but the mailbox, so a reader who has finished checking can
- * write.
+ * write. It is set as a document (`DocumentPage`), in one reading column.
  */
 const copy = localized({
   lt: {
@@ -52,30 +42,31 @@ export function ImprintPage({ locale }: { locale: Locale }) {
     { label: labels.director, value: company.director },
   ];
   return (
-    <PageShell page={imprintPage[locale]}>
-      <PageHero>
-        <HeroTitle>{words.heading}</HeroTitle>
-      </PageHero>
-
-      <Section aria-labelledby="entry-title">
-        <SplitHead title={words.entryTitle} titleId="entry-title" />
-        <SplitBody>
-          <FactRows>
-            {entry.map((line) => (
-              <Row stack key={line.label}>
-                <FactTerm>{line.label}</FactTerm>
-                <FactValue translate={line.machine ? "no" : undefined}>{line.value}</FactValue>
+    <DocumentPage
+      heading={words.heading}
+      page={imprintPage[locale]}
+      sections={[
+        {
+          id: "entry",
+          title: words.entryTitle,
+          body: (
+            <FactRows>
+              {entry.map((line) => (
+                <Row stack key={line.label}>
+                  <FactTerm>{line.label}</FactTerm>
+                  <FactValue translate={line.machine ? "no" : undefined}>{line.value}</FactValue>
+                </Row>
+              ))}
+              <Row stack>
+                <FactTerm>{labels.email}</FactTerm>
+                <FactValue>
+                  <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+                </FactValue>
               </Row>
-            ))}
-            <Row stack>
-              <FactTerm>{labels.email}</FactTerm>
-              <FactValue>
-                <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
-              </FactValue>
-            </Row>
-          </FactRows>
-        </SplitBody>
-      </Section>
-    </PageShell>
+            </FactRows>
+          ),
+        },
+      ]}
+    />
   );
 }

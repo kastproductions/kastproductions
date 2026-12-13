@@ -58,6 +58,16 @@ for (const locale of ["lt", "en"] as const) {
     expect(hero.match(/<table\b/g)?.length).toBe(2);
   });
 
+  test(`${home.path} gives every cost of a hire its counterpart in the price ledger`, () => {
+    /* A ledger with a blank cell reads as unfinished: each row of the hire's
+     * costs says what the finished work puts against it. */
+    const cells = [...sectionOf(mainOf(fileFor(home.path)), "price").matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)];
+    expect(cells.length).toBeGreaterThan(0);
+    for (const [, cell] of cells) {
+      expect(decodeEntities(cell.replace(/<[^>]+>/g, "")).trim()).not.toBe("");
+    }
+  });
+
   test(`${home.path} links every work page of its language`, () => {
     const main = decodeEntities(mainOf(fileFor(home.path)));
     for (const page of workPages) {
