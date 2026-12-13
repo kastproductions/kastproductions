@@ -26,7 +26,7 @@ The client buys the finished work, not software: nothing to install, learn or ru
 
 ## Operating Context
 
-The work the site names: bookkeeping (source documents, purchase and sales invoices, bank reconciliation, monthly VAT and i.SAF), invoices (accounts payable and receivable, matching to orders, chasing overdue payments), payroll (pay, timesheets, holiday pay, Sodra and VMI filings), order administration, financial reporting (month-end pack, variances, consolidation prep), KYC/AML first-pass checks, credit control and collections, insurance claims intake, HR administration, public procurement documents and customs declarations. Calls to action are mailto links. There is no booking tool, and `bookingUrl` stays empty.
+The work the site names: bookkeeping (source documents, purchase and sales invoices, bank reconciliation, monthly VAT and i.SAF), invoices (accounts payable and receivable, matching to orders, chasing overdue payments), payroll (pay, timesheets, holiday pay, Sodra and VMI filings), order administration, financial reporting (month-end pack, variances, consolidation prep), KYC/AML first-pass checks, credit control and collections, insurance claims intake, HR administration, public procurement documents and customs declarations. Calls to action are mailto links. There is no booking tool and no form.
 
 ## Capabilities and Constraints
 

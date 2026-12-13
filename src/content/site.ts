@@ -16,7 +16,7 @@ export const contactEmail = "hello@kastproductions.com";
 
 /* Every call to action is a mailto, because the site is a static export with
  * no runtime. The subject names the page's work (or the trial, where a page
- * has no work), so it is both the door a click is counted under in the
+ * has no work), so it is both what a click is counted under in the
  * analytics and the first line the founder reads. */
 export const mailtoFor = (subject: string, body?: string) =>
   `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}${

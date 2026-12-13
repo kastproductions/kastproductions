@@ -105,8 +105,8 @@ export function readExport(file: string): string {
 
 /*
  * A page's own copy, without the chrome: the markup inside `<main>`, as the
- * build wrote it. The header and the footer link the doors, the mailbox and
- * the legal pages on every page, so a reader of the whole document cannot
+ * build wrote it. The header and the footer link the work pages, the mailbox
+ * and the legal pages on every page, so a reader of the whole document cannot
  * tell whether the page itself answers. A page with no main element has no
  * body to read, which is a failure and never an empty result.
  */

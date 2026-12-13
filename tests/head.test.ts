@@ -52,8 +52,9 @@ for (const route of indexableRoutes) {
     const document = readExport(route.file);
 
     /* A result prints about 60 characters of the title and about 160 of the
-     * description, and cuts the rest mid-word. The custom door shipped a
-     * 181-character description for months, because nothing measured one. */
+     * description, and cuts the rest mid-word. An earlier version of the site
+     * shipped a 181-character description for months, because nothing
+     * measured one. */
     expect(documentTitles(document)[0].length).toBeLessThan(60);
     expect(metaContents(document, "description")[0].length).toBeLessThan(160);
   });

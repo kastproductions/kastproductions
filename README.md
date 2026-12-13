@@ -1,72 +1,36 @@
 # KastProductions
 
-Website for KastProductions, a software agency in Vilnius, Lithuania. We build one standing agent for one company, deploy it into that company's own accounts, and keep it right after it is live.
+Website for KastProductions, Vilnius, Lithuania. KastProductions delivers finished back-office work to Lithuanian companies: bookkeeping, invoices, payroll, order administration, financial reporting, KYC/AML checks and more. An AI agent does most of the work, the founder checks every result and answers for it, and the client pays one fixed monthly fee, lower than the cost of the role, after a free two-week trial on its real documents. Documents stay in the EU.
+
+The site is Lithuanian at `/` and English under `/en`, with a twin of every page in each language.
 
 Live at [www.kastproductions.com](https://www.kastproductions.com).
 
+Read `PRODUCT.md` (what is sold, to whom, what the site must never claim), `CONTEXT.md` (the words the site and the code use) and `docs/adr/` (the decisions) before changing what the site says.
+
 ## Tech Stack
 
-- **Framework**: Next.js 16 (App Router, static export)
+- **Framework**: Next.js 16 (App Router, static export, two root layouts in route groups)
 - **Styling**: Tailwind CSS v4 utilities, and shadcn/ui components on Base UI (`components.json`, style `base-nova`). The theme lives in `src/app/globals.css`
-- **Fonts**: Schibsted Grotesk for every word a person wrote, and IBM Plex Mono for machine strings; both load through `next/font`, so the export serves them
+- **Fonts**: Newsreader for headings and Schibsted Grotesk for every other word, both through `next/font` with Latin Extended for the Lithuanian letters
 - **Language**: TypeScript (strict)
 - **Runtime**: Bun
 
 ## The design
 
-The site's design is called Signed off (ADR-0007): a cool white page,
-blue-black ink, one signature blue for the places a person acts, and
-Schibsted Grotesk in sentence case. It has one light theme and draws no
-pictures. `DESIGN.md` is the full system and `PRODUCT.md` is the brief; read
-both before a design change. Every page follows the same three rules, and
-breaking one is a bug.
+The design is called Checked (ADR-0010): a white page, near-black ink, headings in a transitional serif (Newsreader) in sentence case, body and controls in one sans (Schibsted Grotesk), and one muted olive (`#55600f`) for the places a person acts and for the mark that says a result was checked. There is one light theme and no drawn picture. `DESIGN.md` is the full system and `PRODUCT.md` the brief; read both before a design change. Every page follows the same rules, and breaking one is a bug.
 
-1. **A rule and a card are the only structure.** A `Band` is one course of
-   the page. A `Unit` splits it into a head column and a body column under one
-   rule that runs the width of the content. A `Card` holds a way to buy. The
-   examples (the console, the run record and the example run) are cards that
-   sit a little above the page on `shadow-sheet`, because they show what the
-   agent makes. Rows and lists sit on hairlines with no box around them. No
-   page holds an illustration or an ornament: where a page needs a picture,
-   it shows an example.
-2. **`signal` (the signature blue) means someone must act.** It marks the
-   gate the agent stops at and the one action a reader can take in a view:
-   the primary button, a link that leads on, the marker on a question that
-   opens. A rule, a number or a table cell is never blue. A surface set in
-   ink (`Band tone="ink"`, a `lead` plan, the footer) carries the `inverse`
-   utility, which turns the same variables over, so the primary button turns
-   white with ink type.
-3. **`font-mono` is a machine string.** A handle, a channel, a branch, a
-   timestamp, a diff, an issue key. Everything a person wrote, buttons and
-   labels included, is set in the text face, in sentence case.
+1. **A band, a unit and a rule are the structure.** A `Band` is one course of the page. A `Unit` splits it into a head column and a body column under one rule that runs the width of the content. Rows and lists sit on hairlines with no box around them. The only things lifted off the page are the example documents (`shadow-sheet`): what a client sends and what comes back.
+2. **The olive (`signal`) means someone acts, or something was checked.** It fills the primary button (the trial), sets a link that leads on, colours the check mark and the "Pavyzdys" / "Example" label. A rule, a number or a table cell is never olive.
+3. **The serif is for headings only.** The h1 (`text-display`) and a section's h2 (`text-headline`) are Newsreader at a book weight. Everything else, buttons and labels included, is Schibsted Grotesk in sentence case. There are no mono strings.
 
-A heading carries no emphasis of its own: no italic word, no coloured word,
-and no label above it. Its weight and size are the emphasis.
+A heading carries no emphasis of its own: no italic word, no coloured word, and no label above it.
 
-Motion is one orchestrated entrance per page, on load: the example console
-rises part by part and ends by drawing its signature line (in the hero of
-the home page and of the Slack page), or the run record ticks in on a
-product page. A page carries one or the other, never both, and nothing
-else on the site moves unless a reader asks it to. `prefers-reduced-motion`
-gets the end state immediately.
+Motion is one entrance, on the home page only: the hero's hand-back panel rises part by part and ends on the founder's check (`data-entrance` in `src/components/hand-back.tsx`). Nothing else moves unless a reader asks it to, and `prefers-reduced-motion` gets the end state at once.
 
-A number in front of a row means the rows are a sequence. Only the steps an
-agent takes in order earn `<Rows sequence>`: the four stations of a run on a
-product page, the steps on a job page, and the steps of a build on the home
-page.
+A number in front of a row means the rows are a sequence. Only the steps an agent takes in order earn `<Rows sequence>`.
 
-Every style is a utility in the component that draws it. A font size is a
-step on the type ramp in `globals.css` (`text-display`, `text-headline`,
-`text-body`, `text-note`, `text-caption`, `text-label` and the rest, listed
-in `DESIGN.md`), never an arbitrary value: the Impeccable detector flags a
-size off the ramp. A shape that recurs
-across pages is a component in `src/components/section.tsx` or
-`src/components/plan-card.tsx`, and a control is a shadcn/ui component in
-`src/components/ui`, themed to the palette in its own source. Add or update
-one with `bunx --bun shadcn@latest add <name>`; check `--diff` first, because
-every file in `src/components/ui` carries local changes. Colours are the
-semantic tokens in `globals.css` (`text-prose`, `text-faint`,
-`border-hairline`, `bg-signal`, and shadcn's own), never a raw value.
+Every style is a utility in the component that draws it. A font size is a step on the type ramp in `globals.css` (`text-display`, `text-headline`, `text-lede`, `text-body`, `text-note`, `text-label` and the rest, listed in `DESIGN.md`), never an arbitrary value. Colours are the semantic tokens in `globals.css` (`text-prose`, `text-faint`, `border-hairline`, `bg-signal`, and shadcn's own), never a raw value. A shape that recurs across pages is a component in `src/components/section.tsx`, and a control is a shadcn/ui component in `src/components/ui`, themed in its own source. Add or update one with `bunx --bun shadcn@latest add <name>`; check `--diff` first, because every file in `src/components/ui` carries local changes.
 
 ## Getting Started
 
@@ -87,395 +51,230 @@ bun run test
 bun run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the site.
+Open [http://localhost:3000](http://localhost:3000) for the Lithuanian site and [http://localhost:3000/en](http://localhost:3000/en) for the English one.
+
+## The two languages
+
+Lithuanian is the default and lives at the root, with Lithuanian paths; English lives under `/en` (ADR-0009). The static export has no middleware, so the language is fixed by where a page's file sits:
+
+- `src/app/(lt)/layout.tsx` is the root layout of every Lithuanian page and `src/app/(en)/layout.tsx` of every English one. Route groups do not change URLs, so `(lt)/apie/page.tsx` is `/apie` and `(en)/en/about/page.tsx` is `/en/about`. Both layouts render `RootDocument` from `src/app/root-document.tsx`, which writes `<html lang>`, the fonts, the skip link, the site-wide graph and the analytics, so the two layouts differ in the language and nothing else.
+- `src/app/global-not-found.tsx` is the 404 (`experimental.globalNotFound` in `next.config.ts`), because no layout sits above both languages. It is in Lithuanian, with a way into each home page.
+- Every page has a **page record** per language, made in pairs with `twinPages({ lt, en })`, so each record names its twin. `pageMetadata` turns a record into the title, description, canonical URL, `hreflang` alternates (`lt`, `en` and `x-default`, which names the Lithuanian page), robots directive and unfurl fields. The header's language switch leads to the twin.
+- Every word is written once per language with `localized({ lt, en })`. The Lithuanian copy fixes the type and the English copy must match it key for key, so a missing translation fails `tsc`.
+
+Lithuanian copy is natural business Lithuanian, the register of the outreach email. English copy is British English. The voice is first person singular: one founder checks the work.
 
 ## Project Structure
 
 ```
 src/app/
-  layout.tsx           # Root layout: fonts, site-wide metadata, the site-wide graph,
-                       #   analytics
-  page.tsx             # Home: hero with the example console, clients, the work an
-                       #   agent can take, how a build goes, why it is safe,
-                       #   channels, prices, the founder, questions, closing call to
-                       #   action;
-                       #   metadata and graph built from its page record
-  custom/page.tsx      # The custom door: the jobs we take, how a custom build goes,
-                       #   what the spec settles, channels, price; metadata and graph
-                       #   built from its page record
-  backlog/page.tsx     # Our coding agents on a client's backlog: Managed and Sprint,
-                       #   their prices from `backlogPlans`, and an example run
-  content-publishing/page.tsx
-  social-scheduling/page.tsx
-  support-ticket-triage/page.tsx
-  about/page.tsx       # Who is behind the work: the founder, the companies he has
-                       #   shipped for, and the six references with their portraits,
-                       #   which print here and nowhere else
-  failed-payment-recovery/page.tsx
-  shopify-operations/page.tsx
-                       # The five jobs, one per page. Each route hands its record to the
-                       #   component; the record and every word about that job live on
-                       #   the job in content.ts
-  issue-to-pull-request/page.tsx
-                       # One ready-made product on its own page. The route hands the
-                       #   product to the component; every word of the product and its
-                       #   copy date live on the product in content.ts
-  slack/page.tsx       # The one channel with a page: how a person addresses an agent in
-                       #   Slack, what the gate looks like there, what the client provides,
-                       #   and what Teams needs that Slack does not. Every sentence about
-                       #   either channel is one Flue's documentation states
-  privacy/page.tsx     # What the site collects, who processes it, how long it is kept
-  terms/page.tsx       # What a build buys and what the monthly work covers, from the
-                       #   prices and the lead time the content module holds
-  imprint/page.tsx     # The register entry: legal name, legal form, code, VAT number,
-                       #   registered address, director. It prints `company` and the
-                       #   mailbox under it, and nothing else
-  contact/page.tsx     # The two ways to reach us, what follows a message, and who the
-                       #   reader is writing to, printed from `company` and `location`
-  eval-suite/page.tsx  # The first explainer: what an eval suite is, how it runs on every
-                       #   change, and what happens when correct cannot be written down.
-                       #   It sells nothing and prints no price
-  content.ts           # Brand constants, client list, founder references, every word
-                       #   of both doors and of every job, and the page records: the
-                       #   path, title, description and copy date of every page we
-                       #   write by hand
-  head-directives.ts   # What a page tells a machine in its head. `pageMetadata` builds
-                       #   all of it from a page record: title, description, canonical
-                       #   URL, indexing directive and unfurl fields
-  structured-data.ts   # The schema.org graph: the nodes true everywhere, and
-                       #   `pageNodes`, which builds what a page adds from that same
-                       #   record: the page with the date its copy changed and the
-                       #   questions it answers, the service it sells, the breadcrumb
-  globals.css          # The theme: shadcn's variables set to the Signed off palette,
-                       #   the site's own tokens beside them, the `inverse` surface,
-                       #   the type ramp, the breakpoints, the entrance keyframes, and
-                       #   the few base rules no component owns
-  theme.ts             # The page colour as hex, for the viewport and the manifest
-  opengraph-image.tsx  # Open Graph image, rendered at build time
-  manifest.ts          # Web app manifest
-  robots.ts            # robots.txt
-  sitemap.ts           # sitemap.xml, one entry per page record, stating the date each
-                       #   record holds
-  llms.txt/route.ts    # llms.txt, the plain-text index an answer engine (a model that
-                       #   answers a question from the web) reads: one Markdown link per
-                       #   page record, with its description
-  not-found.tsx        # The page a wrong address lands on. Carries no canonical and
-                       #   no robots directive of its own: the framework writes the
-                       #   `noindex` there, and a second beside it is a contradiction
-  icon.svg             # Favicon, drawn as the brand mark
+  (lt)/
+    layout.tsx           # Root layout of every Lithuanian page
+    page.tsx             # / (the home page)
+    buhalterine-apskaita/, saskaitu-apdorojimas/, darbo-uzmokestis/,
+    uzsakymu-administravimas/, finansines-ataskaitos/, kyc-aml-patikros/
+                         # The six work pages
+    apie/, kontaktai/    # About, contact
+    privatumas/, salygos/, rekvizitai/
+                         # Privacy, terms, imprint
+    unfurl.png/route.tsx # The Lithuanian unfurl card, written to out/unfurl.png
+  (en)/
+    layout.tsx           # Root layout of every English page
+    en/                  # The same pages under /en, English paths
+      unfurl.png/route.tsx  # The English unfurl card, out/en/unfurl.png
+  root-document.tsx      # What both root layouts render: <html lang>, fonts, skip link,
+                         #   site-wide graph, analytics; and site-wide metadata
+  global-not-found.tsx   # The 404, a whole document of its own
+  head-directives.ts     # `pageMetadata`: everything a page tells a machine in its head,
+                         #   from its record; `languageAlternates`, which the sitemap uses too
+  structured-data.ts     # The schema.org graph: Organization, founder (Person), WebSite and
+                         #   one Service on every page; each page's WebPage (FAQPage where
+                         #   it prints questions) and breadcrumb
+  unfurl-card.tsx        # The Open Graph card, drawn per language from the home heading
+  sitemap.ts             # sitemap.xml: both languages, each page's date and alternates
+  llms.txt/route.ts      # llms.txt: every page in both languages with its description
+  robots.ts, manifest.ts # robots.txt and the web app manifest
+  globals.css            # The Checked theme: tokens, type ramp, breakpoints, the inverse
+                         #   surface, the entrance keyframes, the few base rules
+  theme.ts               # The page colour as hex, for the viewport and the manifest
+  icon.svg, favicon.ico  # The brand mark
+src/content/             # Every fact and every shared word, in both languages
+  index.ts               # Re-exports the rest, and `indexablePages`: every page record,
+                         #   both languages, which the sitemap, llms.txt and the suite walk
+  locale.ts              # The two locales, `localized`, the Open Graph locale names
+  records.ts             # `PageRecord`, `twinPages`, `pageUrl`
+  site.ts                # Facts written once (brand, mailbox, founder, register entry,
+                         #   clients, references), the trial action, the price rule, and
+                         #   the words of the header and the footer
+  home.ts                # The home page's records and every word it prints, the FAQ included
+  work.ts                # The eleven kinds of work; the six with pages, each with its
+                         #   records and copy (`workPageList`)
+  pages.ts               # The records of about, contact and the legal pages
 src/components/
-  site-chrome.tsx      # Header, footer and nameplate, shared by every page. The
-                       #   header links the about page, and the footer links privacy,
-                       #   terms, the imprint and the contact page from every page
-  mobile-nav.tsx       # The header's menu button on a narrow screen. Loads the
-                       #   sheet on first press, so no page ships it up front
-  menu-sheet.tsx       # The header's links in a sheet, mounted open by that press
-  section.tsx          # The shapes every page is built from: band, unit, hero
-                       #   (with its example beside it, and its calls to action),
-                       #   lede, note, pull link, rows
-  plan-card.tsx        # One way to buy as a card, and the grid the cards sit in
-  ui/                  # shadcn/ui components, themed to the palette in their source
-  channels-section.tsx # Where a standing agent is reachable, and what wakes it
-  product-page.tsx     # One ready-made product, on its own page
-  clients-strip.tsx    # The client companies as one strip, on the home page and the
-                       #   about page
-  job-page.tsx         # One job we take, on its own page
-  job-rows.tsx         # The jobs we take, as rows, on the home page and the door
-  run-record.tsx       # The example run, on a product page
-  agent-console.tsx    # The example agent, in the hero of the home page and the
-                       #   Slack page: a sign-off slip with its nameplate, the
-                       #   exchange, and the gate it stops at
-  stop-point.tsx       # Where an agent stops for a person, on a product or job page
-  analytics.tsx        # Vercel Web Analytics: the tracker this deployment serves,
-                       #   and one event per call to action clicked
-src/lib/
-  utils.ts             # `cn`, which merges class names
+  pages/                 # One component per kind of page, drawn in either language:
+                         #   home, work-page (all six), about, contact, privacy, terms,
+                         #   imprint, and legal-document (what the legal pages share)
+  page-shell.tsx         # Header, main, footer and the page's own graph nodes
+  site-chrome.tsx        # The header (links, language switch, trial) and the footer
+  mobile-nav.tsx         # The header's menu button on a narrow screen; loads the sheet
+  menu-sheet.tsx         #   on first press, so no page ships it up front
+  section.tsx            # The shapes every page is built from: Band, Unit, UnitHead,
+                         #   HeroFrame, HeroTitle, Lede, Prose, Rows, FactRows, PullLink,
+                         #   TrialAction and TrialBand (the one action)
+  hand-back.tsx          # The hero's two example documents and the page's one entrance
+  clients-strip.tsx      # The companies the founder built software for
+  analytics.tsx          # Vercel Web Analytics tags, and one event per mailto click
+  ui/                    # shadcn/ui components (accordion, badge, button, sheet)
+src/lib/utils.ts         # `cn`, which knows every step of the type ramp
 public/
-  reviewers/           # Portraits for the references on the about page
-  logo.png             # icon.svg at 512px, for the Organization node in the graph
-                       #   and the manifest's installable icon
-tests/
-  export.ts            # Shared helpers: the export root, a file reader, the file a
-                       #   record's page was written to, the body of a page, tag parsing,
-                       #   a JSON-LD reader, the indexable routes, which follow the page
-                       #   records, and every page a reader can land on
-  head.test.ts         # One h1, a self-referencing canonical, and the title and
-                       #   description each record states, each unique and short
-                       #   enough to print whole; the sitemap and robots file
-  opengraph.test.ts    # An unfurl image, title and description per route, and one
-                       #   robots directive on the 404; the image is a 1200 by 630
-                       #   PNG set on the paper colour the manifest states
-  sitemap.test.ts      # Real dates, no build time, and no Host directive
-  llms-txt.test.ts     # The plain-text index lists the URLs the sitemap lists, with
-                       #   the description each record states
-  structured-data.test.ts  # The company states only what it can support
-  home.test.ts         # The home page's section order, its one offer, its questions,
-                       #   its words, and the /work redirect
-  page-graph.test.ts   # Each route describes itself: the date its copy changed, the
-                       #   printed prices as offers, the questions the home page
-                       #   answers, and one spelling of the site URL in every identifier
-  analytics.test.ts    # Every page loads the tracker and counts a mailto click
-  legal.test.ts        # Every page links privacy, terms and the imprint, and the
-                       #   imprint prints every register fact `company` holds
-  links.test.ts        # No page is an orphan: both job lists lead to a job page and it
-                       #   leads on to the custom door; the ready-made door leads to
-                       #   every product in the catalogue
-  contact.test.ts      # Every booking link points where `callHref` points, every page
-                       #   leads to the contact page, and the contact page prints the
-                       #   company it names
-  about.test.ts        # The founder node points at the about page, every header links
-                       #   it, and the page prints every client and every reference
-                       #   as `content.ts` holds them
-  definition-lists.test.ts  # Everything inside a definition list sits in a term or a
-                       #   value, so a screen reader reads it with its term
-  images.test.ts       # Every img has alt text, a size and a file; every drawing a name
-  examples.test.ts     # Every synthetic part carries the Example label
-  accessibility.test.ts  # No heading skips a level; every drawing is named or hidden
-  chrome.test.ts       # The header and the footer use no internal term
-  job-pages.test.ts    # A job page and the product page read in one order, and
-                       #   print the steps, prerequisites and prices content.ts holds
-  custom-slack-eval.test.ts  # The custom, Slack and eval suite pages: buyer words,
-                       #   the custom prices in one shape on the door and every job
-                       #   page, the Flue links, no price on an explainer
-  backlog.test.ts      # The backlog page numbers no section
-  vocabulary.test.ts   # A spend cap caps a session, never a task, on every page
-  theme.test.ts        # One light theme, the fonts from the export, every colour
-                       #   through a token, the skip link, and no illustration
-vercel.json            # Redirects from retired URLs; content type for the Open Graph image
+  reviewers/             # Portraits for the references on the about page
+  logo.png               # icon.svg at 512px, for the Organization node and the manifest
+tests/                   # The suite; see "Tests"
+vercel.json              # Permanent redirects from every retired URL
 ```
 
 ## Tests
 
-`bun run test` builds the export and then reads it with `bun test`. The suite has one seam: the
-files in `out/`. It asserts what a crawler sees and what the page tells the tracker, and it
-imports no page component, no metadata object and no route handler.
+`bun run test` builds the export and then reads it with `bun test`. The suite has one seam: the files in `out/` (ADR-0001). It asserts what a crawler, an unfurl scraper, a screen reader and the tracker read, and it imports no page component, no metadata object and no route handler.
 
-That seam was chosen for a reason worth remembering. Next.js merges metadata shallowly, so a page
-that declares its own `openGraph` object silently loses the inherited image. Our metadata objects
-look correct while the built page unfurls blank, which means a test over the metadata objects
-would have passed through the whole fault. Only the build output shows it.
+That seam was chosen for a reason worth remembering. Next.js merges metadata shallowly, so a page that declares its own `openGraph` object silently loses the inherited image. A metadata object can look correct while the built page unfurls blank, which means a test over the objects would pass through the whole fault. Only the build output shows it.
 
-The route list comes from `indexablePages`, the list of page records the sitemap walks, so a
-page or a product added to the content module is covered with no test edit. What a page may
-offer comes off the same lists: the two doors and a product page offer the prices they print,
-a job page the door's, and every other written page offers nothing, so a page added to
-`writtenPages` is held to stating no offer in that one edit. A route the suite cannot find in
-the export is a failure, never a skip.
+The content module is imported for one reason: the route list follows `indexablePages`, the list the sitemap walks, so a pair of page records added there is covered in both languages with no test edit. A route the suite cannot find in the export is a failure, never a skip.
 
-What the suite is not for: the shape of a metadata object, the text of a source file, or a
-snapshot of a page. Copy changes often, and a suite that pins copy gets deleted.
+What the suite is not for: the shape of a metadata object, the text of a source file, or a snapshot of a page. No test pins a sentence. Copy changes often, and a suite that pins copy gets deleted.
 
-The Rich Results Test and the Search Console coverage report stay manual. A local suite tells you
-what the build emitted, never what Google accepted.
+```
+tests/
+  export.ts                 # Shared helpers: the export root, the routes from the page
+                            #   records, readers for tags, meta, links and JSON-LD
+  head.test.ts              # One h1, a self canonical, the record's title and description,
+                            #   short enough to print whole; the sitemap and robots file
+  languages.test.ts         # <html lang> per locale; every page names its twin and
+                            #   x-default and is named back; the switch leads to the twin;
+                            #   no euro amount on any page; the trial mail on both home pages
+  sitemap.test.ts           # Real dates, no build time, the same alternates as each head
+  llms-txt.test.ts          # llms.txt lists the sitemap's URLs, each with its description
+  opengraph.test.ts         # A card per language, 1200 by 630 on the paper colour; each
+                            #   page's image, title, description and og:locale; robots
+  structured-data.test.ts   # The company, founder, site and one Service on every page,
+                            #   no offer; the logo; the profiles
+  page-graph.test.ts        # Each page's own node: date, language, breadcrumb, no price
+  questions.test.ts         # The questions a page prints are its FAQ node, and only those
+  home.test.ts              # The home page's section order, its examples, its work links
+  work-pages.test.ts        # The six work pages: numbered steps, an example hand-back,
+                            #   the trial mail named for the work, the way back to the list
+  about.test.ts, contact.test.ts, legal.test.ts
+                            # Who answers, how to write, the legal pages and the register
+  examples.test.ts          # Every synthetic part carries the Example label in its language
+  motion.test.ts            # One entrance at most; reduced motion gets the end state
+  theme.test.ts             # One light theme, the fonts, every colour through a token
+  accessibility.test.ts, definition-lists.test.ts, images.test.ts
+                            # Heading order, named icons, dl structure, alt text and sizes
+  chrome.test.ts            # The header and the footer use no word CONTEXT.md avoids
+  analytics.test.ts         # Every page loads the tracker and counts a mailto click
+  redirects.test.ts         # Every retired path redirects permanently to a built page
+```
+
+The Rich Results Test and the Search Console coverage report stay manual. A local suite tells you what the build emitted, never what Google accepted.
 
 ## Content
 
-Every word of both doors and of every job we take lives in `src/app/content.ts`, along with the facts the copy carries: the prices, the profiles, and the page records with the day each page's copy last changed. What a page tells a machine rather than a reader is not there, and neither is the prose a shared component prints on every page of a kind. The metadata each page derives from its record, with the unfurl image and the indexing directive, lives in `src/app/head-directives.ts`, and the schema.org graph in `src/app/structured-data.ts`. The vocabulary is fixed in `CONTEXT.md`, and the decisions that shape the site, the test seam and where prose lives among them, are recorded in `docs/adr/`.
+Every fact the copy carries and every word more than one page prints lives in `src/content/`, once per language under the same key. ADR-0004 says where the rest goes: a page of which there is one (about, contact, each legal page) keeps its prose in its own component in `src/components/pages/`, written with `localized`; a kind of page that shares markup (the six work pages) keeps its words on its records, and one component draws them all. A sentence that more than one page prints, such as the trial promise or the price rule, is written once in `site.ts`.
 
-The prices there are real: `prices` for the four ways to buy, and the `prices` field on each product and on `custom`. A build price is a floor, because the work follows the number of systems the agent touches. A monthly price buys the upkeep the home page's build steps describe: the eval suite on every change, the fixes and the monthly report. Change a number here only when the business changes it.
+What a page tells a machine rather than a reader is not in the content module: the head is `src/app/head-directives.ts` and the graph is `src/app/structured-data.ts`.
 
-The printed price is also the only source for the machine-readable offer in the graph. `src/app/structured-data.ts` reads the number and the currency out of the string, so a price cannot say one thing to a reader and another to a crawler. Because every price we print is a floor, it requires the `From` and states a minimum, never a fixed price. A format it cannot read throws and fails the build, rather than emitting an empty offer nobody notices or calling a fixed price a floor. A page offers the prices it prints and no others: the home page offers `homePlans` and the backlog page `backlogPlans`, the plans filed under each page's path, so a plan a page does not print is a plan its graph does not claim. One offer states one number, which is the `amount`, so a way to buy whose `per` words carry a second figure ("to build, then from €1,500 a month") offers its build floor and leaves the monthly one in prose. `custom.prices` and a product's prices avoid that by holding the build and the monthly price as two prices, and a way to buy would have to print them as two lines to do the same. The Self-run and Custom agent plans build their one line from those two prices (`buildThenMonthly` in `content.ts`), so each number is written once.
+No price number is printed anywhere (ADR-0008). The fee is set after the trial from the real volume, so the site prints the price rule (`priceRule`) and the graph states one Service with no offer. `tests/languages.test.ts` fails a page that prints a euro amount, and `tests/page-graph.test.ts` a graph that states a price.
 
-`company` holds what the Lithuanian register of legal entities holds: the legal name, the legal form, the registration code, the VAT number, the registered address and the director. The imprint prints those six, and `contactEmail` under them so a reader who has finished checking can write; nothing else goes on that page. `tests/legal.test.ts` fails if one of the six stops appearing there. A reader is on that page to check us against the register, so a detail we cannot point at in the register does not go in. Note that `company.registeredAddress` is not `location`: the copy says Vilnius, where the studio works, and the register holds an address in the Lazdijai district.
+`company` holds what the Lithuanian register of legal entities holds: the legal name, the legal form, the registration code, the VAT number, the registered address and the director. The imprint prints those six under `registerLabels`, and `contactEmail` under them; nothing else goes on that page. `company.registeredAddress` is not `location`: the copy says Vilnius, where the founder works, and the register holds an address in the Lazdijai district.
 
-`legalPages` is privacy, terms and the imprint, in the order the footer prints them. It is one list because three things read it: `writtenPages`, the footer, and the suite's footer check. A fourth page of this kind is a record and a route file, as any page is.
-
-`evalSuitePage` is the first explainer: one page on one part of the mechanism, written for the reader who searches the part. An explainer sells nothing and prints no price, so it states no offer, as every written page that is not a door does; it stays out of the header and the footer, and the home page hands a reader on to it from the section it explains. A second explainer is a record in `writtenPages` and a route file.
-
-`openPrices` is `prices` with the catalogue rule applied: a way to buy that depends on a ready-made product stays off every page until one runs. The terms page prints that whole list, and the home page and the backlog page each print the part filed under their own path, so no page prints a price the terms do not explain.
-
-`bookingUrl` is the one constant the owner sets once a booking link exists. `callHref` and `callCta` read it: while it is empty every booking link says "Ask for a call", because it opens a mail and books nothing; once it is set, they say "Book a call". `callHref` is where they go, and every booking link on the site, the contact page's included, is `callHref`: set the URL and all of them point at it in the next build, with no other edit. While it is empty, `callHref` falls back to a `mailto:` with `callSubject`, "First call", so a click on it still names the door the reader came through; once it is set, that click leaves the site instead of opening a mail client, and the `mailto` event in `## Analytics` below stops counting it. `tests/contact.test.ts` knows a booking link by that destination and not by its words, so once the URL is set, a page still carrying the fallback mailto fails there. `contactEmail` is the mailbox the whole site uses, the privacy page included: it is the route by which a visitor's own words reach us. The contact page prints it with `contactSubject`, so a mail written from there says so.
+The privacy and terms texts carry an OWNER REVIEW note on their records in `src/content/pages.ts`: the owner reads both, and the Lithuanian copy, before the site goes live.
 
 ## Adding a page
 
-A page is one record and one route file. The record is the one place its path, title,
-description and copy date are written, and everything a machine reads follows from it: the
-canonical URL, the indexing directive, the unfurl fields, the sitemap entry with its date, the
-line in `llms.txt`, the page's own graph nodes, and the suite's coverage of all of them.
+A page is one pair of records and two route files, one per language.
 
-1. Add the record in the page records section of `src/app/content.ts`, and put it in
-   `writtenPages`. The about page is the worked example, and `src/app/about/page.tsx` is
-   what the route file below grew into:
+1. Add the records with `twinPages` in the content module (`pages.ts` for a page of which there is one), and put the pair in `indexablePages` in `src/content/index.ts`:
 
    ```ts
-   export const aboutPage: PageRecord = {
-     path: "/about",
-     title: `${founder}, founder`,
-     description: "The sentence a search result prints under the title, under 160 characters.",
-     date: "2026-09-21",
-   };
-
-   export const writtenPages: PageRecord[] = [
-     homePage,
-     customPage,
-     ...legalPages,
-     evalSuitePage,
-     aboutPage,
-     contactPage,
-     slackPage,
-     backlogPage,
-   ];
+   export const aboutPage = twinPages({
+     lt: { path: "/apie", title: "...", name: "Apie", description: "...", date: "2026-12-13" },
+     en: { path: "/en/about", title: "...", name: "About", description: "...", date: "2026-12-13" },
+   });
    ```
 
-2. Add the route file at the path the record states, here `src/app/about/page.tsx`:
+2. Write the page once in `src/components/pages/`, taking the locale, with its prose in `localized({ lt, en })`, wrapped in `PageShell` with the page's record. A page that prints questions passes the same list as `questions`, and its graph states an FAQ node.
+
+3. Add the two route files, which only hand the component the language:
 
    ```tsx
-   import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-   import { aboutPage } from "../content";
-   import { pageMetadata } from "../head-directives";
-   import { graphHtml, pageNodes } from "../structured-data";
+   // src/app/(lt)/apie/page.tsx
+   import { AboutPage } from "@/components/pages/about";
+   import { aboutPage } from "@/content";
+   import { pageMetadata } from "../../head-directives";
 
-   export const metadata = pageMetadata(aboutPage);
-
-   const graph = graphHtml(pageNodes(aboutPage));
-
-   export default function About() {
-     return (
-       <>
-         <SiteHeader route={aboutPage.path} />
-         <main id="main">{/* the page */}</main>
-         <SiteFooter route={aboutPage.path} />
-         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: graph }} />
-       </>
-     );
-   }
-   ```
-
-Nothing else moves: the graph suite reads what a written page may offer off `writtenPages`, so
-a page that prints no price is held to stating no offer with no test edit. The second argument
-is what the page prints, and a page passes only what it has. A page that prints a price passes
-`pageNodes(aboutPage, { prices })` and gets the service node with one offer per price; a page
-that prints none states no offer. A page that answers questions passes
-`pageNodes(aboutPage, { questions })`, or both keys together, and its node says
-it is an FAQ page and carries every question with its answer. Pass the same array the page
-renders, because a second list drifts from the copy on the first edit. The title on the record
-is the page's own and `pageMetadata` puts the brand after it, so keep the two together under
-about 60 characters. The date is the day the copy last changed, read with
-`git log -1 --date=short -- <file>`, so editing the words on a page means editing its date in
-the same commit; the route file states the date nowhere, because the graph and the sitemap both
-read it off the record.
-
-## A job page
-
-The home page lists the five jobs we take, and a job is also the phrase a buyer types into a
-search engine, so a job earns a page of its own. That page is still one record and one route
-file, and the record is the `page` field on the job in `src/app/content.ts`: a `JobPage` is a
-page record with the words that page prints about the job added to it, so nothing about the
-job is written twice. The prose the five pages share, their section headings among it, is in
-`src/components/job-page.tsx`, which draws them all.
-
-1. Write the page on the job, in the jobs section of `src/app/content.ts`:
-
-   ```ts
-   export const failedPaymentRecovery: JobPage = {
-     path: "/failed-payment-recovery",
-     title: "Failed payment recovery agent", // written for a search result
-     description: "...",
-     date: "2026-11-20",
-     heading: "An agent that works last night's failed payments.", // written for the reader
-     lede: "...",
-     authority: "On its own, it reads Stripe, ...", // one of the three in CONTEXT.md, in buyer words
-     gate: "It stops before a message leaves your company. ...",
-     steps: [{ title: "Reads the night's failures", body: "..." }],
-     systems: [{ name: "Stripe", role: "..." }],
-     subject: "Failed payment recovery", // the mail subject, and the door in an event
-     more: "How the follow-up works", // the words the two job lists link with
-   };
-   ```
-
-   Then hang it off the job: `{ title: "Failed-payment follow-up", ..., page: failedPaymentRecovery }`.
-
-2. Add the route file at the path the record states, here
-   `src/app/failed-payment-recovery/page.tsx`:
-
-   ```tsx
-   import { JobPage } from "@/components/job-page";
-   import { failedPaymentRecovery } from "../content";
-   import { pageMetadata } from "../head-directives";
-
-   export const metadata = pageMetadata(failedPaymentRecovery);
+   export const metadata = pageMetadata(aboutPage.lt);
 
    export default function Page() {
-     return <JobPage page={failedPaymentRecovery} />;
+     return <AboutPage locale="lt" />;
    }
    ```
 
-Nothing else moves. `jobPages` reads the pages off `jobs` and `indexablePages` carries them, so
-the sitemap entry, the `llms.txt` line, the canonical, the unfurl and the graph nodes follow;
-`src/components/job-rows.tsx` links the page from the home page and from the custom door,
-because the job holds it; and `src/components/job-page.tsx` draws every job page, so five jobs
-stay one page in five voices rather than five pages drifting apart.
+   The English one is the same under `src/app/(en)/en/about/page.tsx`, with `aboutPage.en` and `locale="en"`.
 
-A job page prints the custom door's prices, read from `custom.prices`, and no number of its
-own: a job we shape an agent around is custom work, and the door is where it is priced. It
-states one of the three authorities in `CONTEXT.md` and the gate that authority stops at, in a
-buyer's words: the page heads the gate "Where it stops for a person", and neither term is
-printed. `tests/links.test.ts` holds it to being reachable: both job lists link to it and it
-leads on to the door. `tests/job-pages.test.ts` holds it, and the product page, to the order a
-buyer reads in: the steps and where the agent stops, the systems, the channels and the price.
+Nothing else moves: the canonical, the alternates, the language switch, the unfurl fields, the sitemap entry with its date, the `llms.txt` lines, the graph nodes and the suite's coverage all follow from the records. A record's title is the page's own and `pageMetadata` puts the brand after it, so keep the two under about 60 characters, and the description under 160. The date is the day the copy last changed (`git log -1 --date=short -- <file>`), so editing the words on a page means editing its date in the same commit.
 
-## The catalogue
+## Adding a kind of work
 
-`products` holds only a product that runs today, and today it holds issue to pull request. A job we have not built yet belongs to the custom door, on the custom page or on a job page of its own. Were the array empty, the home page's work list would open with the five jobs, the Self-run and Managed plans would stay off every price list, out of the offers in every graph and off the terms, and no product would appear in the nav, the sitemap or `llms.txt`. `openPrices` and the home page's work list both read the array, so the plans and the list switch together.
+`work` in `src/content/work.ts` lists every kind of work we take, in both languages, named the way a vacancy names it. Each one must pass the fit test in `CONTEXT.md`. A kind of work without a page is one entry there: the home page lists it.
 
-A product takes two edits, because `output: "export"` refuses a dynamic route segment that generates no paths. Issue to pull request is the worked example:
+A kind of work with a page is an entry in `workPageList` as well: the `work` it is about (found by its English name with `workNamed`), its record pair, and its copy in both languages (`WorkPageCopy`: heading, lede, what the client sends, the steps, what is checked, where it stops for a person, the signatory, an example hand-back). Then add the two route files:
 
-1. Add it to `products` in `src/app/content.ts`:
+```tsx
+// src/app/(en)/en/bookkeeping/page.tsx
+import { WorkPage } from "@/components/pages/work-page";
+import { workPageAt } from "@/content";
+import { pageMetadata } from "../../../head-directives";
 
-   ```ts
-   export const products: Product[] = [issueToPullRequest];
-   ```
+const entry = workPageAt("/en/bookkeeping");
 
-2. Add its route, named after its `slug`, in `src/app/issue-to-pull-request/page.tsx`:
+export const metadata = pageMetadata(entry.record.en);
 
-   ```tsx
-   import { ProductPage } from "@/components/product-page";
-   import { issueToPullRequest, productPage } from "../content";
-   import { pageMetadata } from "../head-directives";
+export default function Page() {
+  return <WorkPage entry={entry} locale="en" />;
+}
+```
 
-   export const metadata = pageMetadata(productPage(issueToPullRequest));
-
-   export default function Page() {
-     return <ProductPage product={issueToPullRequest} />;
-   }
-   ```
-
-Nothing else moves. The door, the nav entry, the sitemap entry and its date, the `llms.txt` line, the two ready-made plans, the product page, its canonical, its unfurl and its graph nodes with the service and one offer per price all follow from the array. A product page keeps no record of its own: `productPage` reads one off the product, so the path, the title, the description and the date arrive with it, and `indexablePages` carries it to the sitemap and the suite. The `date` on the product is the day its words last changed, and it moves with them the way a written page's date does. `tests/links.test.ts` holds the ready-made door to leading to every product in the array, because the door's `href` is written by hand and the route follows the slug.
+`workPages` is derived from `workPageList`, so the footer, the home page's link to it, the sitemap, `llms.txt`, the graph's `serviceType` and the suite pick it up. The trial mail from the page is titled with the work's name (`workTrialSubject`).
 
 ## Claims
 
 Every claim on the page is either verifiable or labelled as an example.
 
-Real, and may be stated as fact: the 17 client companies, the 6 references with portraits, and the prices. All of them live in `src/app/content.ts`.
+Real, and may be stated as fact: the 17 companies the founder built software for and the 6 references about him, quoted as written in English in both languages; the register entry; the data residency facts (EU servers, Claude through the AWS Bedrock EU region, the agent on the client's own servers on request). The companies and references are evidence of who does the work, not clients of this offer, and every page that prints them heads them as his software career.
 
-The strictest case is `company`, which the imprint prints: every line of it is in the Lithuanian register of legal entities, and the reader is there to check one against the other. A legal page that states a fact the register does not hold is worse than no legal page, so nothing goes on the imprint, the privacy page or the terms that is not already in `content.ts` or in the register. That rule kept four things off those pages: a named supervisory authority, a governing law, a fixed retention period for mail, and the name of whoever runs the mailbox. The privacy page states the retention it can state, which is the 24 hours the analytics hash lives and a deletion on request, and it points at Vercel's own privacy notice for what the host keeps rather than summarising a document we do not control. Each of the four is the owner's to decide before the site states it.
+Synthetic, and labelled wherever a reader could read it as fact: the hero's two documents on the home page and the example hand-back on each work page. Each carries a visible "Pavyzdys" / "Example" label (a `Badge` with `variant="signal"`, the word from `chrome.example`), and the element that holds it carries `data-example`, which `tests/examples.test.ts` holds to the label. A new synthetic part takes the same mark. There is no client, case study, metric or testimonial for this offer yet. Do not invent one, and do not put an invented figure in a slot that reads as a statistic.
 
-Also checkable, and worth keeping checkable: the channel lists in `channels` are the channels [Flue](https://flueframework.com/docs/ecosystem/) verifies, split into the chat channels a person addresses an agent in and the services that wake one with an event. The Slack page at `src/app/slack/page.tsx` says how one of those channels behaves, and every sentence it states about Slack or Teams is one Flue's [Slack](https://flueframework.com/docs/ecosystem/channels/slack/) or [Teams](https://flueframework.com/docs/ecosystem/channels/teams/) channel documentation states; the page links both so a reader can check. The four items in `stack.ours` are the pieces Flue does not provide, so we write them. If Flue's ecosystem or its feature set moves, these lists and that page move with it.
+The legal pages state nothing the company cannot back: no certification, no audited standard, no insurance, no "GDPR compliant". `tests/legal.test.ts` fails a page that claims one.
 
-Synthetic, and labelled as an example wherever a visitor could read it as fact: the agent console in `src/components/agent-console.tsx` (on the home page and the Slack page), the example spec in `src/components/spec-sheet.tsx` (on the home page), the run record in `src/components/run-record.tsx` (on a product page), the example run on the backlog page, and the `work` table on a product page. Each one carries a visible "Example" label, a `Badge` with `variant="signal"`, and the element that holds it carries `data-example`. `tests/examples.test.ts` holds every `data-example` block to its label, and holds the synthetic words the content module prints (the console's handle, the work table's briefs) to sitting inside such a block. A new synthetic part takes the same mark. There is no case study, metric, press mention or named client for any agent we have built. Do not invent one, and do not put an invented figure in a slot that reads as a statistic.
-
-Other people's names belong to them. Flue is Apache-2.0, and §6 of that licence permits the descriptive use of the name, so we write "Flue" in text with a link, never as a logo, and never in a way that implies Flue endorses us. Never adopt a name from somebody else's repository as a KastProductions product name: a product is named for the outcome it delivers.
+Other people's names belong to them. Claude and AWS are named in text where data residency is explained, never as logos.
 
 ## Deployment
 
 The site is a static export (`output: "export"` in `next.config.ts`). Vercel hosts production and pull request previews from `./out`.
 
-The site runs on Vercel, and `vercel.json` carries two settings the static export cannot express on its own:
+`vercel.json` carries the permanent redirects for every URL the old site served (ADR-0008): the retired pages go to `/` (or, for `/failed-payment-recovery`, to the invoice processing page), the old English `/about`, `/contact`, `/privacy`, `/terms` and `/imprint` go to their `/en/...` twins, and the two old unfurl image URLs (`/og.png`, `/opengraph-image`) go to `/unfurl.png`. `tests/redirects.test.ts` lists the retired paths itself, so a redirect dropped from the file fails there.
 
-- Permanent redirects from the retired `/work`, `/standing-agents` and `/og.png` URLs to the matching page or section. `/about` and `/contact` are pages now, so nothing redirects them.
-- A `Content-Type: image/png` header for `/opengraph-image`. Next.js writes that file without an extension, and a static host would otherwise serve it as a download.
+No `Content-Type` header is needed. `llms.txt` and the two `unfurl.png` cards are written under their own names, extension and all, so a static host reads the type off the extension. The cards are route handlers rather than the `opengraph-image` file convention, because inside a route group Next.js appends a hash to a metadata route's path; `src/app/unfurl-card.tsx` explains.
 
-`llms.txt` needs no such header. The build writes it under its own name, extension and all, so a static host reads the content type off the `.txt` the way it already does for `robots.txt`.
-
-The Open Graph image fetches Schibsted Grotesk from Google Fonts during `bun run build`, so the build machine needs network access. It reads its colours from the tokens in `src/app/globals.css`, the same tokens the page uses, and its URL in `src/app/head-directives.ts` carries a version query: a scraper caches an unfurl on the image URL for months, so redrawing the image means bumping that query in the same commit.
+The unfurl cards fetch Newsreader and Schibsted Grotesk from Google Fonts during `bun run build`, so the build machine needs network access. They read their colours from the tokens in `src/app/globals.css`. Their URL in `src/app/head-directives.ts` carries a version query: a scraper caches an unfurl on the image URL for months, so redrawing the card means bumping `unfurlVersion` in the same commit.
 
 ## Analytics
 
-The site counts visits with Vercel Web Analytics. The processor is Vercel Inc., the company that already serves the site: the tracker sets no cookie and stores nothing on the visitor's device, a visitor is identified by a hash of the incoming request, and that hash is discarded 24 hours later. That is why the site carries no consent banner. The data points it keeps per visit are listed in [Vercel's privacy documentation](https://vercel.com/docs/analytics/privacy-policy), which is the source a privacy policy should state, rather than this file.
+The site counts visits with Vercel Web Analytics (ADR-0002). The processor is Vercel Inc., the company that already serves the site: the tracker sets no cookie and stores nothing on the visitor's device, a visitor is identified by a hash of the incoming request, and that hash is discarded 24 hours later. That is why the site carries no consent banner. The data points it keeps per visit are listed in [Vercel's privacy documentation](https://vercel.com/docs/analytics/privacy-policy), which is the source a privacy policy should state, rather than this file.
 
-`src/components/analytics.tsx` writes two tags into every page the build emits: the queue stub Vercel documents for plain HTML, and a deferred `script` tag for `/_vercel/insights/script.js`. The deployment serves that path itself, so no third-party host is contacted, and the path exists only once Web Analytics is turned on for the project in the Vercel dashboard. A page view counts both on a fresh load and on a client-side move between pages. An ad blocker that blocks `/_vercel/insights/*` drops the visit: the per-deployment script path that works around this needs the `@vercel/analytics` package and a seed the package reads at build time, and we render the tags ourselves.
+`src/components/analytics.tsx` writes two tags into every page the build emits: the queue stub Vercel documents for plain HTML, and a deferred `script` tag for `/_vercel/insights/script.js`. The deployment serves that path itself, so no third-party host is contacted, and the path exists only once Web Analytics is turned on for the project in the Vercel dashboard. An ad blocker that blocks `/_vercel/insights/*` drops the visit.
 
-While `bookingUrl` is empty, every call to action on the site is a `mailto:` link, so a click on one is the nearest thing to a conversion the site can observe. One delegated listener counts them all as a `mailto` event. Its `door` is the mail subject the link carries, which is how this site names the door a reader came through, and its `page` is the path they clicked from. Custom events need a Vercel Pro plan. Page views do not, so a project on the Hobby plan counts visits and drops events.
+Every call to action is a `mailto:` link (there is no booking tool and no form), so a click on one is the nearest thing to a conversion the site can observe. One delegated listener counts them all as a `mailto` event. Its `door` is the mail subject the link carries, which names the page's work ("Nemokamas bandymas: Buhalterinė apskaita") or the trial, and its `page` is the path the reader clicked from. Custom events need a Vercel Pro plan. Page views do not, so a project on the Hobby plan counts visits and drops events.
 
 ## Environment Variables
 
