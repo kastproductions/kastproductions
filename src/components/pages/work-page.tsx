@@ -109,6 +109,21 @@ function Lines({ items, marker }: { items: string[]; marker?: ReactNode }) {
 
 const checkMark = <CheckIcon aria-hidden className="mt-1.5 size-4 shrink-0 text-signal-foreground" />;
 
+/* One list in the hand-back: what was done, ticked, or what waits for the
+ * client, open. */
+function HandBackList({ items, marker }: { items: string[]; marker: ReactNode }) {
+  return (
+    <ul className="mt-3 flex flex-col gap-2.5">
+      {items.map((item) => (
+        <li className="flex gap-2.5 text-note leading-snug text-prose" key={item}>
+          {marker}
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /* The made-up hand-back, set as a document and labelled as an example in
  * the page's language. */
 function HandBack({ locale, example }: { locale: Locale; example: WorkPageCopy["example"] }) {
@@ -123,23 +138,15 @@ function HandBack({ locale, example }: { locale: Locale; example: WorkPageCopy["
         <Badge variant="signal">{chrome[locale].example}</Badge>
       </div>
       <p className="meta mt-5 text-muted-foreground">{labels.done}</p>
-      <ul className="mt-3 flex flex-col gap-2.5">
-        {example.done.map((item) => (
-          <li className="flex gap-2.5 text-note leading-snug text-prose" key={item}>
-            <CheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-signal-foreground" />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
+      <HandBackList
+        items={example.done}
+        marker={<CheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-signal-foreground" />}
+      />
       <p className="meta mt-6 text-muted-foreground">{labels.waiting}</p>
-      <ul className="mt-3 flex flex-col gap-2.5">
-        {example.waiting.map((item) => (
-          <li className="flex gap-2.5 text-note leading-snug text-prose" key={item}>
-            <CircleIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-faint" />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
+      <HandBackList
+        items={example.waiting}
+        marker={<CircleIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-faint" />}
+      />
       <p className="mt-6 flex items-center gap-2 border-t border-hairline pt-4 text-note text-prose">
         <CheckIcon aria-hidden className="size-4 shrink-0 text-signal-foreground" />
         <span>
