@@ -6,9 +6,10 @@
  *
  * Every line below the heading comes from the page records, in both
  * languages, which is the same list the sitemap walks and the same list
- * carrying the metadata that asks a crawler to index a page. A page added to `indexablePages` is therefore
- * listed here in that one edit, and a page we do not ask anyone to index is
- * absent from both files without a second rule saying so.
+ * carrying the metadata that asks a crawler to index a page. A page added
+ * to `indexablePages` is therefore listed here in that one edit, and a page
+ * we do not ask anyone to index is absent from both files without a second
+ * rule saying so.
  *
  * `output: "export"` renders a route handler once at build time and writes
  * its body to a file named after the route, so this one emits `out/llms.txt`.

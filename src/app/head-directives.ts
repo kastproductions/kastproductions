@@ -43,11 +43,14 @@ import {
 const unfurlPath: Localized<string> = { lt: "/unfurl.png", en: "/en/unfurl.png" };
 const unfurlVersion = 1;
 
+/* The card's size, which the drawing in `unfurl-card.tsx` reads too, so the
+ * size the head states is the size of the file. */
+export const unfurlSize = { width: 1200, height: 630 } as const;
+
 function openGraphImage(locale: Locale) {
   return {
     url: `${unfurlPath[locale]}?v=${unfurlVersion}`,
-    width: 1200,
-    height: 630,
+    ...unfurlSize,
     type: "image/png",
   } as const;
 }

@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { brand, contactEmail, home, type Locale, location } from "@/content";
+import { unfurlSize } from "./head-directives";
 
 /*
  * The card a link to this site unfurls with, drawn once per language and
@@ -19,7 +20,6 @@ import { brand, contactEmail, home, type Locale, location } from "@/content";
  * `Content-Type` header for it. `pageMetadata` in `head-directives.ts` names
  * the card of a page's language.
  */
-const unfurlSize = { width: 1200, height: 630 };
 
 /*
  * The page's own tokens, read from globals.css at build time. A preview that

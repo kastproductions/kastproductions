@@ -29,8 +29,9 @@ const tracker = "/_vercel/insights/script.js";
  *
  * The subject of the mail names the page's work, or the trial from a page
  * with no work, so it is the event's `door` (the key keeps the name it was
- * first counted under, so the dashboard's history stays one series). A link to the bare address carries no
- * subject and reads as `address`. `page` is the path the reader clicked from.
+ * first counted under, so the dashboard's history stays one series). A link
+ * to the bare address carries no subject and reads as `address`. `page` is
+ * the path the reader clicked from.
  *
  * `window.va` is the tracker's queue. The stub is the one Vercel documents for
  * plain HTML: it holds a call made before the loader has run, and the tracker
