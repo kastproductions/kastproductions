@@ -1,0 +1,64 @@
+/*
+ * The home page, in each language, as a reader receives it.
+ *
+ * The home page makes the outreach email's promise believable in the order a
+ * finance lead doubts it (spec, "Home page order"): what you get, which work,
+ * how the trial and the month run, who checks and who signs, where the data
+ * stays, what it costs against the hire, who is behind it, the questions,
+ * and one action. A section out of order answers a doubt before it is
+ * raised, or after the reader has left, so the order is held here by the
+ * sections' ids, never by their words.
+ *
+ * Every assertion reads the emitted export. The work pages come from the
+ * page records, so each one ticket 03 adds is held to being linked from the
+ * home page of its language with no edit here.
+ */
+import { expect, test } from "bun:test";
+import { homeOf, workPages } from "../src/content";
+import { decodeEntities, fileFor, mainOf } from "./export";
+
+/* The ids of the sections a page's main element holds, in document order. */
+function sectionIds(main: string): string[] {
+  return [...main.matchAll(/<section\b[^>]*\sid="([^"]*)"/g)].map(([, id]) => id);
+}
+
+/* The markup of one section of a page's main, by its id. */
+function sectionOf(main: string, id: string): string {
+  const found = new RegExp(`<section\\b[^>]*\\sid="${id}"[^>]*>([\\s\\S]*?)</section>`).exec(main);
+  if (!found) throw new Error(`the page has no section with id ${id}.`);
+  return found[1];
+}
+
+const order = [
+  "hero",
+  "work",
+  "how",
+  "checks",
+  "data",
+  "price",
+  "founder",
+  "questions",
+  "trial",
+];
+
+for (const locale of ["lt", "en"] as const) {
+  const home = homeOf(locale);
+
+  test(`${home.path} tells the offer in the spec's order`, () => {
+    expect(sectionIds(mainOf(fileFor(home.path)))).toEqual(order);
+  });
+
+  test(`${home.path} shows what you send and what comes back as two examples in its hero`, () => {
+    /* `tests/examples.test.ts` holds every example to its label; this holds
+     * the hero to showing both documents. */
+    const hero = sectionOf(mainOf(fileFor(home.path)), "hero");
+    expect(hero.match(/\sdata-example\b/g)?.length).toBe(2);
+  });
+
+  test(`${home.path} links every work page of its language`, () => {
+    const main = decodeEntities(mainOf(fileFor(home.path)));
+    for (const page of workPages) {
+      expect(main).toContain(`href="${page[locale].path}"`);
+    }
+  });
+}

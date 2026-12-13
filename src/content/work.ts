@@ -11,9 +11,9 @@ import { trial } from "./site";
  * home page without one. Each passes the fit test in CONTEXT.md.
  *
  * The one-line summaries of the six are the spec's "What the agent does".
- * The five without a page are drafts until checked against the `EN` and
+ * The names and summaries of the five without a page follow the `EN` and
  * `LT` maps in `scripts/emails.py` of the lead pipeline, which the spec
- * names as their source.
+ * names as their source (checked on 2026-12-13).
  * ------------------------------------------------------------------------- */
 export type Work = {
   /* The role, as a vacancy names it. */
@@ -66,38 +66,38 @@ export const work: Work[] = [
     }),
   },
   {
-    name: localized({ lt: "Skolų valdymas ir išieškojimas", en: "Credit control and collections" }),
+    name: localized({ lt: "Skolų administravimas", en: "Credit control and collections" }),
     summary: localized({
-      lt: "seka pradelstus įsiskolinimus, siunčia priminimus ir parengia dokumentus išieškojimui",
-      en: "tracks overdue balances, sends reminders and prepares the collection file",
+      lt: "seka pradelstas sąskaitas, siunčia priminimus, derina mokėjimo grafikus ir rengia ataskaitas",
+      en: "tracks overdue invoices, sends reminders, agrees payment plans and reports",
     }),
   },
   {
-    name: localized({ lt: "Draudimo žalų registravimas", en: "Insurance claims intake" }),
+    name: localized({ lt: "Žalų administravimas", en: "Insurance claims intake" }),
     summary: localized({
-      lt: "nuskaito gautus pranešimus apie žalą, patikrina dokumentus ir užregistruoja žalos bylą",
-      en: "reads incoming claims, checks the documents and opens the claim file",
+      lt: "priima pranešimus apie žalas, patikrina dokumentus pagal draudimo sąlygas ir parengia sprendimo projektą jūsų ekspertui",
+      en: "takes in claims, checks the documents against the policy and drafts a decision for your adjuster",
     }),
   },
   {
     name: localized({ lt: "Personalo administravimas", en: "HR administration" }),
     summary: localized({
-      lt: "rengia darbo sutartis ir įsakymus, tvarko atostogų apskaitą",
-      en: "prepares employment contracts and orders, and keeps the leave records",
+      lt: "rengia darbo sutartis, įsakymus ir „Sodros“ pranešimus, tvarko darbo laiko žiniaraščius ir atostogų apskaitą",
+      en: "drafts employment contracts, orders and Sodra notifications, and keeps the timesheets and leave records",
     }),
   },
   {
     name: localized({ lt: "Viešųjų pirkimų dokumentai", en: "Public procurement documents" }),
     summary: localized({
-      lt: "surenka pasiūlymo dokumentus ir patikrina juos pagal pirkimo sąlygas",
-      en: "assembles the tender documents and checks them against the requirements",
+      lt: "peržiūri pirkimų dokumentus, sutikrina reikalavimus ir parengia pasiūlymus",
+      en: "reviews tender documents, checks the requirements and prepares submissions",
     }),
   },
   {
-    name: localized({ lt: "Muitinės deklaracijos", en: "Customs declarations" }),
+    name: localized({ lt: "Muitinės deklaravimas", en: "Customs declarations" }),
     summary: localized({
-      lt: "parengia muitinės deklaracijas pagal sąskaitas ir gabenimo dokumentus",
-      en: "prepares customs declarations from the invoices and shipping documents",
+      lt: "parengia muitinės deklaracijas pagal sąskaitas, CMR važtaraščius ir pakavimo lapus",
+      en: "prepares customs declarations from invoices, CMRs and packing lists",
     }),
   },
 ];

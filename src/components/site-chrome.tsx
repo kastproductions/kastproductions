@@ -135,6 +135,10 @@ export function SiteHeader({ page }: Chrome) {
           <LanguageSwitch className={headerLinkClass} locale={locale} twin={twin} />
         </nav>
 
+        {/* On the narrowest screens the trial button gives way to the menu
+         * button, which holds the same action. "Nemokamas bandymas" needs
+         * about 28rem of header beside the name and the menu, so both
+         * languages hand it over below that width. */}
         <div className="ml-auto inline-flex shrink-0 items-center md:ml-0">
           <a
             className={cn(buttonVariants({ size: "sm" }), "max-md:px-3 max-[28rem]:hidden")}
