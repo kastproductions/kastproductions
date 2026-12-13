@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { contactEmail, type Locale, localized, trial, trialHref } from "@/content";
@@ -6,226 +6,141 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /*
- * The shapes every page is built from, so a page states what a block is and
- * never restates how it looks. A page is a stack of bands. A band holds a
- * unit: the heading column and the body column, under one rule that runs the
- * width of the content.
- * Type that recurs across pages (the hero heading, a lede, a note, a pull
- * link, a row of label and body, the trial action) is a component here
- * rather than a string of utilities copied into every page file.
+ * The shapes every page is built from (ADR-0011), so a page states what a
+ * block is and never restates how it looks.
+ *
+ * A page is a stack of `Section`s, each under a full-width ink rule, each
+ * holding the twelve-column grid. Inside it a section picks its own form:
+ * the label-left split (`SplitHead` in columns 1–4, `SplitBody` in 5–12), a
+ * signature row, a table, a timeline. No two sections of a page share a
+ * form. The first screen is a `PageHero` and the last a `TrialBlock`, the
+ * one full-bleed colour block a page may carry.
  */
 
-type Tone = "paper" | "panel" | "ink";
-
-const tones: Record<Tone, string> = {
-  paper: "",
-  panel: "bg-secondary",
-  /* `ink` turns the theme over for everything inside the band: the band is
-   * set in the ink colour. */
-  ink: "inverse",
-};
-
-/* A full-width section with the band rhythm. `flush` is the first band on a
- * page, with a shorter top. */
-export function Band({
-  tone = "paper",
-  flush = false,
+/* A course of the page: a full-width ink rule over it (`rule={false}` for
+ * the first, under the header's own rule), the section rhythm, and the
+ * grid. Children place themselves on it with `md:col-span-*`. */
+export function Section({
+  rule = true,
   className,
+  inner,
+  children,
   ...props
-}: ComponentProps<"section"> & { tone?: Tone; flush?: boolean }) {
+}: ComponentProps<"section"> & { rule?: boolean; inner?: string }) {
   return (
     <section
-      className={cn(
-        "py-(--band)",
-        flush && "pt-[clamp(2.5rem,5vw,4.5rem)]",
-        tones[tone],
-        className,
-      )}
+      className={cn("py-(--section)", rule && "border-t border-rule", className)}
       {...props}
-    />
+    >
+      <div className={cn("wrap grid-page gap-y-8", inner)}>{children}</div>
+    </section>
   );
 }
 
-/* A heading column and a body column under the section's rule. They stack
- * below lg. `across` stacks them at every width, for a body that takes the
- * full width under its heading (see `UnitHead`). */
-export function Unit({
-  across = false,
-  className,
-  ...props
-}: ComponentProps<"div"> & { across?: boolean }) {
-  return (
-    <div
-      className={cn(
-        "wrap grid items-start gap-6 border-t border-line pt-8 lg:pt-10",
-        across
-          ? "lg:gap-10"
-          : "lg:grid-cols-[var(--head-col)_minmax(0,1fr)] lg:gap-(--split)",
-        className,
-      )}
-      {...props}
-    />
-  );
+/* A section's h2: the serif at headline size, flush left. */
+export function SectionTitle({ className, ...props }: ComponentProps<"h2">) {
+  return <h2 className={cn("font-heading text-headline text-balance", className)} {...props} />;
 }
 
-/* The heading column: the section's h2, then whatever the page says beside
- * it. It stays in view while the body scrolls, from lg up. `across` is for a
- * section whose body takes the full width under it (a price list, a quote):
- * from lg the h2 keeps the heading column, what the page says beside it moves
- * into the body column on the same line, and nothing sticks. Put such a head
- * in a `Unit` with `across` too, so the body runs the width of the content. */
-export function UnitHead({
+/* The label-left form: the heading in columns 1–4, which stays in view
+ * from lg while the body scrolls, and the body (`SplitBody`) in columns
+ * 5–12. Both sit straight in a `Section`. */
+export function SplitHead({
   title,
   titleId,
-  across = false,
   children,
 }: {
   title: ReactNode;
   titleId?: string;
-  across?: boolean;
   children?: ReactNode;
 }) {
   return (
-    <div
-      className={cn(
-        "flex flex-col items-start",
-        across
-          ? "lg:grid lg:grid-cols-[var(--head-col)_minmax(0,1fr)] lg:items-baseline lg:gap-x-(--split) lg:[&>*:nth-child(n+2)]:col-start-2 lg:[&>p]:mt-0 lg:[&>p]:max-w-(--measure)"
-          : "lg:sticky lg:top-24",
-      )}
-    >
-      <h2
-        className="font-heading text-headline font-medium text-balance"
-        id={titleId}
-      >
-        {title}
-      </h2>
+    <div className="flex flex-col items-start gap-5 md:col-span-4 lg:sticky lg:top-24 lg:self-start">
+      <SectionTitle id={titleId}>{title}</SectionTitle>
       {children}
     </div>
   );
 }
 
-/* The short paragraph under a section's h2. */
-export function HeadNote({ className, ...props }: ComponentProps<"p">) {
-  return (
-    <p
-      className={cn(
-        "mt-4 max-w-(--measure) text-note leading-relaxed text-muted-foreground lg:max-w-[36ch]",
-        className,
-      )}
-      {...props}
-    />
-  );
+/* What a section says beside its heading: ink, at body size. */
+export function SplitNote({ className, ...props }: ComponentProps<"p">) {
+  return <p className={cn("max-w-[34ch] text-body text-ink", className)} {...props} />;
 }
 
-/* The body column. A paragraph set straight in it reads as body copy, a
- * `Note` included, and its links are the olive. */
-export function UnitBody({ className, ...props }: ComponentProps<"div">) {
+/* The body column of a split. */
+export function SplitBody({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
-      className={cn(
-        "min-w-0 [&>p]:max-w-(--measure) [&>p]:text-body [&>p]:leading-[1.65] [&>p]:text-prose [&>p_a]:text-signal-foreground [&>p+p]:mt-4",
-        className,
-      )}
+      className={cn("min-w-0 md:col-span-8 md:col-start-5", className)}
       {...props}
     />
   );
 }
 
-/* A paragraph of body copy at reading measure. */
-export function Prose({ className, ...props }: ComponentProps<"p">) {
-  return (
-    <p
-      className={cn(
-        "mt-4 max-w-(--measure) text-body leading-[1.65] text-prose first:mt-0 [&_a]:text-signal-foreground",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-/* The hero column: heading, lede, actions, stacked. */
-export function HeroCopy({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("flex flex-col gap-6", className)} {...props} />;
-}
-
-/* The first screen of a page: the hero column. A page with words only sets
- * it left aligned at reading width; the home page sets it `centered`, with
- * the heading, the lede and the action on one axis (ADR-0010). */
-export function HeroFrame({
-  centered = false,
-  className,
+/* The first screen of a page: the copy column flush left in columns 1–7
+ * (the `HeroTitle`, the `Lede`, the action), and the page's document
+ * artefact in columns 8–12 where it has one (below the action on a phone).
+ * A page with words only lets the copy run to column 10. */
+export function PageHero({
+  aside,
   children,
-}: {
-  centered?: boolean;
-  className?: string;
-  children: ReactNode;
-}) {
+  ...props
+}: ComponentProps<"section"> & { aside?: ReactNode }) {
   return (
-    <div className={cn("wrap", className)}>
-      <HeroCopy
-        className={cn(
-          "max-w-[52rem]",
-          centered && "mx-auto items-center text-center *:mx-auto",
-        )}
-      >
+    <Section
+      className="pt-[clamp(2rem,4vw,3.5rem)] pb-[clamp(3.5rem,6vw,6rem)]"
+      inner="gap-y-12 items-start"
+      rule={false}
+      {...props}
+    >
+      <div className={cn("flex flex-col items-start gap-7", aside ? "lg:col-span-7" : "lg:col-span-10")}>
         {children}
-      </HeroCopy>
-    </div>
+      </div>
+      {aside ? <div className="min-w-0 md:col-span-9 lg:col-span-5 lg:col-start-8 lg:pt-4">{aside}</div> : null}
+    </Section>
   );
 }
 
 export function HeroTitle({ className, ...props }: ComponentProps<"h1">) {
   return (
     <h1
-      className={cn(
-        "max-w-[20ch] font-heading text-display font-medium text-balance",
-        className,
-      )}
+      className={cn("max-w-[13ch] font-heading text-display text-balance", className)}
       {...props}
     />
   );
 }
 
-export function Lede({
-  wide = false,
-  className,
-  ...props
-}: ComponentProps<"p"> & { wide?: boolean }) {
+/* The paragraph under the h1, in the sans, ink. */
+export function Lede({ className, ...props }: ComponentProps<"p">) {
+  return <p className={cn("max-w-[44ch] text-lede text-pretty text-ink", className)} {...props} />;
+}
+
+/* A paragraph set in the serif at statement size: what a section says
+ * first and loudest. */
+export function Statement({ className, ...props }: ComponentProps<"p">) {
+  return <p className={cn("max-w-[38ch] font-heading text-statement text-pretty", className)} {...props} />;
+}
+
+/* A paragraph of body copy at reading measure. */
+export function Prose({ className, ...props }: ComponentProps<"p">) {
   return (
     <p
-      className={cn(
-        "max-w-[54ch] text-lede leading-[1.5] text-pretty text-prose",
-        wide && "max-w-(--measure)",
-        className,
-      )}
+      className={cn("mt-4 max-w-(--measure) text-body text-prose first:mt-0", className)}
       {...props}
     />
   );
 }
 
-/* A side remark under a block. */
+/* A side remark under a block, at body size in the faint ink. */
 export function Note({ className, ...props }: ComponentProps<"p">) {
-  return (
-    <p
-      className={cn(
-        "mt-5 max-w-(--measure) text-note leading-relaxed text-muted-foreground",
-        className,
-      )}
-      {...props}
-    />
-  );
+  return <p className={cn("mt-6 max-w-(--measure) text-body text-faint", className)} {...props} />;
 }
 
 /* The row of calls to action. Below sm each button takes the full row. */
 export function Actions({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
-      className={cn(
-        "mt-2 flex flex-wrap items-center gap-3 max-sm:*:flex-[1_1_100%]",
-        className,
-      )}
+      className={cn("flex flex-wrap items-center gap-x-7 gap-y-4 max-sm:*:flex-[1_1_100%]", className)}
       {...props}
     />
   );
@@ -238,43 +153,48 @@ const trialWords = localized({
 
 /*
  * The one action a reader can take, wherever a page offers it: the trial
- * button, filled in the olive, the promise that makes it safe to press, and
- * the mailbox in plain text for a reader whose browser has no mail client.
+ * button in the red pen, the promise that makes it safe to press, and the
+ * mailbox in plain text for a reader whose browser has no mail client.
  * `subject` names the page's work, so a click is counted under it and the
- * founder's first line says what the reader wants; a page with no work
- * leaves it out and the mail is titled as the trial.
+ * founder's first line says what the reader wants. On the closing block
+ * (`onPen`) the button turns paper with ink type and the words turn white.
  */
 export function TrialAction({
   locale,
   subject,
+  onPen = false,
   className,
+  children,
 }: {
   locale: Locale;
   subject?: string;
+  onPen?: boolean;
   className?: string;
+  children?: ReactNode;
 }) {
   const href = trialHref(locale, subject);
   return (
-    <div className={cn("flex flex-col gap-4", className)}>
-      <Actions className="mt-0">
-        <a className={buttonVariants({ size: "lg" })} href={href}>
+    <div className={cn("flex flex-col items-start gap-5", className)}>
+      <Actions>
+        <a className={buttonVariants({ size: "lg", variant: onPen ? "paper" : "default" })} href={href}>
           {trial[locale].cta}
-          <ArrowUpRightIcon data-icon="inline-end" />
+          <ArrowRightIcon aria-hidden="true" data-icon="inline-end" />
         </a>
+        {children}
       </Actions>
-      <p className="max-w-[46ch] text-note leading-relaxed text-muted-foreground">
+      <p className={cn("max-w-[48ch] text-body", onPen ? "text-pen-foreground" : "text-prose")}>
         {trial[locale].promise}
       </p>
-      <p className="meta font-normal text-faint [&_a]:text-foreground">
+      <p className={cn("text-note", onPen ? "text-pen-foreground" : "text-faint [&_a]:text-ink")}>
         {trialWords[locale].or} <a href={href}>{contactEmail}</a>
       </p>
     </div>
   );
 }
 
-/* The band a page closes on: a heading, a line, and the trial action, set
- * on the panel tone so the page ends on the one thing to do. */
-export function TrialBand({
+/* The block a page closes on: the one full-bleed colour block, in the red
+ * pen, with the heading in white serif at display size and the trial. */
+export function TrialBlock({
   locale,
   heading,
   subject,
@@ -286,22 +206,30 @@ export function TrialBand({
   children?: ReactNode;
 }) {
   return (
-    <Band aria-labelledby="trial-title" id="trial" tone="panel">
-      <Unit className="border-t-0 pt-0 lg:pt-0">
-        <UnitHead title={heading} titleId="trial-title">
-          {children ? <HeadNote>{children}</HeadNote> : null}
-        </UnitHead>
-        <TrialAction locale={locale} subject={subject} />
-      </Unit>
-    </Band>
+    <section
+      aria-labelledby="trial-title"
+      className="bg-pen py-[clamp(4rem,9vw,8rem)] text-pen-foreground"
+      id="trial"
+    >
+      <div className="wrap grid-page gap-y-10">
+        <h2 className="max-w-[14ch] font-heading text-display text-balance md:col-span-10" id="trial-title">
+          {heading}
+        </h2>
+        <div className="flex flex-col gap-8 md:col-span-8 lg:col-span-6 lg:col-start-7">
+          {children ? <p className="max-w-[46ch] text-lede">{children}</p> : null}
+          <TrialAction locale={locale} onPen subject={subject} />
+        </div>
+      </div>
+    </section>
   );
 }
 
 const pullClass =
-  "text-note font-semibold text-signal-foreground underline decoration-signal/35 decoration-1 underline-offset-[0.3em] transition-[text-decoration-color] hover:decoration-signal";
+  "font-medium text-ink underline decoration-1 underline-offset-[0.3em] transition-colors hover:text-pen";
 
-/* A link onward, in the olive. A page on this site goes through
- * next/link; a mailbox or another site is a plain anchor. */
+/* A link onward, in ink with its underline; it turns to the pen on hover.
+ * A page on this site goes through next/link; a mailbox or another site is
+ * a plain anchor. */
 export function PullLink({
   href,
   className,
@@ -315,13 +243,36 @@ export function PullLink({
   );
 }
 
-const rowsClass = "flex flex-col divide-y divide-hairline";
-const rowLabelClass = "text-body font-semibold text-foreground";
-const rowTextClass =
-  "max-w-(--measure) text-body leading-relaxed text-prose [&_a]:text-signal-foreground";
+/* The foot of a document as a form: who prepares, who checks, who signs,
+ * each over a ruled signature line with the name under it and one or two
+ * sentences after. Three columns from md. */
+export function Signatures({
+  entries,
+  className,
+}: {
+  entries: { act: string; who: string; text: string }[];
+  className?: string;
+}) {
+  return (
+    <ul className={cn("grid gap-x-(--gutter) gap-y-12 md:grid-cols-3", className)}>
+      {entries.map((entry) => (
+        <li className="flex flex-col" key={entry.act}>
+          <span className="text-note font-medium text-faint">{entry.act}:</span>
+          <span className="mt-12 border-b border-ink" aria-hidden="true" />
+          <span className="mt-2.5 font-heading text-title">{entry.who}</span>
+          <p className="mt-4 max-w-[36ch] text-body text-prose">{entry.text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-/* Rows of a label and its body on hairlines. `sequence` numbers them, which
- * only a list that really is steps in order may do. */
+const rowsClass = "flex flex-col border-t border-rule [&>*]:border-b [&>*]:border-rule";
+const rowLabelClass = "text-body font-semibold text-foreground";
+const rowTextClass = "max-w-(--measure) text-body text-prose [&_a]:text-ink";
+
+/* Rows of a label and its body between ink rules. `sequence` numbers them,
+ * which only a list that really is steps in order may do. */
 export function Rows({
   sequence = false,
   className,
@@ -330,7 +281,7 @@ export function Rows({
   const classes = cn(
     rowsClass,
     sequence &&
-      "[counter-reset:seq] *:[counter-increment:seq] **:data-[slot=row-label]:before:mr-2.5 **:data-[slot=row-label]:before:font-medium **:data-[slot=row-label]:before:text-faint **:data-[slot=row-label]:before:tabular-nums **:data-[slot=row-label]:before:content-[counter(seq)'.']",
+      "[counter-reset:seq] *:[counter-increment:seq] **:data-[slot=row-label]:before:mr-3 **:data-[slot=row-label]:before:font-normal **:data-[slot=row-label]:before:text-faint **:data-[slot=row-label]:before:tabular-nums **:data-[slot=row-label]:before:content-[counter(seq)'.']",
     className,
   );
   return sequence ? (
@@ -351,7 +302,7 @@ export function Row({
     <div
       className={cn(
         "grid items-baseline gap-1.5 py-5",
-        !stack && "md:grid-cols-[12rem_minmax(0,1fr)] md:gap-x-8 md:[&>*:nth-child(n+3)]:col-start-2",
+        !stack && "md:grid-cols-[13rem_minmax(0,1fr)] md:gap-x-8 md:[&>*:nth-child(n+3)]:col-start-2",
         className,
       )}
       {...props}
@@ -360,22 +311,11 @@ export function Row({
 }
 
 export function RowLabel({ className, ...props }: ComponentProps<"span">) {
-  return (
-    <span
-      data-slot="row-label"
-      className={cn(rowLabelClass, className)}
-      {...props}
-    />
-  );
+  return <span data-slot="row-label" className={cn(rowLabelClass, className)} {...props} />;
 }
 
 export function RowText({ className, ...props }: ComponentProps<"p">) {
-  return (
-    <p
-      className={cn(rowTextClass, className)}
-      {...props}
-    />
-  );
+  return <p className={cn(rowTextClass, className)} {...props} />;
 }
 
 /* The same rows as a definition list, for a page that states facts as a

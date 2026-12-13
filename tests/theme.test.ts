@@ -1,7 +1,7 @@
 /*
  * The visual world every page wears, as the browser receives it.
  *
- * ADR-0010 keeps one light theme. A reader whose system asks for dark mode
+ * ADR-0011 keeps one light theme. A reader whose system asks for dark mode
  * gets the same page, so the stylesheet the export ships must hold no second
  * theme: no `dark` class, no dark colour scheme, and no rule that answers a
  * dark system preference. The two families, Newsreader for headings and
@@ -139,8 +139,8 @@ for (const family of ["Newsreader", "Schibsted Grotesk"]) {
 }
 
 test("no page sets a mono string, and no stylesheet loads a mono face", () => {
-  /* ADR-0010: the strings a machine wrote are gone from the offer, and every
-   * word on the page is a person's. */
+  /* ADR-0010 and ADR-0011: the strings a machine wrote are gone from the
+   * offer, and every word on the page is a person's. */
   for (const file of everyPage) {
     const classes = [...readExport(file).matchAll(/\bclass="([^"]*)"/g)].flatMap(([, value]) =>
       value.split(/\s+/),
@@ -201,8 +201,9 @@ for (const file of everyPage) {
   });
 
   test(`${file} draws no illustration`, () => {
-    /* ADR-0010: the pages carry no drawn pictures. The one SVG a page may
-     * hold is an icon from lucide-react inside a link or a control. */
+    /* ADR-0011: the pages carry no drawn pictures. The one SVG a page may
+     * hold is an icon built with lucide-react: one of its own, or the
+     * checker's tick (`PenTick`), which its factory draws. */
     const svgs = readExport(file).match(/<svg\b[^>]*>/g) ?? [];
     for (const tag of svgs) {
       expect(tag).toMatch(/\bclass="[^"]*\blucide\b/);

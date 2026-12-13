@@ -1,20 +1,19 @@
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
 import {
-  Band,
   FactRows,
   FactTerm,
   FactValue,
-  HeadNote,
-  HeroFrame,
   HeroTitle,
   Lede,
+  PageHero,
   PullLink,
   Row,
+  Section,
+  SplitBody,
+  SplitHead,
+  SplitNote,
   TrialAction,
-  Unit,
-  UnitBody,
-  UnitHead,
 } from "@/components/section";
 import {
   company,
@@ -109,57 +108,51 @@ export function ContactPage({ locale }: { locale: Locale }) {
   ];
   return (
     <PageShell page={page}>
-      <Band flush>
-        <HeroFrame>
-          <HeroTitle>{words.heading}</HeroTitle>
-          <Lede wide>{words.lede}</Lede>
-          <TrialAction locale={locale} />
-        </HeroFrame>
-      </Band>
+      <PageHero>
+        <HeroTitle>{words.heading}</HeroTitle>
+        <Lede>{words.lede}</Lede>
+        <TrialAction locale={locale} />
+      </PageHero>
 
-      <Band aria-labelledby="next-title">
-        <Unit>
-          <UnitHead title={words.nextTitle} titleId="next-title">
-            <PullLink className="mt-3" href={privacyPage[locale].path}>
-              {words.privacyLink}
-            </PullLink>
-          </UnitHead>
-          <UnitBody>
-            <FactRows>
-              {words.next.map((step) => (
-                <Row stack key={step.term}>
-                  <FactTerm>{step.term}</FactTerm>
-                  <FactValue>{step.value}</FactValue>
-                </Row>
-              ))}
-            </FactRows>
-          </UnitBody>
-        </Unit>
-      </Band>
-
-      <Band aria-labelledby="identity-title">
-        <Unit>
-          <UnitHead title={words.identityTitle} titleId="identity-title">
-            <HeadNote className="[&_a]:text-signal-foreground">
-              {words.identityNote} <Link href={imprintPage[locale].path}>{words.identityLink}</Link>.
-            </HeadNote>
-          </UnitHead>
-          <UnitBody>
-            <FactRows>
-              {identity.map((line) => (
-                <Row stack key={line.label}>
-                  <FactTerm>{line.label}</FactTerm>
-                  <FactValue translate={line.machine ? "no" : undefined}>{line.value}</FactValue>
-                </Row>
-              ))}
-              <Row stack>
-                <FactTerm>{labels.email}</FactTerm>
-                <FactValue>{mailbox}</FactValue>
+      <Section aria-labelledby="next-title">
+        <SplitHead title={words.nextTitle} titleId="next-title">
+          <PullLink className="mt-3" href={privacyPage[locale].path}>
+            {words.privacyLink}
+          </PullLink>
+        </SplitHead>
+        <SplitBody>
+          <FactRows>
+            {words.next.map((step) => (
+              <Row stack key={step.term}>
+                <FactTerm>{step.term}</FactTerm>
+                <FactValue>{step.value}</FactValue>
               </Row>
-            </FactRows>
-          </UnitBody>
-        </Unit>
-      </Band>
+            ))}
+          </FactRows>
+        </SplitBody>
+      </Section>
+
+      <Section aria-labelledby="identity-title">
+        <SplitHead title={words.identityTitle} titleId="identity-title">
+          <SplitNote>
+            {words.identityNote} <Link href={imprintPage[locale].path}>{words.identityLink}</Link>.
+          </SplitNote>
+        </SplitHead>
+        <SplitBody>
+          <FactRows>
+            {identity.map((line) => (
+              <Row stack key={line.label}>
+                <FactTerm>{line.label}</FactTerm>
+                <FactValue translate={line.machine ? "no" : undefined}>{line.value}</FactValue>
+              </Row>
+            ))}
+            <Row stack>
+              <FactTerm>{labels.email}</FactTerm>
+              <FactValue>{mailbox}</FactValue>
+            </Row>
+          </FactRows>
+        </SplitBody>
+      </Section>
     </PageShell>
   );
 }

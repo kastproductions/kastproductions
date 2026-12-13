@@ -38,7 +38,7 @@ The work the site names: bookkeeping (source documents, purchase and sales invoi
 ## Brand Commitments
 
 - The name is KastProductions, written as one word. The legal name is in `company` in the content module.
-- The design is Checked (ADR-0010). `DESIGN.md` records the system.
+- The design is Ledger (ADR-0011). `DESIGN.md` records the system.
 - Other people's names belong to them. Claude and AWS are named in text where data residency is explained, never as logos.
 
 ## Evidence on Hand

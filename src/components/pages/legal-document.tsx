@@ -1,15 +1,14 @@
 import type { ReactNode } from "react";
 import { PageShell } from "@/components/page-shell";
 import {
-  Band,
-  HeroFrame,
   HeroTitle,
   Lede,
   Note,
+  PageHero,
   Prose,
-  Unit,
-  UnitBody,
-  UnitHead,
+  Section,
+  SplitBody,
+  SplitHead,
 } from "@/components/section";
 import type { PageRecord } from "@/content";
 
@@ -33,29 +32,25 @@ export type LegalCopy = {
 export function LegalDocument({ page, copy }: { page: PageRecord; copy: LegalCopy }) {
   return (
     <PageShell page={page}>
-      <Band flush>
-        <HeroFrame>
-          <HeroTitle>{copy.heading}</HeroTitle>
-          <Lede wide>{copy.lede}</Lede>
-        </HeroFrame>
-      </Band>
+      <PageHero>
+        <HeroTitle>{copy.heading}</HeroTitle>
+        <Lede>{copy.lede}</Lede>
+      </PageHero>
 
       {copy.sections.map((section, index) => (
-        <Band aria-labelledby={`${section.id}-title`} key={section.id}>
-          <Unit>
-            <UnitHead title={section.title} titleId={`${section.id}-title`} />
-            <UnitBody>
-              {section.body.map((paragraph, at) => (
-                <Prose key={at}>{paragraph}</Prose>
-              ))}
-              {index === copy.sections.length - 1 ? (
-                <Note>
-                  {copy.changed} <time dateTime={page.date}>{page.date}</time>.
-                </Note>
-              ) : null}
-            </UnitBody>
-          </Unit>
-        </Band>
+        <Section aria-labelledby={`${section.id}-title`} key={section.id}>
+          <SplitHead title={section.title} titleId={`${section.id}-title`} />
+          <SplitBody>
+            {section.body.map((paragraph, at) => (
+              <Prose key={at}>{paragraph}</Prose>
+            ))}
+            {index === copy.sections.length - 1 ? (
+              <Note>
+                {copy.changed} <time dateTime={page.date}>{page.date}</time>.
+              </Note>
+            ) : null}
+          </SplitBody>
+        </Section>
       ))}
     </PageShell>
   );

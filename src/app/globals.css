@@ -1,23 +1,24 @@
 /*
- * KastProductions theme: Checked (ADR-0010).
+ * KastProductions theme: Ledger (ADR-0011).
  *
- * A white page, near-black ink, and one muted olive. The olive is the colour
- * of a result someone checked, so it marks the places a person acts and the
- * mark that says a result was checked: the primary button, a link that leads
- * on, the check mark, and the label on an example. A rule, a number or a
- * table cell is never olive. There is one theme, and a system that asks for
- * dark mode gets the same page.
+ * A white page and near-black ink on a twelve-column grid, sections divided
+ * by full-width ink rules, never by tinted bands or cards. Headings are
+ * Newsreader at a large size, set flush left at a regular weight. The one
+ * accent is a red-pen vermilion (`pen`): it marks the tick of a checked
+ * result, the primary action and one full-bleed block per page (the closing
+ * trial). Corners are square everywhere; the focus ring is the one outline
+ * that is not a rule. There is one theme, and a system that asks for dark
+ * mode gets the same page.
  *
- * Newsreader, a transitional serif, sets the headings in sentence case.
- * Schibsted Grotesk sets everything else: body copy, labels and controls.
- * There are no mono strings. Both load through next/font in the layouts,
- * with Latin Extended for the Lithuanian letters, and set the two --font-*
- * variables on <html>.
+ * Schibsted Grotesk sets the body, labels, controls and the figures inside a
+ * document (in tabular numerals). There are no mono strings. Both families
+ * load through next/font in root-document.tsx, with Latin Extended for the
+ * Lithuanian letters, and set the two --font-* variables on <html>.
  *
  * Every style is a Tailwind utility in the component that draws it, and every
  * control is a shadcn/ui component in src/components/ui. This file holds only
  * what those read: the shadcn theme variables, the site's own tokens beside
- * them, and the few base rules no single component owns.
+ * them, the type ramp, the grid, and the few base rules no component owns.
  */
 
 @import "tailwindcss";
@@ -37,8 +38,6 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
@@ -48,178 +47,147 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* The site's own tokens. Signal is the olive, signal-foreground the
-   * colour to set type in where the olive marks an action or a check,
-   * signal-tint the wash behind a checked result or an example label. Prose
-   * is the colour of body copy, faint the colour of a label, hairline the
-   * soft rule between rows, line the firmer rule under a section. */
-  --color-signal: var(--signal);
-  --color-signal-foreground: var(--signal-foreground);
-  --color-signal-tint: var(--signal-tint);
+  /* The site's own tokens. Prose is body copy where ink would be too loud,
+   * faint a label or a caption (AA on paper and on sheet). Rule is the ink
+   * line between sections and rows. Hairline and sheet live only inside a
+   * document artefact: sheet is its paper, hairline the soft line between
+   * its rows. Pen is the red pen: the checker's tick, the primary action and
+   * the one colour block; pen-foreground is the colour set on it. */
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
   --color-prose: var(--prose);
   --color-faint: var(--faint);
+  --color-rule: var(--rule);
   --color-hairline: var(--hairline);
-  --color-line: var(--line);
+  --color-sheet: var(--sheet);
+  --color-pen: var(--pen);
+  --color-pen-hover: var(--pen-hover);
+  --color-pen-foreground: var(--pen-foreground);
 
-  /* Radius follows hierarchy: a badge is the tightest, a control a little
-   * rounder, a card the roundest thing on the page. */
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) * 1.5);
-  --radius-xl: calc(var(--radius) * 2);
-  --radius-2xl: calc(var(--radius) * 2.5);
-  --radius-3xl: calc(var(--radius) * 3);
-  --radius-4xl: calc(var(--radius) * 4);
-
-  /* The one entrance a page may carry, on load: the hero's hand-back panel
-   * rises part by part. An element staggers its rise through --rise-delay
-   * (and may slow it through --rise-duration). They are inline so each
-   * var() resolves on the element that animates. */
-  --animate-rise: rise var(--rise-duration, 0.6s) var(--ease-settle) var(--rise-delay, 0s) both;
+  /* The one entrance a page may carry, on load: the checker's ticks draw
+   * themselves on the hero's document, one after another. A tick staggers
+   * through --tick-delay, inline so the var() resolves on the element. */
+  --animate-tick: tick 0.5s var(--ease-pen) var(--tick-delay, 0s) both;
 }
 
 @theme {
+  /* Square corners: the radius scale is removed, so `rounded-*` draws
+   * nothing and the export suite fails a page that sets one. */
+  --radius-*: initial;
+  /* Nothing is lifted off the page. */
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-pen: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* The lift of an example document: what a client sends and what comes
-   * back. They are the work itself, so they sit a little above the page.
-   * Everything else is flat. */
-  --shadow-sheet: 0 1px 2px rgb(28 29 26 / 0.04), 0 12px 32px -12px rgb(28 29 26 / 0.14);
-
-  /* The type ramp, on a classical scale from a 17px body. A size not on it
-   * is drift: pick the nearest step. Display is the h1 and headline a
-   * section's h2, both in the serif; lede is the paragraph under the h1,
-   * quote a pulled quote. Title is a card's name or a question, body is
-   * reading text, note a side remark, small the header's links and the
-   * words inside an example, label and label-sm a short tag. Every step but
-   * display, headline and quote is set in the sans. src/lib/utils.ts names
-   * every step for `cn`, so a size and a colour on one element both survive
-   * a merge. */
-  --text-display: clamp(2.5rem, 1.55rem + 3vw, 4.25rem);
-  --text-display--line-height: 1.06;
-  --text-display--letter-spacing: -0.018em;
-  --text-headline: clamp(1.75rem, 1.35rem + 1.25vw, 2.5rem);
-  --text-headline--line-height: 1.12;
-  --text-headline--letter-spacing: -0.012em;
-  --text-quote: clamp(1.3rem, 1.1rem + 0.7vw, 1.65rem);
-  --text-quote--letter-spacing: -0.005em;
-  --text-lede: clamp(1.15rem, 1.05rem + 0.35vw, 1.3125rem);
-  --text-title: 1.125rem;
+  /* The type ramp. A size not on it is drift: pick the nearest step.
+   * Display is the h1 (6–7rem on a desktop), headline a section's h2, index
+   * a row of the work index, statement a paragraph set in the serif, all
+   * four in Newsreader at 400. Lede is the paragraph under the h1, title a
+   * small serif heading (a question, a stop on the timeline), body reading
+   * text at 17px. Note, small and label are for the chrome and the inside
+   * of a document. src/lib/utils.ts names every step for `cn`. */
+  --text-display: clamp(2.75rem, 0.6rem + 6.6vw, 7rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.032em;
+  --text-headline: clamp(2rem, 1.3rem + 2.2vw, 3.25rem);
+  --text-headline--line-height: 1.04;
+  --text-headline--letter-spacing: -0.022em;
+  --text-index: clamp(1.75rem, 1.25rem + 1.5vw, 2.625rem);
+  --text-index--line-height: 1.08;
+  --text-index--letter-spacing: -0.018em;
+  --text-statement: clamp(1.5rem, 1.15rem + 1.1vw, 2.125rem);
+  --text-statement--line-height: 1.24;
+  --text-statement--letter-spacing: -0.012em;
+  --text-lede: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+  --text-lede--line-height: 1.45;
+  --text-title: 1.3125rem;
+  --text-title--line-height: 1.25;
   --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
   --text-note: 0.9375rem;
   --text-small: 0.875rem;
   --text-label: 0.8125rem;
   --text-label--line-height: 1.35;
-  --text-label-sm: 0.75rem;
-  --text-label-sm--line-height: 1.35;
 
   /* The site's breakpoints, replacing Tailwind's: at sm a button shares its
-   * row, at md the header shows its links and two columns sit side by side,
-   * at lg a section's heading takes its own column. */
+   * row, at md the header shows its links and the grid opens to columns, at
+   * lg every section takes the full twelve. */
   --breakpoint-sm: 35.0625rem;
   --breakpoint-md: 55.0625rem;
   --breakpoint-lg: 67.5625rem;
 
-  @keyframes rise {
+  /* A tick is drawn with pathLength="1", so the dash runs from all gap to
+   * all line. At rest (and with the animation off) the line is whole. */
+  @keyframes tick {
     from {
-      opacity: 0;
-      transform: translateY(10px);
+      stroke-dashoffset: 1;
     }
     to {
-      opacity: 1;
-      transform: none;
+      stroke-dashoffset: 0;
     }
   }
 }
 
 :root {
   --paper: #ffffff;
-  --ink: #1c1d1a;
+  --ink: #121212;
+  --prose: #2a2a2a;
+  --faint: #5c5c5c;
+  --rule: var(--ink);
+  --hairline: #d9d6cf;
+  --sheet: #f6f3ec;
+  /* 5.8:1 for pen on paper and for paper on pen; 3.2:1 for ink on pen, so
+   * the ink focus ring still reads on the closing block. */
+  --pen: #b8380e;
+  --pen-hover: #9a2d0a;
+  --pen-foreground: #ffffff;
 
   --background: var(--paper);
   --foreground: var(--ink);
-  --card: #ffffff;
+  --card: var(--paper);
   --card-foreground: var(--ink);
-  --popover: #ffffff;
+  --popover: var(--paper);
   --popover-foreground: var(--ink);
-  --primary: #55600f;
-  --primary-foreground: #ffffff;
-  --primary-hover: #444d0a;
-  --secondary: #f6f6f2;
-  --secondary-foreground: var(--ink);
-  --muted: #f6f6f2;
-  --muted-foreground: #565850;
-  --accent: #eeefe8;
+  --primary: var(--pen);
+  --primary-foreground: var(--pen-foreground);
+  --primary-hover: var(--pen-hover);
+  --muted: var(--sheet);
+  --muted-foreground: var(--faint);
+  --accent: var(--sheet);
   --accent-foreground: var(--ink);
   --destructive: #b42318;
-  --border: #dfe0d8;
-  --input: #84867c;
-  --ring: #55600f;
-  --radius: 0.5rem;
+  --border: var(--rule);
+  --input: var(--ink);
+  --ring: var(--ink);
+  --radius: 0;
 
-  --signal: #55600f;
-  --signal-foreground: #55600f;
-  --signal-tint: rgb(85 96 15 / 0.07);
-  --prose: #3b3d37;
-  --faint: #5f6158;
-  --hairline: #ebebe5;
-  --line: #d3d4cb;
-
+  /* The grid: twelve columns with a 24px gutter, at most 85rem wide, inside
+   * margins that open from 20px on a phone to 56px on a desktop. */
+  --margin: clamp(1.25rem, 4vw, 3.5rem);
+  --gutter: 1.5rem;
+  --page: 85rem;
+  --section: clamp(3.5rem, 7vw, 6.5rem);
   --measure: 66ch;
-  --gutter: clamp(1.25rem, 4vw, 3rem);
-  --band: clamp(3rem, 6vw, 5rem);
-  --head-col: 19rem;
-  --split: clamp(2rem, 5vw, 5rem);
 }
 
-/*
- * The ink surface, for a band that has to stand apart from the page. On it
- * the primary button turns white with ink type, and the olive lightens to
- * read on the dark. A component never states a colour for one background.
- */
-@utility inverse {
-  --background: var(--ink);
-  --foreground: #f5f5f1;
-  --card: #292a26;
-  --card-foreground: #f5f5f1;
-  --popover: var(--ink);
-  --popover-foreground: #f5f5f1;
-  --primary: #ffffff;
-  --primary-foreground: var(--ink);
-  --primary-hover: #e9eadf;
-  --secondary: #292a26;
-  --secondary-foreground: #f5f5f1;
-  --muted: #292a26;
-  --muted-foreground: #bfc0b6;
-  --accent: #33342f;
-  --accent-foreground: #f5f5f1;
-  --border: rgb(255 255 255 / 0.16);
-  --input: rgb(255 255 255 / 0.4);
-  --ring: #c8d47e;
-
-  --signal: #c8d47e;
-  --signal-foreground: #c8d47e;
-  --signal-tint: rgb(200 212 126 / 0.1);
-  --prose: #dcddd4;
-  --faint: #acada3;
-  --hairline: rgb(255 255 255 / 0.12);
-  --line: rgb(255 255 255 / 0.2);
-
-  background-color: var(--background);
-  color: var(--foreground);
-}
-
+/* The page's content box: the grid's width, centred inside the margins. */
 @utility wrap {
-  width: min(100% - var(--gutter) * 2, 74rem);
+  width: min(100% - var(--margin) * 2, var(--page));
   margin-inline: auto;
 }
 
-/* A short tag in the text face: a footer column's name, the line under a
- * button. It is sentence case and stays quiet. */
-@utility meta {
-  font-size: var(--text-label);
-  font-weight: 500;
-  line-height: 1.35;
+/* The twelve-column grid. Below md everything takes the full width; a
+ * component places itself with `md:col-span-*` and `lg:col-start-*`. */
+@utility grid-page {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  :where(&) > * {
+    grid-column: 1 / -1;
+  }
 }
 
 @layer base {
@@ -231,9 +199,9 @@
     line-height: 1.6;
     font-size: 1.0625rem;
     text-size-adjust: 100%;
-    scrollbar-color: var(--line) transparent;
-    accent-color: var(--signal);
-    caret-color: var(--signal);
+    scrollbar-color: var(--ink) transparent;
+    accent-color: var(--pen);
+    caret-color: var(--pen);
     color-scheme: light;
     -webkit-tap-highlight-color: transparent;
   }
@@ -259,14 +227,14 @@
     }
   }
   ::selection {
-    background: var(--signal);
-    color: var(--primary-foreground);
+    background: var(--pen);
+    color: var(--pen-foreground);
   }
-  /* A focus ring in the olive, clear of the edge it rings, on every
-   * surface: the inverse utility sets the ring to a light olive. */
+  /* The focus ring in ink, clear of the edge it rings, on every surface:
+   * ink reads on paper and on the pen block alike. */
   :focus-visible {
-    outline: 3px solid var(--ring);
-    outline-offset: 4px;
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
   }
   /* Tailwind's preflight takes the underline off every link; a link in
    * running text keeps it here, and a link drawn as a control says
@@ -275,28 +243,27 @@
     text-decoration-line: underline;
     text-underline-offset: 0.22em;
     text-decoration-thickness: 1px;
-    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   }
   a,
   button,
   summary {
     touch-action: manipulation;
   }
-  /* The sticky header covers the top 4.5rem of the viewport. Scroll padding
-   * keeps a hash target's top rule below it, and keeps an element that takes
+  /* The sticky header covers the top of the viewport. Scroll padding keeps
+   * a hash target's top rule below it, and keeps an element that takes
    * keyboard focus from scrolling in underneath it. */
   html {
-    scroll-padding-top: 4.75rem;
+    scroll-padding-top: 4.5rem;
   }
   b,
   strong {
     font-weight: 600;
   }
-  /* A heading in the serif carries its emphasis in its size, at a book
-   * weight; an h3 is a label in the sans and takes the semibold. */
+  /* The serif carries its emphasis in its size, at a regular weight; an h3
+   * in the sans takes the semibold. */
   h1,
   h2 {
-    font-weight: 500;
+    font-weight: 400;
   }
   h3 {
     font-weight: 600;

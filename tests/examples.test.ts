@@ -6,24 +6,25 @@
  * documents has been misled, so each carries a visible label in the page's
  * own language: "Pavyzdys" on a Lithuanian page, "Example" on an English one.
  * A page marks a synthetic block with `data-example`, and this suite holds
- * every such block to carrying that badge.
+ * every such block to carrying that label (`ExampleLabel` in
+ * `src/components/document.tsx`, `data-slot="example-label"`).
  */
 import { expect, test } from "bun:test";
 import { chrome } from "../src/content";
 import { decodeEntities, everyPage, localeOf, mainOf } from "./export";
 
-type Block = { text: string; badges: string[] };
+type Block = { text: string; labels: string[] };
 
 /* The marked blocks in a page's main. */
 function readBlocks(html: string): { blocks: Block[] } {
   const blocks: Block[] = [];
   const open: Block[] = [];
-  let badge: string[] | null = null;
+  let label: string[] | null = null;
 
   new HTMLRewriter()
     .on("[data-example]", {
       element(element) {
-        const block: Block = { text: "", badges: [] };
+        const block: Block = { text: "", labels: [] };
         blocks.push(block);
         open.push(block);
         element.onEndTag(() => {
@@ -31,21 +32,21 @@ function readBlocks(html: string): { blocks: Block[] } {
         });
       },
     })
-    .on('[data-slot="badge"]', {
+    .on('[data-slot="example-label"]', {
       element(element) {
         const text: string[] = [];
-        badge = text;
-        open.at(-1)?.badges.push("");
+        label = text;
+        open.at(-1)?.labels.push("");
         const owner = open.at(-1);
         element.onEndTag(() => {
-          if (owner) owner.badges[owner.badges.length - 1] = text.join("").trim();
-          badge = null;
+          if (owner) owner.labels[owner.labels.length - 1] = text.join("").trim();
+          label = null;
         });
       },
     })
     .on("*", {
       text(chunk) {
-        badge?.push(chunk.text);
+        label?.push(chunk.text);
         for (const block of open) block.text += chunk.text;
       },
     })
@@ -61,7 +62,7 @@ for (const file of everyPage) {
     const { blocks } = readBlocks(mainOf(file));
     const label = chrome[localeOf(file)].example.toLowerCase();
     for (const block of blocks) {
-      expect(block.badges.map((text) => text.toLowerCase())).toContain(label);
+      expect(block.labels.map((text) => text.toLowerCase())).toContain(label);
     }
   });
 }

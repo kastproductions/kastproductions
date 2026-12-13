@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Actions, Band, HeroFrame, HeroTitle, Lede } from "@/components/section";
+import {
+  Actions,
+  HeroTitle,
+  Lede,
+  PageHero,
+} from "@/components/section";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { buttonVariants } from "@/components/ui/button";
 import { homePage } from "@/content";
@@ -31,32 +36,30 @@ export default function GlobalNotFound() {
     <RootDocument locale="lt">
       <SiteHeader />
       <main id="main">
-        <Band flush className="min-h-[60dvh]">
-          <HeroFrame>
-            <HeroTitle>Šiuo adresu puslapio nėra.</HeroTitle>
-            <Lede>
-              Nuoroda pasenusi arba su klaida. Viskas, ką skelbiame, pasiekiama iš
-              pradžios puslapio.
-            </Lede>
-            <Lede lang="en">
-              There is no page at this address. The English pages start at the
-              English home page.
-            </Lede>
-            <Actions>
-              <Link className={buttonVariants()} href={homePage.lt.path}>
-                Į pradžios puslapį
-              </Link>
-              <Link
-                className={buttonVariants({ variant: "outline" })}
-                href={homePage.en.path}
-                hrefLang="en"
-                lang="en"
-              >
-                English home page
-              </Link>
-            </Actions>
-          </HeroFrame>
-        </Band>
+        <PageHero className="min-h-[60dvh]">
+          <HeroTitle>Šiuo adresu puslapio nėra.</HeroTitle>
+          <Lede>
+            Nuoroda pasenusi arba su klaida. Viskas, ką skelbiame, pasiekiama iš
+            pradžios puslapio.
+          </Lede>
+          <Lede lang="en">
+            There is no page at this address. The English pages start at the
+            English home page.
+          </Lede>
+          <Actions>
+            <Link className={buttonVariants()} href={homePage.lt.path}>
+              Į pradžios puslapį
+            </Link>
+            <Link
+              className={buttonVariants({ variant: "outline" })}
+              href={homePage.en.path}
+              hrefLang="en"
+              lang="en"
+            >
+              English home page
+            </Link>
+          </Actions>
+        </PageHero>
       </main>
       <SiteFooter />
     </RootDocument>

@@ -1,27 +1,25 @@
-import { ArrowLeftIcon, CheckIcon, CircleIcon } from "lucide-react";
+import { ArrowLeftIcon, CircleIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { PageShell } from "@/components/page-shell";
 import {
-  Band,
-  HeadNote,
-  HeroFrame,
   HeroTitle,
   Lede,
+  PageHero,
   Prose,
   PullLink,
   Row,
   RowLabel,
   Rows,
   RowText,
+  Section,
+  SplitBody,
+  SplitHead,
+  SplitNote,
   TrialAction,
-  TrialBand,
-  Unit,
-  UnitBody,
-  UnitHead,
+  TrialBlock,
 } from "@/components/section";
-import { Badge } from "@/components/ui/badge";
+import { Artefact, CheckedBy, Paper, PaperHead, PaperLabel, PenTick } from "@/components/document";
 import {
-  chrome,
   founder,
   homeOf,
   type Locale,
@@ -91,7 +89,7 @@ function Lines({ items, marker }: { items: string[]; marker?: ReactNode }) {
       {items.map((item) => (
         <li
           className={cn(
-            "max-w-(--measure) py-4 text-body leading-relaxed text-prose first:pt-0",
+            "max-w-(--measure) py-4 text-body text-prose",
             marker && "flex gap-3",
           )}
           key={item}
@@ -104,15 +102,15 @@ function Lines({ items, marker }: { items: string[]; marker?: ReactNode }) {
   );
 }
 
-const checkMark = <CheckIcon aria-hidden className="mt-1.5 size-4 shrink-0 text-signal-foreground" />;
+const checkMark = <PenTick className="mt-0.5" />;
 
 /* One list in the hand-back: what was done, ticked, or what waits for the
  * client, open. */
 function HandBackList({ items, marker }: { items: string[]; marker: ReactNode }) {
   return (
-    <ul className="mt-3 flex flex-col gap-2.5">
+    <ul className="mt-2 flex flex-col">
       {items.map((item) => (
-        <li className="flex gap-2.5 text-note leading-snug text-prose" key={item}>
+        <li className="flex gap-2.5 border-b border-hairline py-2 text-small last:border-b-0" key={item}>
           {marker}
           <span>{item}</span>
         </li>
@@ -126,31 +124,23 @@ function HandBackList({ items, marker }: { items: string[]; marker: ReactNode })
 function HandBack({ locale, example }: { locale: Locale; example: WorkPageCopy["example"] }) {
   const labels = words[locale];
   return (
-    <div
-      className="max-w-xl rounded-lg border border-border bg-card p-5 text-card-foreground shadow-xs sm:p-7"
-      data-example
-    >
-      <div className="flex items-start justify-between gap-4 border-b border-hairline pb-4">
-        <h3 className="font-heading text-title font-medium">{example.title}</h3>
-        <Badge variant="signal">{chrome[locale].example}</Badge>
-      </div>
-      <p className="meta mt-5 text-muted-foreground">{labels.done}</p>
-      <HandBackList
-        items={example.done}
-        marker={<CheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-signal-foreground" />}
-      />
-      <p className="meta mt-6 text-muted-foreground">{labels.waiting}</p>
-      <HandBackList
-        items={example.waiting}
-        marker={<CircleIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-faint" />}
-      />
-      <p className="mt-6 flex items-center gap-2 border-t border-hairline pt-4 text-note text-prose">
-        <CheckIcon aria-hidden className="size-4 shrink-0 text-signal-foreground" />
-        <span>
-          {labels.checkedBy}: <strong className="font-semibold text-foreground">{founder}</strong>
-        </span>
-      </p>
-    </div>
+    <Artefact caption={labels.example} className="max-w-xl" locale={locale}>
+      <Paper className="flex flex-col gap-5">
+        <PaperHead title={example.title} />
+        <div>
+          <PaperLabel>{labels.done}</PaperLabel>
+          <HandBackList items={example.done} marker={<PenTick />} />
+        </div>
+        <div>
+          <PaperLabel>{labels.waiting}</PaperLabel>
+          <HandBackList
+            items={example.waiting}
+            marker={<CircleIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-faint" />}
+          />
+        </div>
+        <CheckedBy label={labels.checkedBy} name={founder} />
+      </Paper>
+    </Artefact>
   );
 }
 
@@ -160,103 +150,89 @@ export function WorkPage({ entry, locale }: { entry: WorkPageEntry; locale: Loca
   const subject = workTrialSubject(locale, entry.work);
   return (
     <PageShell page={entry.record[locale]}>
-      <Band flush aria-labelledby="work-title">
-        <HeroFrame>
-          <PullLink
-            className="inline-flex items-center gap-1.5 self-start"
-            href={`${homeOf(locale).path}#${workListId}`}
-          >
-            <ArrowLeftIcon aria-hidden className="size-4" />
-            {labels.back}
-          </PullLink>
-          <HeroTitle id="work-title">{copy.heading}</HeroTitle>
-          <Lede wide>{copy.lede}</Lede>
-          <TrialAction locale={locale} subject={subject} />
-        </HeroFrame>
-      </Band>
+      <PageHero aria-labelledby="work-title">
+        <PullLink
+          className="inline-flex items-center gap-1.5 self-start"
+          href={`${homeOf(locale).path}#${workListId}`}
+        >
+          <ArrowLeftIcon aria-hidden className="size-4" />
+          {labels.back}
+        </PullLink>
+        <HeroTitle id="work-title">{copy.heading}</HeroTitle>
+        <Lede>{copy.lede}</Lede>
+        <TrialAction locale={locale} subject={subject} />
+      </PageHero>
 
-      <Band aria-labelledby="send-title">
-        <Unit>
-          <UnitHead title={labels.send} titleId="send-title">
-            <HeadNote>{labels.sendNote}</HeadNote>
-          </UnitHead>
-          <UnitBody>
-            <Lines items={copy.send} />
-          </UnitBody>
-        </Unit>
-      </Band>
+      <Section aria-labelledby="send-title">
+        <SplitHead title={labels.send} titleId="send-title">
+          <SplitNote>{labels.sendNote}</SplitNote>
+        </SplitHead>
+        <SplitBody>
+          <Lines items={copy.send} />
+        </SplitBody>
+      </Section>
 
-      <Band aria-labelledby="steps-title">
-        <Unit>
-          <UnitHead title={labels.steps} titleId="steps-title">
-            <HeadNote>{labels.stepsNote}</HeadNote>
-          </UnitHead>
-          <UnitBody>
-            <Rows sequence>
-              {copy.steps.map((step) => (
-                <li className="first:*:pt-0" key={step.title}>
-                  <Row>
-                    <RowLabel>{step.title}</RowLabel>
-                    <RowText>{step.body}</RowText>
-                  </Row>
-                </li>
-              ))}
-            </Rows>
-          </UnitBody>
-        </Unit>
-      </Band>
+      <Section aria-labelledby="steps-title">
+        <SplitHead title={labels.steps} titleId="steps-title">
+          <SplitNote>{labels.stepsNote}</SplitNote>
+        </SplitHead>
+        <SplitBody>
+          <Rows sequence>
+            {copy.steps.map((step) => (
+              <li key={step.title}>
+                <Row>
+                  <RowLabel>{step.title}</RowLabel>
+                  <RowText>{step.body}</RowText>
+                </Row>
+              </li>
+            ))}
+          </Rows>
+        </SplitBody>
+      </Section>
 
-      <Band aria-labelledby="checks-title">
-        <Unit>
-          <UnitHead title={labels.checks} titleId="checks-title">
-            <HeadNote>{labels.checksNote}</HeadNote>
-          </UnitHead>
-          <UnitBody>
-            <Lines items={copy.checks} marker={checkMark} />
-          </UnitBody>
-        </Unit>
-      </Band>
+      <Section aria-labelledby="checks-title">
+        <SplitHead title={labels.checks} titleId="checks-title">
+          <SplitNote>{labels.checksNote}</SplitNote>
+        </SplitHead>
+        <SplitBody>
+          <Lines items={copy.checks} marker={checkMark} />
+        </SplitBody>
+      </Section>
 
-      <Band aria-labelledby="stops-title">
-        <Unit>
-          <UnitHead title={labels.stops} titleId="stops-title">
-            <HeadNote>{labels.stopsNote}</HeadNote>
-          </UnitHead>
-          <UnitBody>
-            <Lines items={copy.stops} />
-            {copy.signatory ? (
-              <div className="mt-6 max-w-(--measure) rounded-lg bg-secondary p-5">
-                <p className="text-body font-semibold text-foreground">{labels.signatory}</p>
-                <p className="mt-1.5 text-body leading-relaxed text-prose">{copy.signatory}</p>
-              </div>
-            ) : null}
-          </UnitBody>
-        </Unit>
-      </Band>
+      <Section aria-labelledby="stops-title">
+        <SplitHead title={labels.stops} titleId="stops-title">
+          <SplitNote>{labels.stopsNote}</SplitNote>
+        </SplitHead>
+        <SplitBody>
+          <Lines items={copy.stops} />
+          {copy.signatory ? (
+            <div className="mt-6 max-w-(--measure) border-l-2 border-ink pl-5">
+              <p className="text-body font-semibold text-foreground">{labels.signatory}</p>
+              <p className="mt-1.5 text-body leading-relaxed text-prose">{copy.signatory}</p>
+            </div>
+          ) : null}
+        </SplitBody>
+      </Section>
 
-      <Band aria-labelledby="example-title">
-        <Unit>
-          <UnitHead title={labels.example} titleId="example-title">
-            <HeadNote>{labels.exampleNote}</HeadNote>
-          </UnitHead>
-          <UnitBody>
-            <HandBack example={copy.example} locale={locale} />
-          </UnitBody>
-        </Unit>
-      </Band>
+      <Section aria-labelledby="example-title">
+        <SplitHead title={labels.example} titleId="example-title">
+          <SplitNote>{labels.exampleNote}</SplitNote>
+        </SplitHead>
+        <SplitBody>
+          <HandBack example={copy.example} locale={locale} />
+        </SplitBody>
+      </Section>
 
-      <Band aria-labelledby="price-title">
-        <Unit>
-          <UnitHead title={labels.price} titleId="price-title" />
-          <UnitBody>
-            <Prose>{priceRule[locale]}</Prose>
-          </UnitBody>
-        </Unit>
-      </Band>
+      <Section aria-labelledby="price-title">
+        <SplitHead title={labels.price} titleId="price-title" />
+        <SplitBody>
+          <Prose>{priceRule[locale]}</Prose>
+        </SplitBody>
+      </Section>
 
-      <TrialBand heading={labels.closing} locale={locale} subject={subject}>
+      <TrialBlock heading={labels.closing} locale={locale} subject={subject}>
         {labels.closingNote}
-      </TrialBand>
+      </TrialBlock>
     </PageShell>
   );
 }

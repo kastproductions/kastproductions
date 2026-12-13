@@ -4,10 +4,10 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Every rule in the spec's anti-slop list holds on `/` and `/en`
-- [ ] Hero heading flush left, artefact in the right columns at 1280×800, stacked on 390px with no sideways scroll
-- [ ] The closing vermilion block appears once; `pen` passes AA both ways
-- [ ] Theme tests updated, anti-slop assertions added; `bun run lint` and `bun run test` pass
-- [ ] Screenshots saved to /tmp/ledger/ and checked by eye
+- [x] Every rule in the spec's anti-slop list holds on `/` and `/en`
+- [x] Hero heading flush left, artefact in the right columns at 1280×800, stacked on 390px with no sideways scroll
+- [x] The closing vermilion block appears once; `pen` passes AA both ways
+- [x] Theme tests updated, anti-slop assertions added; `bun run lint` and `bun run test` pass
+- [x] Screenshots saved to /tmp/ledger/ and checked by eye

@@ -1,15 +1,14 @@
 import { PageShell } from "@/components/page-shell";
 import {
-  Band,
   FactRows,
   FactTerm,
   FactValue,
-  HeroFrame,
   HeroTitle,
+  PageHero,
   Row,
-  Unit,
-  UnitBody,
-  UnitHead,
+  Section,
+  SplitBody,
+  SplitHead,
 } from "@/components/section";
 import {
   company,
@@ -54,33 +53,29 @@ export function ImprintPage({ locale }: { locale: Locale }) {
   ];
   return (
     <PageShell page={imprintPage[locale]}>
-      <Band flush>
-        <HeroFrame>
-          <HeroTitle>{words.heading}</HeroTitle>
-        </HeroFrame>
-      </Band>
+      <PageHero>
+        <HeroTitle>{words.heading}</HeroTitle>
+      </PageHero>
 
-      <Band aria-labelledby="entry-title">
-        <Unit>
-          <UnitHead title={words.entryTitle} titleId="entry-title" />
-          <UnitBody>
-            <FactRows>
-              {entry.map((line) => (
-                <Row stack key={line.label}>
-                  <FactTerm>{line.label}</FactTerm>
-                  <FactValue translate={line.machine ? "no" : undefined}>{line.value}</FactValue>
-                </Row>
-              ))}
-              <Row stack>
-                <FactTerm>{labels.email}</FactTerm>
-                <FactValue>
-                  <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
-                </FactValue>
+      <Section aria-labelledby="entry-title">
+        <SplitHead title={words.entryTitle} titleId="entry-title" />
+        <SplitBody>
+          <FactRows>
+            {entry.map((line) => (
+              <Row stack key={line.label}>
+                <FactTerm>{line.label}</FactTerm>
+                <FactValue translate={line.machine ? "no" : undefined}>{line.value}</FactValue>
               </Row>
-            </FactRows>
-          </UnitBody>
-        </Unit>
-      </Band>
+            ))}
+            <Row stack>
+              <FactTerm>{labels.email}</FactTerm>
+              <FactValue>
+                <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+              </FactValue>
+            </Row>
+          </FactRows>
+        </SplitBody>
+      </Section>
     </PageShell>
   );
 }

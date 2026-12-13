@@ -54,7 +54,7 @@ function Brand({ locale, path }: { locale: Locale; path?: string }) {
   const home = homeOf(locale).path;
   return (
     <Link
-      className="inline-flex min-h-11 shrink-0 items-center text-title font-bold tracking-[-0.02em] no-underline"
+      className="inline-flex min-h-11 shrink-0 items-center text-lede font-semibold tracking-[-0.025em] no-underline"
       href={home}
       prefetch={path === home ? false : undefined}
     >
@@ -113,17 +113,17 @@ function LanguageSwitch({
 }
 
 const headerLinkClass =
-  "inline-flex min-h-11 items-center text-small font-medium whitespace-nowrap text-prose no-underline transition-colors hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:underline aria-[current=page]:decoration-signal aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[0.5em]";
+  "inline-flex min-h-11 items-center text-note font-medium whitespace-nowrap text-ink no-underline underline-offset-[0.45em] transition-colors hover:text-pen aria-[current=page]:underline aria-[current=page]:decoration-1";
 
 const sheetLinkClass =
-  "block border-b border-hairline py-3.5 text-body font-medium no-underline aria-[current=page]:text-signal-foreground";
+  "block border-b border-rule py-4 font-heading text-title no-underline aria-[current=page]:text-pen";
 
 export function SiteHeader({ page }: Chrome) {
   const { locale, path, twin } = placeOf(page);
   const words = chrome[locale];
   return (
-    <header className="sticky top-0 z-50 border-b border-hairline bg-background/90 backdrop-blur-md">
-      <div className="wrap flex min-h-16 items-center gap-3 md:gap-6 lg:gap-8">
+    <header className="sticky top-0 z-50 border-b border-rule bg-background">
+      <div className="wrap flex min-h-16 items-center gap-3 md:gap-7 lg:gap-9">
         <Brand locale={locale} path={path} />
 
         <nav aria-label={words.pages} className="ml-auto hidden items-center gap-6 md:flex lg:gap-8">
@@ -141,7 +141,7 @@ export function SiteHeader({ page }: Chrome) {
          * languages hand it over below that width. */}
         <div className="ml-auto inline-flex shrink-0 items-center md:ml-0">
           <a
-            className={cn(buttonVariants({ size: "sm" }), "max-md:px-3 max-[28rem]:hidden")}
+            className={cn(buttonVariants({ size: "sm", variant: "outline" }), "max-md:px-3 max-[28rem]:hidden")}
             href={trialHref(locale)}
           >
             {trial[locale].ctaShort}
@@ -155,7 +155,7 @@ export function SiteHeader({ page }: Chrome) {
             </PageLink>
           ))}
           <LanguageSwitch className={sheetLinkClass} locale={locale} twin={twin} />
-          <Actions className="mt-4 *:flex-1">
+          <Actions className="mt-6 *:flex-1">
             <a className={buttonVariants()} href={trialHref(locale)}>
               {trial[locale].cta}
             </a>
@@ -166,11 +166,19 @@ export function SiteHeader({ page }: Chrome) {
   );
 }
 
-function FooterColumn({ title, children }: { title: string; children: ReactNode }) {
+function FooterColumn({
+  title,
+  className,
+  children,
+}: {
+  title: string;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <div>
-      <h2 className="mb-3 meta text-faint">{title}</h2>
-      <ul className="grid gap-0.5 text-foreground [&_a]:inline-flex [&_a]:min-h-8 [&_a]:items-center [&_a]:text-note [&_a]:no-underline [&_a]:underline-offset-[0.3em] [&_a:hover]:underline [&_a[aria-current=page]]:underline">
+    <div className={cn("md:col-span-4 lg:col-span-2", className)}>
+      <h2 className="mb-4 text-note font-medium text-faint">{title}</h2>
+      <ul className="grid gap-1 text-ink [&_a]:inline-flex [&_a]:min-h-8 [&_a]:items-center [&_a]:text-body [&_a]:no-underline [&_a]:underline-offset-[0.3em] [&_a:hover]:text-pen [&_a:hover]:underline [&_a[aria-current=page]]:underline">
         {children}
       </ul>
     </div>
@@ -182,58 +190,47 @@ export function SiteFooter({ page }: Chrome) {
   const words = chrome[locale];
   const work = workPages.map((pair) => pair[locale]);
   return (
-    <footer className="border-t border-line bg-secondary pt-[clamp(3rem,6vw,4.5rem)] pb-10" id="contact">
-      <div className="wrap">
-        <div
-          className={cn(
-            "grid gap-10 sm:grid-cols-2",
-            work.length > 0
-              ? "lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]"
-              : "lg:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))]",
-          )}
-        >
-          <div className="flex flex-col items-start gap-4 sm:col-span-full lg:col-span-1">
-            <Brand locale={locale} path={path} />
-            <p className="max-w-[36ch] text-note leading-relaxed text-muted-foreground">
-              {words.tagline}
-            </p>
-            <PullLink href={`mailto:${contactEmail}`}>{contactEmail}</PullLink>
-          </div>
-
-          {work.length > 0 ? (
-            <FooterColumn title={words.work}>
-              {work.map((record) => (
-                <li key={record.path}>
-                  <PageLink current={path} href={record.path}>
-                    {record.name}
-                  </PageLink>
-                </li>
-              ))}
-            </FooterColumn>
-          ) : null}
-
-          <FooterColumn title={words.company}>
-            {navPages.map((pair) => (
-              <li key={pair[locale].path}>
-                <PageLink current={path} href={pair[locale].path}>
-                  {pair[locale].name}
-                </PageLink>
-              </li>
-            ))}
-          </FooterColumn>
-
-          <FooterColumn title={words.legal}>
-            {legalPages.map((pair) => (
-              <li key={pair[locale].path}>
-                <PageLink current={path} href={pair[locale].path}>
-                  {pair[locale].name}
-                </PageLink>
-              </li>
-            ))}
-          </FooterColumn>
+    <footer className="border-t border-rule pt-[clamp(3rem,6vw,4.5rem)] pb-8" id="contact">
+      <div className="wrap grid-page gap-y-12">
+        <div className="flex flex-col items-start gap-4 md:col-span-12 lg:col-span-5">
+          <Brand locale={locale} path={path} />
+          <p className="max-w-[38ch] text-body text-prose">{words.tagline}</p>
+          <PullLink href={`mailto:${contactEmail}`}>{contactEmail}</PullLink>
         </div>
 
-        <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-line pt-5 meta font-normal text-faint">
+        {work.length > 0 ? (
+          <FooterColumn className="lg:col-span-3" title={words.work}>
+            {work.map((record) => (
+              <li key={record.path}>
+                <PageLink current={path} href={record.path}>
+                  {record.name}
+                </PageLink>
+              </li>
+            ))}
+          </FooterColumn>
+        ) : null}
+
+        <FooterColumn title={words.company}>
+          {navPages.map((pair) => (
+            <li key={pair[locale].path}>
+              <PageLink current={path} href={pair[locale].path}>
+                {pair[locale].name}
+              </PageLink>
+            </li>
+          ))}
+        </FooterColumn>
+
+        <FooterColumn title={words.legal}>
+          {legalPages.map((pair) => (
+            <li key={pair[locale].path}>
+              <PageLink current={path} href={pair[locale].path}>
+                {pair[locale].name}
+              </PageLink>
+            </li>
+          ))}
+        </FooterColumn>
+
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-rule pt-5 text-note text-faint">
           <span>{company.legalName}</span>
           <span>
             {location.city}, {location.country[locale]}

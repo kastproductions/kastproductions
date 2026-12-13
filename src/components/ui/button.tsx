@@ -4,34 +4,29 @@ import { cn } from "@/lib/utils"
 
 /*
  * Every call to action on the site is a link, so pages use `buttonVariants`
- * on an <a> or a <Link> and keep it a server-rendered anchor. `default` is
- * the one action a reader can take, filled in the olive; `outline`
- * is the one beside it, drawn with a grey edge.
+ * on an <a> or a <Link> and keep it a server-rendered anchor. Every button
+ * is square (ADR-0011). `default` is the one action a reader can take,
+ * filled in the red pen with white type; `outline` is an ink edge on the
+ * paper, for the header's trial and the menu button; `paper` is the white
+ * button with ink type that sits on the closing pen block.
  */
 const buttonStyles = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding font-semibold whitespace-nowrap no-underline transition-[background-color,color,border-color] duration-150 ease-settle select-none active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-200 [&_svg:not([class*='size-'])]:size-[0.95em]",
+  "group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding font-medium whitespace-nowrap no-underline transition-[background-color,color,border-color] duration-150 ease-settle select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-200 [&_svg:not([class*='size-'])]:size-[1.05em]",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground hover:bg-primary-hover hover:[&_svg]:translate-x-0.5 hover:[&_svg]:-translate-y-0.5",
+          "bg-primary text-primary-foreground hover:bg-primary-hover hover:[&_svg]:translate-x-0.5",
         outline:
-          "border-border bg-card text-foreground hover:border-input hover:bg-accent aria-expanded:bg-foreground aria-expanded:text-background",
-        secondary:
-          "bg-secondary text-secondary-foreground hover:bg-accent aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
-        ghost:
-          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+          "border-foreground bg-background text-foreground hover:bg-foreground hover:text-background aria-expanded:bg-foreground aria-expanded:text-background",
+        paper:
+          "bg-paper text-ink hover:bg-ink hover:text-paper hover:[&_svg]:translate-x-0.5",
       },
       size: {
         default: "h-11 gap-2 px-5 text-note",
-        xs: "h-6 gap-1 px-2 text-label-sm [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-10 gap-1.5 px-4 text-small",
-        lg: "h-12 gap-2 px-6 text-body",
-        icon: "size-11",
-        "icon-xs": "size-6 [&_svg:not([class*='size-'])]:size-3",
-        "icon-sm": "size-9",
-        "icon-lg": "size-12",
+        sm: "h-10 gap-1.5 px-4 text-note",
+        lg: "h-14 gap-3 px-7 text-body",
+        "icon-sm": "size-10",
       },
     },
     defaultVariants: {

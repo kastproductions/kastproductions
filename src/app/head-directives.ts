@@ -41,7 +41,7 @@ import {
  * a reader who hears the card read out hears which page the link goes to.
  */
 const unfurlPath: Localized<string> = { lt: "/unfurl.png", en: "/en/unfurl.png" };
-const unfurlVersion = 1;
+const unfurlVersion = 2;
 
 /* The card's size, which the drawing in `unfurl-card.tsx` reads too, so the
  * size the head states is the size of the file. */

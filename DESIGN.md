@@ -1,52 +1,53 @@
 ---
 name: KastProductions
-description: Checked. A white page, near-black ink, Newsreader headings and one muted olive for the place a person acts and the mark that says a result was checked, for finished back-office work a named person answers for.
+description: Ledger. A Swiss twelve-column grid on white, full-width ink rules, Newsreader set large and flush left, a real Lithuanian invoice as the hero, and one red pen for the checker's tick, the primary action and the closing block.
 colors:
   paper: "#ffffff"
-  card: "#ffffff"
-  panel: "#f6f6f2"
-  accent: "#eeefe8"
-  ink: "#1c1d1a"
-  prose: "#3b3d37"
-  muted: "#565850"
-  faint: "#5f6158"
-  input: "#84867c"
-  line: "#d3d4cb"
-  border: "#dfe0d8"
-  hairline: "#ebebe5"
-  olive: "#55600f"
-  olive-hover: "#444d0a"
-  olive-tint: "rgb(85 96 15 / 0.07)"
+  ink: "#121212"
+  prose: "#2a2a2a"
+  faint: "#5c5c5c"
+  rule: "#121212"
+  hairline: "#d9d6cf"
+  sheet: "#f6f3ec"
+  pen: "#b8380e"
+  pen-hover: "#9a2d0a"
+  pen-foreground: "#ffffff"
   destructive: "#b42318"
-  ink-card: "#292a26"
-  ink-olive: "#c8d47e"
 typography:
   display:
     fontFamily: "Newsreader, Georgia, Times New Roman, serif"
-    fontSize: "clamp(2.5rem, 1.55rem + 3vw, 4.25rem)"
-    fontWeight: 500
-    lineHeight: 1.06
-    letterSpacing: "-0.018em"
+    fontSize: "clamp(2.75rem, 0.6rem + 6.6vw, 7rem)"
+    fontWeight: 400
+    lineHeight: 0.98
+    letterSpacing: "-0.032em"
   headline:
     fontFamily: "Newsreader, Georgia, Times New Roman, serif"
-    fontSize: "clamp(1.75rem, 1.35rem + 1.25vw, 2.5rem)"
-    fontWeight: 500
-    lineHeight: 1.12
-    letterSpacing: "-0.012em"
-  quote:
+    fontSize: "clamp(2rem, 1.3rem + 2.2vw, 3.25rem)"
+    fontWeight: 400
+    lineHeight: 1.04
+    letterSpacing: "-0.022em"
+  index:
     fontFamily: "Newsreader, Georgia, Times New Roman, serif"
-    fontSize: "clamp(1.3rem, 1.1rem + 0.7vw, 1.65rem)"
-    fontWeight: 500
-    letterSpacing: "-0.005em"
+    fontSize: "clamp(1.75rem, 1.25rem + 1.5vw, 2.625rem)"
+    fontWeight: 400
+    lineHeight: 1.08
+    letterSpacing: "-0.018em"
+  statement:
+    fontFamily: "Newsreader, Georgia, Times New Roman, serif"
+    fontSize: "clamp(1.5rem, 1.15rem + 1.1vw, 2.125rem)"
+    fontWeight: 400
+    lineHeight: 1.24
+    letterSpacing: "-0.012em"
+  title:
+    fontFamily: "Newsreader, Georgia, Times New Roman, serif"
+    fontSize: "1.3125rem"
+    fontWeight: 400
+    lineHeight: 1.25
   lede:
     fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(1.15rem, 1.05rem + 0.35vw, 1.3125rem)"
+    fontSize: "clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem)"
     fontWeight: 400
-    lineHeight: 1.5
-  title:
-    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
-    fontSize: "1.125rem"
-    fontWeight: 600
+    lineHeight: 1.45
   body:
     fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
     fontSize: "1.0625rem"
@@ -61,201 +62,168 @@ typography:
   label:
     fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
     fontSize: "0.8125rem"
-    fontWeight: 500
-    lineHeight: 1.35
-  label-sm:
-    fontFamily: "Schibsted Grotesk, Helvetica Neue, Arial, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 500
     lineHeight: 1.35
 rounded:
-  sm: "4.8px"
-  md: "8px"
-  lg: "12px"
-  xl: "16px"
+  none: "0"
 spacing:
-  gutter: "clamp(1.25rem, 4vw, 3rem)"
-  band: "clamp(3rem, 6vw, 5rem)"
-  split: "clamp(2rem, 5vw, 5rem)"
-  head-col: "19rem"
+  columns: "12"
+  gutter: "1.5rem"
+  margin: "clamp(1.25rem, 4vw, 3.5rem)"
+  page: "85rem"
+  section: "clamp(3.5rem, 7vw, 6.5rem)"
   measure: "66ch"
 components:
   button-primary:
-    backgroundColor: "{colors.olive}"
-    textColor: "{colors.card}"
-    rounded: "{rounded.md}"
-    height: "44px"
-    padding: "0 20px"
+    backgroundColor: "{colors.pen}"
+    textColor: "{colors.pen-foreground}"
+    rounded: "{rounded.none}"
+    height: "56px"
+    padding: "0 28px"
   button-primary-hover:
-    backgroundColor: "{colors.olive-hover}"
+    backgroundColor: "{colors.pen-hover}"
   button-outline:
-    backgroundColor: "{colors.card}"
+    backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-    height: "44px"
-  example-sheet:
-    backgroundColor: "{colors.card}"
+    borderColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    height: "40px"
+  button-paper:
+    backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.xl}"
-  badge-example:
-    backgroundColor: "{colors.olive-tint}"
-    textColor: "{colors.olive}"
-    rounded: "{rounded.sm}"
-  footer:
-    backgroundColor: "{colors.panel}"
+    rounded: "{rounded.none}"
+  document-sheet:
+    backgroundColor: "{colors.sheet}"
     textColor: "{colors.ink}"
+    borderColor: "{colors.hairline}"
+    rounded: "{rounded.none}"
+  closing-block:
+    backgroundColor: "{colors.pen}"
+    textColor: "{colors.pen-foreground}"
 ---
 
 # Design System: KastProductions
 
 ## Overview
 
-**Creative North Star: "Checked"**
+**Creative North Star: "Ledger"**
 
-The site sells finished back-office work that a named person checks and answers for, to a finance or operations lead at a Lithuanian company. So the visual idea is a checked document: a white page, near-black ink, headings in a transitional serif the way a well-set report heads its sections, and one muted olive for the place a person acts and the mark that says a result was checked. ADR-0010 records the choice and what it replaced.
+The site sells finished back-office work that a named person checks and answers for, to a finance or operations lead at a Lithuanian company. The design is built from the material of that work: paper documents, ledger rules and the checker's red pen. ADR-0011 records the choice and what it replaced (Checked, which the owner called generated-looking).
 
-The first thing a reader sees is the work itself. Under the home page's centred heading, two documents built in HTML sit side by side (stacked on a phone): what the client sends at the end of a month, and what comes back, with the entries posted, the questions waiting for a decision and "Patikrino: Karolis Stulgys" with the check mark. Each work page ends its story with an example hand-back in the same form. Both carry the "Pavyzdys" / "Example" label. There are no drawn illustrations, stock photos or ornaments.
+Its composition comes from Swiss editorial pages (the Gosteli-Archiv site was the reference): an oversized serif set flush left on a strict column grid, full-width ink rules between sections, an extreme jump in scale between display and body, and one full-bleed colour block. Its idea comes from the work: the home page's first screen shows a Lithuanian PVM invoice set as paper, the ledger entry it became, and the red ticks of the person who checked it, labelled "Pavyzdys" / "Example".
 
-The tone is calm and exact. Density is that of a well-set document: generous bands, a reading measure of 66ch, everything below the home hero aligned to the left edge.
+The tone is calm, exact and plain. Nothing floats, glows or rounds off. There is one theme, and it is light.
 
-There is one theme, and it is light. A system that asks for dark mode gets the same page.
+**Key characteristics:**
 
-**Key Characteristics:**
+- White paper, near-black ink, a twelve-column grid you can feel in every edge.
+- Sections divided by full-width 1px ink rules, never by tinted bands, cards or shadows.
+- Newsreader at a regular weight, large and flush left; Schibsted Grotesk for every other word.
+- One red pen: the checker's tick, the primary action, the closing block. Nothing else is coloured.
+- Square corners everywhere.
+- Every section takes its own form. No section repeats another's.
 
-- A white page and near-black ink, never cream and never a tinted dark.
-- One olive marks where a person acts and what was checked.
-- Newsreader for the h1 and the h2s, Schibsted Grotesk for every other word, in sentence case. No mono strings.
-- A heading column and a body column under a rule. No section numbers, no eyebrow labels.
-- The example documents sit a little above the page. Everything else is flat.
+## The anti-slop rules
+
+Breaking one is a bug. `tests/anti-slop.test.ts` holds the ones the built HTML can show.
+
+1. No rounded cards, no soft shadows, no pill badges, no pill buttons. The radius and shadow scales are removed from the theme; a `rounded-*` or `shadow-*` class fails the suite.
+2. No centred hero. Headings set flush left on the grid.
+3. No section repeats another section's form. No check-mark bullet lists: the red tick is reserved for a checked result in an example and for the fit test.
+4. Structure comes from full-width ink rules and the column grid. One full-bleed colour block per page at most (the closing trial).
+5. Body copy is ink at 17px or larger; secondary copy is never lighter than 4.5:1. No tiny grey note under a heading.
+6. Scale contrast: display at about 6–7rem on a desktop, statements at about 2rem in the serif, body at 17px.
+7. Every example is a real-looking document with plausible Lithuanian structure and no real company or person except Karolis as the checker, labelled "Pavyzdys" / "Example" in small sans, never a badge.
 
 ## Colors
 
-The values live in `:root` in `src/app/globals.css`. Components read them through the semantic tokens, never as a raw value; the export suite fails a page that states a colour in a class or a style. Contrast figures below are against white, then against the panel.
+The values live in `:root` in `src/app/globals.css`. Components read them through tokens (`text-ink`, `bg-pen`, `border-rule`, shadcn's own), never as a raw value; the export suite fails a page that states a colour in a class or a style.
 
-### Primary
+- **Paper** (`#ffffff`): the page. The viewport's theme colour and the manifest take it from `src/app/theme.ts`.
+- **Ink** (`#121212`, 18.7:1): headings, body copy that must be read first, every rule (`rule` is ink).
+- **Prose** (`#2a2a2a`, 14.4:1): longer body copy.
+- **Faint** (`#5c5c5c`, 6.7:1 on paper, 6.0:1 on sheet): a label, a caption, a side remark.
+- **Sheet** (`#f6f3ec`) and **hairline** (`#d9d6cf`): only inside a document artefact. Sheet is its paper, hairline the soft line between its rows.
+- **Pen** (`#b8380e`, 5.8:1 on paper, and white reads on it at 5.8:1): the checker's tick, the primary button, the closing block, a link's hover. **Pen hover** (`#9a2d0a`) is the pressed fill. **Pen foreground** is the white set on it.
 
-- **Olive** (`#55600f`, 6.9:1 and 6.3:1): fills the primary button, sets a link that leads on, colours the check mark and the example label. White on it reads at 6.9:1. Tokens: `primary`, `ring`, `signal`, `signal-foreground`. **Olive hover** (`#444d0a`) is the pressed and hovered fill. **Olive tint** (`signal-tint`, the olive at 7%) is the wash behind the example label.
+The focus ring is ink, 2px at a 3px offset, on every surface: ink on pen reads at 3.2:1.
 
-### Neutral
+### Named rules
 
-- **Paper** (`#ffffff`): the page and every card. The viewport's theme colour and the manifest take it from `src/app/theme.ts`.
-- **Panel** (`#f6f6f2`): a panel band ("how it works", "who is behind it", the closing trial band) and the footer. Tokens: `secondary`, `muted`.
-- **Accent** (`#eeefe8`): the hover fill of the outline button.
-- **Ink** (`#1c1d1a`, 16.9:1): headings and every word that must be read first.
-- **Prose** (`#3b3d37`, 11:1): body copy. Token: `prose`.
-- **Muted** and **Faint** (`#565850`, `#5f6158`, 5.8:1 or better on both surfaces): a note, a label, a caption. Tokens: `muted-foreground`, `faint`.
-- **Line** (`#d3d4cb`): the rule over a section. **Border** (`#dfe0d8`): a card's or a control's edge. **Hairline** (`#ebebe5`): the rule between rows.
-- **Input** (`#84867c`, 3.7:1): the edge of a form field, and the outline button's edge on hover.
-
-### The ink surface
-
-`Band tone="ink"` and the `inverse` utility turn the same variables over: light type, a white primary button with ink type, and links, the check and the focus ring in a light olive (`#c8d47e`, 10.6:1 on ink). No page uses it today; it is there so a band that has to stand apart never states its own colours.
-
-### Named Rules
-
-**The Olive Rule.** The olive marks the place a person acts (the trial button, a link onward) and the mark that says a result was checked. A rule, a number, a heading or a table cell is never olive.
+**The Pen Rule.** The red pen marks what was checked, where a person acts, and the one block a page closes on. A heading, a rule, a number or a table cell is never red.
 
 **The One Theme Rule.** There is no dark theme, no `dark` class and no rule that answers `prefers-color-scheme: dark`. `color-scheme` is `light`.
 
 ## Typography
 
-**Headings:** Newsreader (with Georgia, Times New Roman)
-**Everything else:** Schibsted Grotesk (with Helvetica Neue, Arial)
+**Serif:** Newsreader (with Georgia, Times New Roman), at 400, for the h1, the h2s, the work index, statements, a question, a stop on the timeline, a signature's name.
+**Sans:** Schibsted Grotesk (with Helvetica Neue, Arial) for the body, labels, controls and every word inside a document. A figure in a document's column sets its digits in tabular numerals (`Figure` in `src/components/document.tsx`).
 
-**Character:** a transitional serif with optical sizes, set at a book weight (500) and slightly tight, over a sturdy grotesk that carries the reading and every control. The pairing reads like a report a finance lead already trusts.
+Both load through `next/font/google` in `src/app/root-document.tsx` with Latin Extended, so ą, č, ę, ė, į, š, ų, ū, ž render in the one face. Tailwind reads them as `font-heading` and `font-sans`.
 
-Both load through `next/font/google` in `src/app/root-document.tsx`, which both language layouts render, so the export serves the files and no request goes to Google. Both load Latin and Latin Extended, so ą, č, ę, ė, į, š, ų, ū, ž and a name such as "Povilas Nanevičius" render in the one face. Tailwind reads them as `font-heading` and `font-sans`.
+### The ramp
 
-### Hierarchy
+The steps are `--text-*` tokens in `src/app/globals.css`; `src/lib/utils.ts` names every step for `cn`. A size off the ramp is drift.
 
-The ramp is a set of `--text-*` tokens in `src/app/globals.css`, used as `text-display`, `text-note` and so on, on a classical scale from a 17px body. A size off the ramp is drift: take the nearest step. `src/lib/utils.ts` names every step for `cn`.
+- **Display** (6–7rem desktop, 2.75rem phone): the h1 (`HeroTitle`) and the closing block's heading.
+- **Headline** (up to 3.25rem): a section's h2 (`SectionTitle`).
+- **Index** (up to 2.625rem): a row of the work index.
+- **Statement** (up to 2.125rem): a paragraph a section says first and loudest (`Statement`), the pull quote.
+- **Title** (1.3125rem, serif): a question, a timeline stop, a signature's name, a ledger table's head and total.
+- **Lede** (up to 1.375rem, sans): the paragraph under the h1.
+- **Body** (17px): reading text.
+- **Note**, **small**, **label**: the chrome, and the inside of a document.
 
-- **Display** (Newsreader 500, tracking -0.018em): the one h1 of a page (`HeroTitle`), at most about 20 characters a line.
-- **Headline** (Newsreader 500, tracking -0.012em): a section's h2 (`UnitHead`).
-- **Quote** (Newsreader 500): the founder's name where the home page introduces him.
-- **Lede** (400): the paragraph under the h1.
-- **Title** (600, 1.125rem): a document's title in an example, the name in the header. An example hand-back's own heading sets it in Newsreader.
-- **Body** (400, 1.0625rem, max 66ch): prose and every answer. A row label takes 600 at this size.
-- **Note** (0.9375rem): a side remark, the paragraph beside a section's h2, a button's label, a footer link.
-- **Small** (0.875rem): the header's links and the words inside an example document.
-- **Label** (500, 0.8125rem, sentence case): a footer column's name, the line under a button, a document's period. The `meta` utility sets it. **Label small** (0.75rem) is a badge.
-
-### Named Rules
-
-**The Sentence Case Rule.** No heading, button, label or badge is set in capitals. A heading carries no emphasis of its own: no italic word, no coloured word, no coloured full stop.
-
-**The Serif Rule.** The serif is for headings. Body text, labels, buttons and the words inside the example documents are in the sans.
+No heading, button or label is set in capitals. A heading carries no emphasis of its own. There is no italic and no fake handwriting.
 
 ## Layout
 
-The page is a stack of `Band`s. A `Unit` splits a band into a heading column (19rem from `lg`, sticky) and a body column, under one `line` rule that runs the width of the content. Content sits in `wrap`: `min(100% - 2 * gutter, 74rem)`, centred.
+Content sits in `wrap` (at most 85rem inside margins of 20–56px) on `grid-page`: twelve columns, 24px gutters. Below `md` everything takes the full width; a component places itself with `md:col-span-*` and `lg:col-start-*`.
 
-Every page opens with a `HeroFrame`: the h1, the lede and the trial action at reading width, aligned left. The home page sets it `centered`, with the secondary "Kaip tai vyksta" / "How it works" link beside the action, and puts the two example documents under it, side by side from `md`, inside the first viewport on a laptop.
+A page is a stack of `Section`s, each under a full-width ink rule. The first screen is `PageHero`: the copy (h1, lede, action) in columns 1–7 and the page's document artefact in columns 8–12, after the action on a phone; a page with no artefact lets the copy run to column 10. The last is `TrialBlock`.
 
-A number in front of a row means the rows are steps in order (`<Rows sequence>`), as the agent's steps on a work page are. A section heading never carries a number.
+Breakpoints: `sm` 35.0625rem, `md` 55.0625rem, `lg` 67.5625rem. Every page reads at 390px and 1440px in both languages with no sideways scroll; check the Lithuanian page first, it runs longer.
 
-Breakpoints replace Tailwind's: `sm` 35.0625rem (a button shares its row), `md` 55.0625rem (the header shows its links, two columns sit side by side), `lg` 67.5625rem (the heading takes its own column).
+### The home page's forms
 
-Every page reads at 390px and 1440px wide, in both languages, with no sideways scroll. Lithuanian runs longer than English: check the Lithuanian page first.
-
-## Elevation & Depth
-
-The page is flat. The one lifted thing is an example document: the hero's two sheets on `shadow-sheet`, and a work page's hand-back on a slight shadow. They are the work itself, so they sit a little above the page. The sticky header is the page colour at 90% opacity with a backdrop blur and a hairline under it.
-
-## Shapes
-
-Radius follows hierarchy from an 8px base: a badge is 4.8px, a button 8px, a work page's hand-back 12px, the hero's example sheets 16px. A portrait is round.
-
-## Motion
-
-One entrance, on the home page only: the hand-back sheet's parts rise in turn on load (`animate-rise`, staggered through `--rise-delay`) and the last to arrive is the founder's check. Its container carries `data-entrance`. `prefers-reduced-motion: reduce` turns every animation and transition off, so the reader gets the end state at once; the rise only moves an element into the place it already holds, so nothing is hidden without it.
+1. Hero: heading, lede, the pen button with "Kaip tai vyksta" / "How it works"; the invoice artefact right.
+2. Fit test: the label in columns 1–3, four cells across 4–12 between vertical rules, each a serif statement under a red tick.
+3. Work index: a table of contents; each kind with a page is a ruled row (serif name, one-line description, arrow) and the row is the link; the kinds without a page follow, quieter, in the sans.
+4. How it works: a timeline, one ink line across the grid with a tick down at each stop; it runs down the left edge on a phone.
+5. Who checks and who signs: a signature row like the foot of a document (`Signatures`).
+6. Data: one full-width statement under a plain label.
+7. Price: a two-column ledger table closed by a double rule and a total in words. No number.
+8. Behind it: Karolis's statement, the companies as a run-in list, one reference as a pull quote with a square portrait.
+9. Questions: the label left, the accordion right between ink rules.
+10. The closing trial: the one full-bleed pen block.
 
 ## Components
 
-### Buttons
+- **Buttons** (`src/components/ui/button.tsx`): square. `default` is the pen with white type (the trial, one per view); `outline` an ink edge on paper (the header's trial, the menu button); `paper` white with ink type, on the pen block.
+- **The trial action** (`TrialAction` in `src/components/section.tsx`): the pen button, the trial promise and the mailbox in plain text. `TrialBlock` closes a page with it on the pen.
+- **Links**: ink with an underline; a link that leads on (`PullLink`) turns to the pen on hover.
+- **Document parts** (`src/components/document.tsx`): `Artefact` (the figure, its `ExampleLabel` and caption, `data-example`, and `data-entrance` for the page's one entrance), `Paper` (the sheet), `PaperHead`, `PaperLabel`, `Figure`, `PenTick` (the checker's tick, an icon built with lucide-react's factory) and `CheckedBy` (the checker's line). The home page's invoice is `src/components/hero-invoice.tsx`.
+- **Accordion** (`src/components/ui/accordion.tsx`): questions in the serif between ink rules, a plus that turns to a cross.
+- **Header**: the wordmark left; the page links, the language switch (printed in the language it leads to) and the outline trial right; a full-width ink rule under it. Below `md` the links fold into a sheet.
+- **Footer**: an ink rule, link columns on the grid, the register facts in small sans.
 
-- **Primary:** olive fill, white label in the sans at 600, 44px tall (40px in the header). It is the trial (`TrialAction`), and a view holds one.
-- **Hover / Focus:** the fill darkens to `primary-hover`; an icon inside moves up and right by 2px. Focus shows a 3px olive outline at a 4px offset, from the global `:focus-visible` rule in `src/app/globals.css`. A button sets no focus style of its own.
-- **Outline:** a white fill with a grey edge and an ink label, for a secondary action.
+## Motion
 
-### The trial action
+One entrance, on the home page: the checker's ticks draw themselves on the invoice and the entry, one after another, ending on "Patikrino: Karolis Stulgys" (`animate-tick`, staggered through `--tick-delay`, inside the artefact's `data-entrance`). Each tick's path is measured as 1 and the dash runs from all gap to all line, so at rest, and with `prefers-reduced-motion: reduce` (which turns every animation off), the tick stands drawn. Nothing else moves unless a reader asks it to.
 
-`TrialAction` in `src/components/section.tsx` is the one action: the olive button ("Pradėti nemokamą bandymą" / "Start the free trial"), the trial promise beside it, and the mailbox in plain text for a reader whose browser has no mail client. `TrialBand` closes a page with it on the panel tone.
+## Do's and don'ts
 
-### Links
+### Do
 
-A link that leads on (`PullLink`) is set in the olive at 600 with a faint olive underline that turns solid on hover. A link in running text keeps an underline in a 45% tint of its own colour.
-
-### Badges
-
-- **Example** (`variant="signal"`): olive text on the olive tint with an olive edge, "Pavyzdys" / "Example". It labels anything synthetic. See "Claims" in `README.md`.
-
-### Example documents
-
-A titled sheet: the document's title and its period on one line, the example label in the corner, then rows on hairlines. What comes back lists what was done with an olive check, what waits for the client's decision with an open mark, and "Patikrino" / "Checked by" with the founder's name and the check (`src/components/hand-back.tsx`, and `HandBack` in `src/components/pages/work-page.tsx`).
-
-### Navigation
-
-The header holds the name as a word in bold, the page links in the sans at `text-small`, the language switch (printed in the language it leads to, "English" / "Lietuviškai"), and the trial as a filled button ("Nemokamas bandymas" / "Free trial"). The current page is ink with a 2px olive underline. Below `md`, the links and the switch fold into a sheet behind an icon button. Below 28rem the header's trial button moves into the sheet too, because the Lithuanian label does not fit beside the name.
-
-### Footer
-
-A panel surface under a `line` rule: the name and the tagline, then link columns for the work pages, the company and the legal pages with quiet column names, and at the foot the legal name, the city and the registration code.
-
-## Do's and Don'ts
-
-### Do:
-
-- **Do** read every colour through a token (`text-prose`, `bg-signal`, `border-hairline`, shadcn's own).
+- **Do** read every colour through a token and every size from the ramp.
 - **Do** write every word in both languages, and check the Lithuanian page at 390px.
-- **Do** keep body text at 4.5:1 or better and a control's edge at 3:1 or better against its surface.
-- **Do** show the work itself, labelled "Pavyzdys" / "Example", where a page needs a picture.
+- **Do** show the work itself as a document, labelled "Pavyzdys" / "Example", where a page needs a picture.
+- **Do** give each section a form of its own.
 
-### Don't:
+### Don't
 
-- **Don't** draw an illustration, a scene or an ornament. The export suite fails a page that holds an SVG other than an icon.
-- **Don't** set body text, a label or a button in the serif, or set anything in a mono face.
-- **Don't** add a dark theme, a `dark` class, or a rule for `prefers-color-scheme: dark`.
-- **Don't** set a heading, a label or a button in capitals, or put a label above a heading.
-- **Don't** number a section, or put a number in front of rows that are not steps in order.
+- **Don't** round a corner, cast a shadow, tint a band or box a section.
+- **Don't** centre a hero or a heading.
+- **Don't** draw an illustration or an ornament. The export suite fails an SVG that is not a lucide-react icon.
+- **Don't** set a heading, a label or a button in capitals, or put a number in front of a section.
+- **Don't** use the red pen for anything but a checked result, the primary action and the one closing block.
 - **Don't** print a price, or put an invented figure where it reads as a statistic.

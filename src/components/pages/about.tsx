@@ -1,21 +1,20 @@
 import { ClientsStrip } from "@/components/clients-strip";
 import { PageShell } from "@/components/page-shell";
 import {
-  Band,
   FactRows,
   FactTerm,
   FactValue,
-  HeadNote,
-  HeroFrame,
   HeroTitle,
   Lede,
+  PageHero,
   Prose,
   PullLink,
   Row,
-  TrialBand,
-  Unit,
-  UnitBody,
-  UnitHead,
+  Section,
+  SplitBody,
+  SplitHead,
+  SplitNote,
+  TrialBlock,
 } from "@/components/section";
 import {
   aboutPage,
@@ -109,99 +108,91 @@ export function AboutPage({ locale }: { locale: Locale }) {
   const page = aboutPage[locale];
   return (
     <PageShell page={page}>
-      <Band flush>
-        <HeroFrame>
-          <HeroTitle>{words.heading}</HeroTitle>
-          <Lede>{words.lede}</Lede>
-        </HeroFrame>
-      </Band>
+      <PageHero>
+        <HeroTitle>{words.heading}</HeroTitle>
+        <Lede>{words.lede}</Lede>
+      </PageHero>
 
-      <Band id="founder" aria-labelledby="founder-title">
-        <Unit>
-          <UnitHead title={words.founderTitle} titleId="founder-title">
-            <HeadNote>{words.founderNote}</HeadNote>
-          </UnitHead>
-          <UnitBody>
-            <FactRows>
-              <Row stack>
-                <FactTerm>{words.worksFrom}</FactTerm>
-                <FactValue>{words.worksFromValue}</FactValue>
-              </Row>
-              <Row stack>
-                <FactTerm>{words.register}</FactTerm>
-                <FactValue>{words.registerValue}</FactValue>
-                <dd className="mt-0.5">
-                  <PullLink href={imprintPage[locale].path}>{words.registerLink}</PullLink>
+      <Section id="founder" aria-labelledby="founder-title">
+        <SplitHead title={words.founderTitle} titleId="founder-title">
+          <SplitNote>{words.founderNote}</SplitNote>
+        </SplitHead>
+        <SplitBody>
+          <FactRows>
+            <Row stack>
+              <FactTerm>{words.worksFrom}</FactTerm>
+              <FactValue>{words.worksFromValue}</FactValue>
+            </Row>
+            <Row stack>
+              <FactTerm>{words.register}</FactTerm>
+              <FactValue>{words.registerValue}</FactValue>
+              <dd className="mt-0.5">
+                <PullLink href={imprintPage[locale].path}>{words.registerLink}</PullLink>
+              </dd>
+            </Row>
+            <Row stack>
+              <FactTerm>{words.profilesTerm}</FactTerm>
+              <FactValue>{words.profilesValue}</FactValue>
+              {profiles.map((profile) => (
+                <dd className="mt-0.5" key={profile.href}>
+                  <PullLink href={profile.href} rel="me noreferrer" translate="no">
+                    {profile.label}
+                  </PullLink>
                 </dd>
-              </Row>
-              <Row stack>
-                <FactTerm>{words.profilesTerm}</FactTerm>
-                <FactValue>{words.profilesValue}</FactValue>
-                {profiles.map((profile) => (
-                  <dd className="mt-0.5" key={profile.href}>
-                    <PullLink href={profile.href} rel="me noreferrer" translate="no">
-                      {profile.label}
-                    </PullLink>
-                  </dd>
-                ))}
-              </Row>
-            </FactRows>
-          </UnitBody>
-        </Unit>
-      </Band>
+              ))}
+            </Row>
+          </FactRows>
+        </SplitBody>
+      </Section>
 
-      <Band id="why" aria-labelledby="why-title">
-        <Unit>
-          <UnitHead title={words.whyTitle} titleId="why-title" />
-          <UnitBody>
-            {words.why.map((paragraph) => (
-              <Prose key={paragraph}>{paragraph}</Prose>
-            ))}
-          </UnitBody>
-        </Unit>
-      </Band>
+      <Section id="why" aria-labelledby="why-title">
+        <SplitHead title={words.whyTitle} titleId="why-title" />
+        <SplitBody>
+          {words.why.map((paragraph) => (
+            <Prose key={paragraph}>{paragraph}</Prose>
+          ))}
+        </SplitBody>
+      </Section>
 
-      <ClientsStrip linked heading={words.clientsHeading} />
+      <ClientsStrip heading={words.clientsHeading} />
 
-      <Band id="references" aria-labelledby="references-title">
-        <Unit>
-          <UnitHead title={words.referencesTitle} titleId="references-title">
-            <HeadNote>{words.referencesNote}</HeadNote>
-          </UnitHead>
-          <ul className="grid min-w-0 divide-y divide-hairline">
-            {references.map((reference) => (
-              <li className="py-8 first:pt-0" key={reference.name}>
-                <figure>
-                  <blockquote lang="en">
-                    <p className="max-w-[60ch] text-title leading-[1.55] text-foreground">
-                      {reference.quote}
-                    </p>
-                  </blockquote>
-                  <figcaption className="mt-4 flex items-center gap-3.5">
-                    <img
-                      className="size-11 rounded-full object-cover"
-                      src={reference.portrait}
-                      alt={`${reference.name}, ${reference.position}`}
-                      width={176}
-                      height={176}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span className="flex flex-col text-note leading-[1.35]">
-                      <b className="font-semibold text-foreground">{reference.name}</b>
-                      <span className="text-small text-faint">{reference.position}</span>
-                    </span>
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        </Unit>
-      </Band>
+      <Section id="references" aria-labelledby="references-title">
+        <SplitHead title={words.referencesTitle} titleId="references-title">
+          <SplitNote>{words.referencesNote}</SplitNote>
+        </SplitHead>
+        <ul className="grid min-w-0 divide-y divide-rule">
+          {references.map((reference) => (
+            <li className="py-8 first:pt-0" key={reference.name}>
+              <figure>
+                <blockquote lang="en">
+                  <p className="max-w-[60ch] text-lede text-ink">
+                    {reference.quote}
+                  </p>
+                </blockquote>
+                <figcaption className="mt-4 flex items-center gap-3.5">
+                  <img
+                    className="size-14 object-cover"
+                    src={reference.portrait}
+                    alt={`${reference.name}, ${reference.position}`}
+                    width={176}
+                    height={176}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="flex flex-col text-note leading-[1.35]">
+                    <b className="font-semibold text-foreground">{reference.name}</b>
+                    <span className="text-small text-faint">{reference.position}</span>
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-      <TrialBand heading={words.trialHeading} locale={locale}>
+      <TrialBlock heading={words.trialHeading} locale={locale}>
         {words.trialNote}
-      </TrialBand>
+      </TrialBlock>
     </PageShell>
   );
 }

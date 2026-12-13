@@ -14,7 +14,7 @@ import { paper } from "./theme";
  * runtime to choose it per request (ADR-0009). Everything else the two
  * layouts write is here, so they differ in the language and nothing else.
  *
- * The two families of the Checked theme (ADR-0010), each on its own --font-*
+ * The two families of the Ledger theme (ADR-0011), each on its own --font-*
  * variable: Newsreader for the headings and Schibsted Grotesk for every
  * other word. globals.css maps them onto Tailwind's font-heading and
  * font-sans. next/font self-hosts them, so no request leaves for Google at
@@ -82,7 +82,7 @@ export function RootDocument({ locale, children }: { locale: Locale; children: R
         {/* The first stop of the Tab key: a slip that drops in from above the
          * viewport when it takes focus. */}
         <a
-          className="fixed top-4 left-4 z-100 -translate-y-[160%] rounded-md bg-foreground px-4 py-3 meta text-background no-underline transition-transform duration-200 ease-settle focus:translate-y-0"
+          className="fixed top-4 left-4 z-100 -translate-y-[160%] bg-foreground px-4 py-3 text-note font-medium text-background no-underline transition-transform duration-200 ease-settle focus:translate-y-0"
           href="#main"
         >
           {chrome[locale].skip}
