@@ -85,7 +85,7 @@ export const home = localized({
       main: "Pagrindiniai darbai",
       also: "Taip pat perimame",
       missing:
-        "Jūsų darbo sąraše nėra? Parašykite, ir patikrinsiu jį pagal tas pačias keturias sąlygas.",
+        "Jūsų darbo nėra sąraše? Parašykite, ir patikrinsiu jį pagal tas pačias keturias sąlygas.",
     },
     how: {
       heading: "Kaip tai vyksta",
@@ -161,7 +161,7 @@ export const home = localized({
       heading: `Kas stovi už ${brand}`,
       role: "Įkūrėjas, Vilnius",
       bio: "Esu programuotojas ir dirbu su AI agentais, kurie atlieka šį darbą. Kiekvieną rezultatą tikrinu pats ir už jį atsakau.",
-      about: "Daugiau apie mane",
+      about: "Apie mane ir šešios rekomendacijos",
       clients: "Prieš tai kūriau programinę įrangą šioms įmonėms",
       referenceNote:
         "Tai rekomendacija apie mano ankstesnį programuotojo darbą, ne apie šią paslaugą. Ji cituojama originalo kalba.",
@@ -180,7 +180,7 @@ export const home = localized({
         },
         {
           q: "Kas atsako už rezultatą?",
-          a: "Aš. Kiekvieną rezultatą patikrinu ir už jį atsakau, o atsakomybę sutartyje riboja mėnesio kaina. Parašas, kurį įstatymas skiria jūsų žmogui, pavyzdžiui, mokesčių specialistui ar atitikties pareigūnui, lieka jums.",
+          a: "Aš. Kiekvieną rezultatą patikrinu ir už jį atsakau, o mano atsakomybė pagal sutartį neviršija mėnesio kainos. Parašas, kurį įstatymas skiria jūsų žmogui, pavyzdžiui, mokesčių specialistui ar atitikties pareigūnui, lieka jums.",
         },
         {
           q: "Su kokiomis sistemomis dirbate?",
@@ -316,7 +316,7 @@ export const home = localized({
       heading: `Who is behind ${brand}`,
       role: "Founder, Vilnius",
       bio: "I’m a software engineer and I run the AI agents that do this work. I check every result myself and answer for it.",
-      about: "More about me",
+      about: "About me, and six references",
       clients: "Before this, I built software for these companies",
       referenceNote:
         "This reference is about my earlier work as a software engineer, not about this service.",

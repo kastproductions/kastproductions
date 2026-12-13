@@ -86,7 +86,8 @@ export function SentSheet({ locale, words }: { locale: Locale; words: Words["sen
 }
 
 export function BackSheet({ locale, words }: { locale: Locale; words: Words["back"] }) {
-  const last = words.done.length + 1;
+  const waiting = rise(words.done.length);
+  const checked = rise(words.done.length + 1);
   return (
     <Sheet entrance locale={locale} period={words.period} title={words.title}>
       <ul className="flex flex-col divide-y divide-hairline px-5">
@@ -104,8 +105,8 @@ export function BackSheet({ locale, words }: { locale: Locale; words: Words["bac
           );
         })}
         <li
-          className={cn("flex flex-col gap-1 py-2", rise(words.done.length).className)}
-          style={rise(words.done.length).style}
+          className={cn("flex flex-col gap-1 py-2", waiting.className)}
+          style={waiting.style}
         >
           <span className="flex items-center gap-3 text-small font-semibold text-foreground">
             <CircleHelpIcon aria-hidden="true" className="size-4 shrink-0 text-faint" />
@@ -121,9 +122,9 @@ export function BackSheet({ locale, words }: { locale: Locale; words: Words["bac
       <p
         className={cn(
           "mt-auto flex items-center gap-2 rounded-b-xl border-t border-hairline bg-signal-tint px-5 py-2.5 text-small text-foreground",
-          rise(last).className,
+          checked.className,
         )}
-        style={rise(last).style}
+        style={checked.style}
       >
         <CheckIcon aria-hidden="true" className="size-4 shrink-0 text-signal" strokeWidth={2.5} />
         <span>

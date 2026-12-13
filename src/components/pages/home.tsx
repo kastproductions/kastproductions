@@ -91,13 +91,10 @@ function Hero({ locale }: { locale: Locale }) {
             {trial[locale].cta}
             <ArrowUpRightIcon data-icon="inline-end" />
           </a>
-          <Link
-            className="inline-flex min-h-11 items-center gap-1.5 text-note font-semibold text-signal-foreground underline decoration-signal/35 underline-offset-[0.3em] hover:decoration-signal"
-            href="#how"
-          >
+          <PullLink className="inline-flex min-h-11 items-center gap-1.5" href="#how">
             {words.how}
             <ArrowDownIcon aria-hidden="true" className="size-4" />
-          </Link>
+          </PullLink>
         </div>
         <p className="mt-3 text-small leading-relaxed text-pretty text-muted-foreground">
           {trial[locale].promise}
@@ -157,6 +154,7 @@ function WorkRows({ items, locale }: { items: Work[]; locale: Locale }) {
  * must meet, then the six kinds with a page and the five without. */
 function WorkBand({ locale }: { locale: Locale }) {
   const words = home[locale].work;
+  /* The content module lists the six kinds with a page first (`work.ts`). */
   const main = work.slice(0, 6);
   const also = work.slice(6);
   return (
@@ -167,7 +165,7 @@ function WorkBand({ locale }: { locale: Locale }) {
           <ul className="mt-4 flex max-w-[36ch] flex-col gap-2.5">
             {words.conditions.map((condition) => (
               <li className="flex gap-2.5 text-note leading-snug text-prose" key={condition}>
-                <CheckIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-signal" />
+                <CheckIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-faint" />
                 {condition}
               </li>
             ))}
@@ -247,10 +245,12 @@ function DataBand({ locale }: { locale: Locale }) {
       <Unit>
         <UnitHead title={words.heading} titleId="data-title" />
         <UnitBody>
-          <p className="max-w-(--measure) text-lede! leading-[1.5]! text-pretty text-prose">
-            {words.body}
-          </p>
-          <p>{words.training}</p>
+          {/* The fixed line leads at lede size; a paragraph set straight in
+              the body column would read as body copy. */}
+          <div>
+            <Lede wide>{words.body}</Lede>
+          </div>
+          <Prose>{words.training}</Prose>
           <PullLink className="mt-5 inline-block" href={privacyPage[locale].path}>
             {words.privacy}
           </PullLink>
