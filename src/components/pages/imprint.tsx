@@ -1,4 +1,4 @@
-import { DocumentPage } from "@/components/document-page";
+import { DocumentPage } from "@/components/pages/document-page";
 import { FactRows, FactTerm, FactValue, Row } from "@/components/section";
 import {
   company,

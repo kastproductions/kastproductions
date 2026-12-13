@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { DocumentPage } from "@/components/document-page";
+import { DocumentPage } from "@/components/pages/document-page";
 import { Note, Prose } from "@/components/section";
 import type { PageRecord } from "@/content";
 

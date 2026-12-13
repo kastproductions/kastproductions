@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DocumentPage } from "@/components/document-page";
+import { DocumentPage } from "@/components/pages/document-page";
 import {
   FactRows,
   FactTerm,

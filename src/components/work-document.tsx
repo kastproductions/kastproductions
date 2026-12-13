@@ -78,8 +78,8 @@ function Table({ table, from, words }: { table: DocumentTable; from: number; wor
         </tbody>
         {table.foot ? (
           <tfoot>
-            {table.foot.map((row, at) => {
-              const strong = at === table.foot!.length - 1 && table.foot!.length > 1;
+            {table.foot.map((row, at, foot) => {
+              const strong = at === foot.length - 1 && foot.length > 1;
               /* The rule over the totals sits on the cells, which win over
                * the last row's hairline where the two borders meet. */
               const ruled = at === 0 && "border-t border-ink";
@@ -109,15 +109,14 @@ function Table({ table, from, words }: { table: DocumentTable; from: number; wor
 
 export function WorkDocumentArtefact({ document, locale }: { document: WorkDocument; locale: Locale }) {
   const words = documentWords[locale];
-  /* Where each table's ticks start in the entrance. */
-  const starts = document.tables.reduce<number[]>(
-    (acc, table, index) => [
-      ...acc,
-      index === 0 ? 0 : acc[index - 1] + document.tables[index - 1].rows.filter((row) => row.mark === "checked").length,
-    ],
-    [],
-  );
-  const last = document.tables.reduce((total, table) => total + table.rows.filter((row) => row.mark === "checked").length, 0);
+  /* Where each table's ticks start in the entrance, and the checker's
+   * line's turn after the last of them. */
+  const starts: number[] = [];
+  let last = 0;
+  for (const table of document.tables) {
+    starts.push(last);
+    last += table.rows.filter((row) => row.mark === "checked").length;
+  }
   return (
     <Artefact caption={document.caption} entrance locale={locale}>
       <Paper className="flex flex-col gap-5">

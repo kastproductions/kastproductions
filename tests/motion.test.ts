@@ -2,8 +2,8 @@
  * Whether the site moves only as ADR-0011 allows.
  *
  * A page carries at most one entrance on load, and it moves one thing: on
- * the home page, the checker's red ticks draw themselves on the hero's
- * invoice, one after another. The container of an entrance marks itself
+ * the home page and each work page, the checker's red ticks draw themselves
+ * on the hero's document, one after another. The container of an entrance marks itself
  * `data-entrance`, and every tick that draws sits inside it. A reader who
  * asks for reduced motion gets the end state at once, so the stylesheet
  * turns every animation off for them, and no tick that draws is hidden at

@@ -213,14 +213,14 @@ Breakpoints: `sm` 35.0625rem, `md` 55.0625rem, `lg` 67.5625rem. Every page reads
 - **The trial action** (`TrialAction` in `src/components/section.tsx`): the pen button, the trial promise and the mailbox in plain text. `TrialBlock` closes a page with it on the pen.
 - **Links**: ink with an underline; a link that leads on (`PullLink`) turns to the pen on hover.
 - **Document parts** (`src/components/document.tsx`): `Artefact` (the figure, its `ExampleLabel` and caption, `data-example`, and `data-entrance` for the page's one entrance), `Paper` (the sheet), `PaperHead`, `PaperLabel`, `Figure`, `PenTick` (the checker's tick, an icon built with lucide-react's factory) and `CheckedBy` (the checker's line). The home page's invoice is `src/components/hero-invoice.tsx`. Each work page's document is `src/components/work-document.tsx`, set from its record in `src/content/work-documents.ts`: the parties, the tables, a tick beside each line the checker matched and an open ring beside the one that waits for the client, the question it leaves, and the checker's line. Every company or VAT code in an example is one repeated digit (111111111, LT222222222222), and a currency stands in a column or row heading, never beside a figure.
-- **Document page** (`src/components/document-page.tsx`): contact, privacy, terms and imprint. The text in one 65ch reading column, its contents listed on the left from md.
+- **Document page** (`src/components/pages/document-page.tsx`): contact, privacy, terms and imprint. The text in one 65ch reading column, its contents listed on the left from md.
 - **Accordion** (`src/components/ui/accordion.tsx`): questions in the serif between ink rules, a plus that turns to a cross.
 - **Header**: the wordmark left; the page links, the language switch (printed in the language it leads to) and the outline trial right; a full-width ink rule under it. Below `md` the links fold into a sheet.
 - **Footer**: an ink rule, link columns on the grid, the register facts in small sans.
 
 ## Motion
 
-One entrance, on the home page: the checker's ticks draw themselves on the invoice and the entry, one after another, ending on "Patikrino: Karolis Stulgys" (`animate-tick`, staggered through `--tick-delay`, inside the artefact's `data-entrance`). Each tick's path is measured as 1 and the dash runs from all gap to all line, so at rest, and with `prefers-reduced-motion: reduce` (which turns every animation off), the tick stands drawn. Nothing else moves unless a reader asks it to.
+One entrance a page at most, on the home page and each work page: the checker's ticks draw themselves on the hero document (on the home page the invoice and the entry), one after another, ending on "Patikrino: Karolis Stulgys" (`animate-tick`, staggered through `--tick-delay`, inside the artefact's `data-entrance`). Each tick's path is measured as 1 and the dash runs from all gap to all line, so at rest, and with `prefers-reduced-motion: reduce` (which turns every animation off), the tick stands drawn. Nothing else moves unless a reader asks it to.
 
 ## Do's and don'ts
 
