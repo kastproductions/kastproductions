@@ -10,6 +10,7 @@ import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { inflateSync } from "node:zlib";
 import { expect, test } from "bun:test";
+import { homeOf } from "../src/content";
 import {
   exportRoot,
   indexableRoutes,
@@ -21,9 +22,9 @@ import {
 } from "./export";
 
 /*
- * The file an image URL asks for. The Open Graph route carries no extension
- * and the file convention appends a cache-busting query, so the path is taken
- * from the URL and the query dropped.
+ * The file an image URL asks for. The URL carries a cache-busting query
+ * (`head-directives.ts`), so the path is taken from the URL and the query
+ * dropped.
  */
 function imageFile(imageUrl: string): string {
   const path = new URL(imageUrl).pathname;
@@ -121,27 +122,59 @@ function shareOf(pixels: Pixels, hex: string): number {
 }
 
 /*
- * The picture every page unfurls with. Its URL carries a version query, so
- * the file is the URL's path with the query dropped.
+ * The picture each language's pages unfurl with: the image the home page of
+ * that language names. Its URL carries a version query, so the file is the
+ * URL's path with the query dropped.
  */
-const unfurlImage = imageFile(metaContents(readExport(indexableRoutes[0].file), "og:image")[0]);
+const unfurlImages = Object.fromEntries(
+  (["lt", "en"] as const).map((locale) => {
+    const home = indexableRoutes.find((route) => route.path === homeOf(locale).path);
+    if (!home) throw new Error(`the ${locale} home page is not a route.`);
+    return [locale, imageFile(metaContents(readExport(home.file), "og:image")[0])];
+  }),
+) as Record<"lt" | "en", string>;
 
-test("the unfurl image is a 1200 by 630 PNG", () => {
-  /* The header in `vercel.json` says `image/png` for this file. A scraper that
-   * receives other bytes under that type shows a broken card. */
-  const pixels = decodePng(readFileSync(join(exportRoot, unfurlImage)));
-  expect({ width: pixels.width, height: pixels.height }).toEqual({ width: 1200, height: 630 });
+for (const [locale, unfurlImage] of Object.entries(unfurlImages)) {
+  test(`the ${locale} unfurl image is a 1200 by 630 PNG`, () => {
+    /* The host serves this file as `image/png` by its extension. A scraper
+     * that receives other bytes under that type shows a broken card. */
+    const pixels = decodePng(readFileSync(join(exportRoot, unfurlImage)));
+    expect({ width: pixels.width, height: pixels.height }).toEqual({ width: 1200, height: 630 });
+  });
+
+  test(`the ${locale} unfurl image is set on the paper the site is set on`, () => {
+    /* A card in another colour than the page links to a different company.
+     * The manifest states the paper colour the browser chrome takes, so the
+     * picture is read against that. Most of the card is bare paper. */
+    const manifest = JSON.parse(readExport("manifest.webmanifest")) as { background_color: string };
+    const pixels = decodePng(readFileSync(join(exportRoot, unfurlImage)));
+    expect(shareOf(pixels, manifest.background_color)).toBeGreaterThan(0.5);
+  });
+}
+
+test("each language unfurls with a picture of its own", () => {
+  /* The card states the home page's heading, which is written once per
+   * language: a Lithuanian link that unfurls in English, or the reverse,
+   * tells the reader the page is in the other language. */
+  expect(unfurlImages.lt).not.toBe(unfurlImages.en);
+  expect(
+    readFileSync(join(exportRoot, unfurlImages.lt)).equals(
+      readFileSync(join(exportRoot, unfurlImages.en)),
+    ),
+  ).toBe(false);
 });
 
-test("the unfurl image is set on the paper the site is set on", () => {
-  /* A card that shows a white page links to a gold one: the reader sees two
-   * different companies. The manifest states the paper colour the browser
-   * chrome takes, so the picture is read against that. Most of the card is
-   * bare paper; the type, the seal and the sun take the rest. */
-  const manifest = JSON.parse(readExport("manifest.webmanifest")) as { background_color: string };
-  const pixels = decodePng(readFileSync(join(exportRoot, unfurlImage)));
-  expect(shareOf(pixels, manifest.background_color)).toBeGreaterThan(0.5);
-});
+for (const route of indexableRoutes) {
+  test(`${route.path} unfurls with the picture and the locale of its language`, () => {
+    const document = readExport(route.file);
+    expect(metaContents(document, "og:image").map(imageFile)).toEqual([unfurlImages[route.locale]]);
+    expect(metaContents(document, "twitter:image").map(imageFile)).toEqual([
+      unfurlImages[route.locale],
+    ]);
+    /* Open Graph spells a locale as language and region; English is British. */
+    expect(metaContents(document, "og:locale")).toEqual([{ lt: "lt_LT", en: "en_GB" }[route.locale]]);
+  });
+}
 
 for (const route of indexableRoutes) {
   test(`${route.path} unfurls with an image that exists`, () => {

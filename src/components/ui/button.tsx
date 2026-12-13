@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 /*
  * Every call to action on the site is a link, so pages use `buttonVariants`
  * on an <a> or a <Link> and keep it a server-rendered anchor. `default` is
- * the one action a reader can take, filled in the signature blue; `outline`
+ * the one action a reader can take, filled in the olive; `outline`
  * is the one beside it, drawn with a grey edge.
  */
 const buttonStyles = cva(

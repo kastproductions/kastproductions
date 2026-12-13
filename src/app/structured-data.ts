@@ -14,15 +14,19 @@ import {
   contactEmail,
   founder,
   founderProfiles,
-  homePage,
-  language,
+  homeOf,
+  type Locale,
+  localized,
   location,
   type PageRecord,
   pageUrl,
-  type Price,
-  type Question,
   siteUrl,
-} from "./content";
+  termsPage,
+  work,
+} from "@/content";
+
+/* A question a page answers, in the words it prints. */
+export type Question = { q: string; a: string };
 
 /* A schema.org node. The shape is free-form on purpose: schema.org vocabulary
  * is wider than any type we would write here, and the graph is data, not code. */
@@ -32,7 +36,7 @@ export type GraphNode = Record<string, unknown>;
  * The key a node carries: the page's URL, then a fragment naming the node. One
  * function writes every key in the graph, so the site URL is spelled one way
  * throughout: `https://www.kastproductions.com/#organization` for a node true
- * of the whole site, `…/custom#webpage` for a node about a page below it.
+ * of the whole site, `…/apie#webpage` for a node about a page below it.
  *
  * `pageUrl` leaves the home page's trailing slash off, because a canonical tag
  * has to name one address and that is the address this site names. A key is not
@@ -42,14 +46,16 @@ export type GraphNode = Record<string, unknown>;
  * the company without repeating the company.
  */
 function nodeId(path: string, fragment: string): string {
-  return `${path === homePage.path ? `${siteUrl}/` : pageUrl(path)}#${fragment}`;
+  return `${path === "/" ? `${siteUrl}/` : pageUrl(path)}#${fragment}`;
 }
 
-/* The three nodes true of the whole site key off its root, which is the path
- * the home page holds. */
-export const organizationId = nodeId(homePage.path, "organization");
-export const founderId = nodeId(homePage.path, "founder");
-export const websiteId = nodeId(homePage.path, "website");
+/* The three nodes true of the whole site key off its root, in both
+ * languages: one company, one founder and one site, whichever language a
+ * crawler reads them in. */
+export const organizationId = nodeId("/", "organization");
+export const founderId = nodeId("/", "founder");
+export const websiteId = nodeId("/", "website");
+export const serviceId = nodeId("/", "service");
 
 /*
  * The logo a search engine may show beside the company. It has to be a raster
@@ -61,13 +67,16 @@ export const websiteId = nodeId(homePage.path, "website");
  */
 const logo = { path: "/logo.png", width: 512, height: 512 };
 
-const organization: GraphNode = {
+/* Where the company works, and so where the one Service is offered. */
+const lithuania: GraphNode = { "@type": "Country", name: "Lithuania" };
+
+const organization = (locale: Locale): GraphNode => ({
   "@type": "Organization",
   "@id": organizationId,
   name: brand,
   url: siteUrl,
   email: contactEmail,
-  description: homePage.description,
+  description: homeOf(locale).description,
   founder: { "@id": founderId },
   /* The city we work from. There is no street address and no telephone, which
    * is why this is an Organization and not a LocalBusiness subtype: nobody
@@ -77,7 +86,7 @@ const organization: GraphNode = {
     addressLocality: location.city,
     addressCountry: location.countryCode,
   },
-  areaServed: "Worldwide",
+  areaServed: lithuania,
   /* The mailbox people already write to. */
   contactPoint: {
     "@type": "ContactPoint",
@@ -89,15 +98,13 @@ const organization: GraphNode = {
    * and stay on the Person node. */
   sameAs: companyProfiles,
   knowsAbout: [
-    "Standing agents",
-    "Agent development",
-    "Coding agents",
-    "Eval suites",
-    "Approval gates",
-    "Flue",
-    "Cloudflare Workers",
-    "TypeScript",
-    "Software development",
+    "Bookkeeping",
+    "Invoice processing",
+    "Payroll",
+    "Order administration",
+    "Financial reporting",
+    "KYC and AML checks",
+    "AI agents",
   ],
   logo: {
     "@type": "ImageObject",
@@ -105,33 +112,66 @@ const organization: GraphNode = {
     width: logo.width,
     height: logo.height,
   },
-};
+});
 
-const person: GraphNode = {
+const person = (locale: Locale): GraphNode => ({
   "@type": "Person",
   "@id": founderId,
   name: founder,
   jobTitle: "Founder",
   /* The page that describes him, so a crawler that follows the node lands
    * where the founder is written about and not on the home page. */
-  url: pageUrl(aboutPage.path),
+  url: pageUrl(aboutPage[locale].path),
   worksFor: { "@id": organizationId },
   sameAs: founderProfiles,
-};
+});
 
-const website: GraphNode = {
+const website = (locale: Locale): GraphNode => ({
   "@type": "WebSite",
   "@id": websiteId,
   url: siteUrl,
   name: brand,
-  description: homePage.description,
+  description: homeOf(locale).description,
   publisher: { "@id": organizationId },
-  inLanguage: language,
-};
+  inLanguage: ["lt", "en"],
+});
 
-/* The nodes that are true on every route. The root layout renders these, and a
- * page adds its own on top rather than repeating them. */
-export const siteNodes: GraphNode[] = [organization, person, website];
+/* What the one Service is called, in the words of CONTEXT.md ("Finished
+ * work"). A machine reads it and no page prints it, so it is written here
+ * rather than in the content module. */
+const serviceName = localized({
+  lt: "Atliktas buhalterinis ir administracinis darbas",
+  en: "Finished back-office work",
+});
+
+/*
+ * The one thing the company sells (ADR-0008): the finished work, in
+ * Lithuania, for a monthly fee set after the trial. The kinds of work are
+ * its types, in the reader's language. There is no `offers`: the fee is set
+ * from the volume the trial shows, so any price here would be one no client
+ * is quoted. The terms page states how the service is sold.
+ */
+const service = (locale: Locale): GraphNode => ({
+  "@type": "Service",
+  "@id": serviceId,
+  name: serviceName[locale],
+  description: homeOf(locale).description,
+  url: pageUrl(homeOf(locale).path),
+  provider: { "@id": organizationId },
+  areaServed: lithuania,
+  serviceType: work.map((item) => item.name[locale]),
+  termsOfService: pageUrl(termsPage[locale].path),
+});
+
+/* The nodes that are true on every route, in the language a page is read
+ * in. Each language's root layout renders these, and a page adds its own on
+ * top rather than repeating them. */
+export const siteNodes = (locale: Locale): GraphNode[] => [
+  organization(locale),
+  person(locale),
+  website(locale),
+  service(locale),
+];
 
 /*
  * One question the page answers, in the words it prints. Both strings come off
@@ -170,99 +210,27 @@ function webPage(page: PageRecord, questions?: Question[]): GraphNode {
     dateModified: page.date,
     isPartOf: { "@id": websiteId },
     about: { "@id": organizationId },
-    inLanguage: language,
+    inLanguage: page.locale,
     /* The trail from the home page to this one, on every page but the home
      * page, which is where the trail starts. */
-    ...(page.path === homePage.path
+    ...(page.path === homeOf(page.locale).path
       ? {}
       : { breadcrumb: { "@id": nodeId(page.path, "breadcrumbs") } }),
     ...(questions ? { mainEntity: questions.map(question) } : {}),
   };
 }
 
-/* The currency each symbol in the price list means. A symbol we have no code
- * for is a price the graph cannot state, and `printedPrice` throws on it. */
-const currencyCodes: Record<string, string> = { "\u20ac": "EUR" };
-
-/* A price as a reader sees it: `From`, a currency symbol, then digits grouped
- * by commas. `"From \u20ac40,000"` is the whole grammar, and the `From` is
- * required: see `offer`. */
-const priceFormat = /^From (\p{Sc})\s?(\d[\d,]*)$/u;
-
 /*
- * The number and the currency a printed price states. The printed string is
- * the only place either fact lives, so it is read rather than restated: a
- * price the page shows and a price the graph offers cannot drift apart.
- *
- * A string this cannot read throws and fails the build. An offer without a
- * number and a currency is not an offer, and a new price format is worth a
- * loud failure rather than an offer nobody notices is missing.
- */
-function printedPrice(amount: string): { currency: string; value: number } {
-  const match = priceFormat.exec(amount);
-  const currency = match ? currencyCodes[match[1]] : undefined;
-  if (!match || !currency) {
-    throw new Error(
-      `Cannot read a floor and a currency out of the price "${amount}". ` +
-        `Every price we print is a floor, and an offer states a number and a ` +
-        `currency. Teach \`priceFormat\` and \`currencyCodes\` in ` +
-        `src/app/structured-data.ts the new format, or the graph loses the price.`,
-    );
-  }
-  return { currency, value: Number(match[2].replaceAll(",", "")) };
-}
-
-/*
- * One printed price as an offer, always as a floor: `minPrice` and never
- * `price`. Every price this company prints starts with `From`, because the
- * work follows the number of systems the agent touches, which is the rule the
- * Content section of README.md states. A price that is not a floor therefore
- * fails the build on purpose: the alternative is a graph that quietly calls a
- * fixed price a floor, and a price we do not hold to is the kind of claim that
- * costs trust.
- */
-function offer(price: Price): GraphNode {
-  const { currency, value } = printedPrice(price.amount);
-  return {
-    "@type": "Offer",
-    /* What the money buys, in the words the page prints: "to build", "a month
-     * to operate". */
-    description: price.per,
-    priceSpecification: {
-      "@type": "PriceSpecification",
-      priceCurrency: currency,
-      minPrice: value,
-    },
-  };
-}
-
-/*
- * What the page sells, with the prices it prints. The company provides it, by
- * `@id`, so the service hangs off the same organisation everywhere.
- */
-function service(page: PageRecord & { prices: Price[] }): GraphNode {
-  return {
-    "@type": "Service",
-    "@id": nodeId(page.path, "service"),
-    name: page.title,
-    description: page.description,
-    url: pageUrl(page.path),
-    provider: { "@id": organizationId },
-    areaServed: "Worldwide",
-    offers: page.prices.map(offer),
-  };
-}
-
-/*
- * Where the page sits: the home page, then the page. Two levels is the whole
- * depth of this site, and a crumb trail that claims more than that is wrong.
+ * Where the page sits: the home page of its language, then the page. Two
+ * levels is the whole depth of this site, and a crumb trail that claims more
+ * than that is wrong.
  */
 function breadcrumbs(page: PageRecord): GraphNode {
   return {
     "@type": "BreadcrumbList",
     "@id": nodeId(page.path, "breadcrumbs"),
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: brand, item: siteUrl },
+      { "@type": "ListItem", position: 1, name: brand, item: pageUrl(homeOf(page.locale).path) },
       { "@type": "ListItem", position: 2, name: page.title, item: pageUrl(page.path) },
     ],
   };
@@ -270,23 +238,22 @@ function breadcrumbs(page: PageRecord): GraphNode {
 
 /*
  * The nodes one page adds to the site-wide ones, from that page's record and
- * from what the page prints: the page itself with the questions it answers, the
- * thing it sells where it prints a price for it, and the trail back to the home
- * page.
+ * from what the page prints: the page itself with the questions it answers,
+ * and the trail back to the home page of its language.
  *
- * A page states no offer where it prints no price, and no question where it
- * answers none, so it passes only what it has. The home page carries no trail,
- * because it is where every trail starts, and a crumb trail of one item claims
- * a depth this site does not have.
+ * A page states no question where it answers none, so it passes only what it
+ * has. A home page carries no trail, because it is where every trail starts,
+ * and a crumb trail of one item claims a depth this site does not have. No
+ * page states an offer: the fee is set after the trial (ADR-0008), so there
+ * is no price to state.
  */
 export function pageNodes(
   page: PageRecord,
-  printed: { prices?: Price[]; questions?: Question[] } = {},
+  printed: { questions?: Question[] } = {},
 ): GraphNode[] {
   return [
     webPage(page, printed.questions),
-    ...(printed.prices ? [service({ ...page, prices: printed.prices })] : []),
-    ...(page.path === homePage.path ? [] : [breadcrumbs(page)]),
+    ...(page.path === homeOf(page.locale).path ? [] : [breadcrumbs(page)]),
   ];
 }
 

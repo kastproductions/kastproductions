@@ -47,8 +47,8 @@ function clickTarget(href: string) {
 /*
  * Runs the inline code a page ships and hands back a way to click and a way to
  * read the tracker's queue. The stand-in reports one path for every page,
- * because the event reads whatever path the browser is on and the door is what
- * these tests are about.
+ * because the event reads whatever path the browser is on and the mail subject
+ * is what these tests are about.
  */
 function shippedPage(document: string) {
   const win: { va?: (...args: unknown[]) => void; vaq?: Call[] } = {};
@@ -104,16 +104,16 @@ for (const file of everyPage) {
   test(`${file} counts a click on a call to action, naming the door`, () => {
     const page = shippedPage(readExport(file));
 
-    page.click("mailto:hello@kastproductions.com?subject=New%20brief");
+    page.click("mailto:hello@kastproductions.com?subject=Nemokamas%20bandymas");
 
     const queued = page.queue();
     expect(queued).toHaveLength(1);
     const [name, payload] = queued[0];
     expect(name).toBe("event");
-    /* The subject of the mail is how this site marks the door a reader came
-     * through, so the event has to carry it: an event that only counts clicks
-     * cannot say which door is working. */
-    expect(payload.data?.door).toBe("New brief");
+    /* The subject of the mail names the work a reader wants, so the event
+     * has to carry it: an event that only counts clicks cannot say which
+     * work is drawing mail. */
+    expect(payload.data?.door).toBe("Nemokamas bandymas");
   });
 
   test(`${file} counts a click on a call to action with no subject`, () => {
@@ -130,9 +130,9 @@ for (const file of everyPage) {
 
     /* Every other link on the page: the nav, the footer, a client's website.
      * Counting one of these as a conversion would make the number useless. */
-    page.click("https://flueframework.com/docs/ecosystem/");
-    page.click("/custom");
-    page.click("#pricing");
+    page.click("https://www.trustpilot.com/");
+    page.click("/apie");
+    page.click("#trial");
 
     expect(page.queue()).toEqual([]);
   });

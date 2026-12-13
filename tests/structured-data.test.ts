@@ -10,7 +10,7 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { companyProfiles, contactEmail, founderProfiles } from "../src/app/content";
+import { companyProfiles, contactEmail, founderProfiles } from "../src/content";
 import {
   exportRoot,
   type GraphNode,
@@ -141,3 +141,22 @@ test("the founder's personal profiles sit on the Person node and nowhere else", 
     expect(organization().sameAs).not.toContain(profile);
   }
 });
+
+for (const route of indexableRoutes) {
+  test(`${route.path} states one Service, in Lithuania, provided by the company`, () => {
+    /* The one thing sold (ADR-0008): finished work in Lithuania. A second
+     * Service would read as a second offer, and a crawler that finds none
+     * reads a company with nothing to sell. */
+    const services = graphNodes(readExport(route.file)).filter((node) =>
+      [node["@type"]].flat().includes("Service"),
+    );
+    expect(services).toHaveLength(1);
+    const [service] = services;
+    expect(service.provider).toEqual({ "@id": organizationId });
+    expect(service.areaServed).toMatchObject({ "@type": "Country", name: "Lithuania" });
+    expect(typeof service.name).toBe("string");
+    expect(typeof service.description).toBe("string");
+    /* The fee is set after the trial, so the node names no offer. */
+    expect(service).not.toHaveProperty("offers");
+  });
+}

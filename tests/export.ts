@@ -6,11 +6,19 @@
  *
  * The content module is the exception, and it is imported for one reason: the
  * route list has to follow `indexablePages`, the list `src/app/sitemap.ts`
- * walks, so that a page or a product added there is covered with no test edit.
+ * walks, so that a page added there, in either language, is covered with no
+ * test edit.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { indexablePages, type PageRecord, pageUrl, siteUrl } from "../src/app/content";
+import {
+  defaultLocale,
+  indexablePages,
+  type Locale,
+  type PageRecord,
+  pageUrl,
+  siteUrl,
+} from "../src/content";
 
 /* The directory `output: "export"` writes. Run a build before the suite. */
 export const exportRoot = join(import.meta.dir, "..", "out");
@@ -30,8 +38,9 @@ export type Route = PageRecord & {
  * A route, from its page record. The URL follows `pageUrl`, the one rule the
  * canonical, the sitemap and the graph all follow, so the suite never argues
  * with the export about how a page's URL is spelled. The file is the export's
- * own naming: the home page is `index.html`, and every other route maps
- * straight across.
+ * own naming: the Lithuanian home page is `index.html`, and every other route
+ * maps straight across, so `/en` is `en.html` and `/en/about` is
+ * `en/about.html`.
  */
 function route(page: PageRecord): Route {
   return {
@@ -42,12 +51,10 @@ function route(page: PageRecord): Route {
 }
 
 /*
- * The routes a crawler should index: the pages we write by hand, then the
- * jobs that have a page of their own, then one page per product in the
- * catalogue. That is `indexablePages`, the list `src/app/sitemap.ts` walks,
- * so a written page, a job page or a product added to the content module is
- * checked here, canonical, title, description, unfurl image and graph, with
- * no edit.
+ * The routes a crawler should index, in both languages. That is
+ * `indexablePages`, the list `src/app/sitemap.ts` walks, so a pair of page
+ * records added to the content module is checked here, canonical, title,
+ * description, twins, unfurl image and graph, with no edit.
  */
 export const indexableRoutes: Route[] = indexablePages.map(route);
 
@@ -76,6 +83,12 @@ export const notFoundFiles = ["404.html", "_not-found.html"];
  * ones a wrong address lands on. */
 export const everyPage = [...indexableRoutes.map((route) => route.file), ...notFoundFiles];
 
+/* The language a page a reader can land on is written in. A wrong address
+ * has no language of its own and lands on the default one. */
+export function localeOf(file: string): Locale {
+  return indexableRoutes.find((route) => route.file === file)?.locale ?? defaultLocale;
+}
+
 /*
  * Reads a file from the export. A missing file throws, because a route the
  * build did not emit is the fault this suite exists to catch, never a skip.
@@ -92,8 +105,8 @@ export function readExport(file: string): string {
 
 /*
  * A page's own copy, without the chrome: the markup inside `<main>`, as the
- * build wrote it. The header and the footer link the doors, the mailbox and
- * the legal pages on every page, so a reader of the whole document cannot
+ * build wrote it. The header and the footer link the work pages, the mailbox
+ * and the legal pages on every page, so a reader of the whole document cannot
  * tell whether the page itself answers. A page with no main element has no
  * body to read, which is a failure and never an empty result.
  */

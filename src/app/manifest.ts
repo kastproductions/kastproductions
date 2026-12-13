@@ -1,15 +1,16 @@
 import type { MetadataRoute } from "next";
-import { brand, homePage } from "./content";
+import { brand, homePage } from "@/content";
 import { paper } from "./theme";
 
 export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: homePage.title,
+    name: homePage.lt.title,
     short_name: brand,
-    description: homePage.description,
-    start_url: "/",
+    description: homePage.lt.description,
+    lang: "lt",
+    start_url: homePage.lt.path,
     display: "standalone",
     /* The splash screen and the system chrome take the paper colour, the
      * same colour the viewport's theme-color states in layout.tsx. */

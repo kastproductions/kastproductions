@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { clients } from "@/app/content";
+import { clients } from "@/content";
 import { Band } from "@/components/section";
 import { cn } from "@/lib/utils";
 

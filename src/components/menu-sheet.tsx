@@ -20,22 +20,22 @@ import {
  * the sheet closes on any link a reader picks rather than staying over the
  * section they asked for.
  */
-export function MenuSheet({ children }: { children: ReactNode }) {
+export function MenuSheet({ label, children }: { label: string; children: ReactNode }) {
   const [open, setOpen] = useState(true);
   return (
     <Sheet onOpenChange={setOpen} open={open}>
       <SheetTrigger
-        aria-label="Menu"
+        aria-label={label}
         render={<Button className="size-11 md:hidden" size="icon-sm" variant="outline" />}
       >
         <MenuIcon aria-hidden="true" />
       </SheetTrigger>
       <SheetContent side="top">
         <SheetHeader className="sr-only">
-          <SheetTitle>Menu</SheetTitle>
+          <SheetTitle>{label}</SheetTitle>
         </SheetHeader>
         <nav
-          aria-label="Pages"
+          aria-label={label}
           className="flex max-h-[calc(100dvh-4.5rem)] flex-col overflow-y-auto overscroll-contain px-(--gutter) pt-3 pb-5"
           onClick={(event) => {
             if ((event.target as HTMLElement).closest("a")) setOpen(false);
