@@ -9,6 +9,7 @@ import {
   HeroFrame,
   HeroTitle,
   Lede,
+  Prose,
   PullLink,
   Row,
   TrialBand,
@@ -38,50 +39,66 @@ const profiles = founderProfiles.map((href) => {
 });
 
 /*
- * Who answers for the work, in both languages. Every fact comes from the
- * content module; the words are this page's own (ADR-0004). The seventeen
- * companies and the six references are the founder's software career, and
- * this page says so: they are not clients of this service. The quotes are
- * printed as written, in English on both pages, and
+ * Who answers for the work, in both languages, in the founder's own voice.
+ * Every fact comes from the content module; the words are this page's own
+ * (ADR-0004). The page says three things in order: who checks every result
+ * and answers for it (and that the register names the same person), why a
+ * software engineer delivers finance work through an agent, and his
+ * software career. The seventeen companies and the six references belong to
+ * that career, and their headings say so: they are not clients of this
+ * service. The quotes are printed as written, in English on both pages, and
  * `tests/about.test.ts` reads each one back out of the export.
- *
- * The page is rewritten for the new offer in ticket 04 of
- * `.scratch/finished-work-site`; until then it carries the facts over.
  */
 const copy = localized({
   lt: {
-    heading: `${founder} tikrina kiekvieną rezultatą ir už jį atsako.`,
-    lede: `Jis įkūrė ${brand} Vilniuje. Prieš tai jis kūrė programinę įrangą ${clients.length} įmonių keturiuose žemynuose. Dabar didžiąją darbo dalį atlieka AI agentas, o jis patikrina kiekvieną rezultatą prieš grąžindamas jį jums.`,
-    founderTitle: "Įkūrėjas",
-    founderNote: "Įmonei jis vadovauja iš Vilniaus. Registre jis nurodytas kaip jos vadovas.",
-    worksFrom: "Dirba",
+    heading: "Kiekvieną rezultatą patikrinu aš ir už jį atsakau.",
+    lede: `Esu ${founder}, programuotojas iš Vilniaus ir ${brand} įkūrėjas. Daug metų kūriau programinę įrangą ${clients.length} įmonių keturiuose žemynuose. Dabar didžiąją jūsų darbo dalį atlieka AI agentas, o aš patikrinu kiekvieną rezultatą prieš grąžindamas jį jums.`,
+    founderTitle: "Kas atsako už darbą",
+    founderNote:
+      "Registre esu nurodytas kaip įmonės vadovas, todėl už jūsų darbą atsako tas pats žmogus, kuris jį tikrina.",
+    worksFrom: "Dirbu",
     worksFromValue: `${location.city}, ${location.country.lt}`,
     register: "Registre",
     registerValue: `${company.legalName} vadovas`,
     registerLink: "Peržiūrėti rekvizitus",
     profilesTerm: "Profiliai",
-    profilesValue: "Jo asmeninės paskyros, atskirai nuo įmonės. Abi nurodo šią svetainę.",
+    profilesValue: "Mano asmeninės paskyros, atskirai nuo įmonės. Abi nurodo šią svetainę.",
+    whyTitle: "Kodėl finansų darbą atlieka programuotojas",
+    why: [
+      "AI agentas jau gali atlikti didžiąją dalį pasikartojančio darbo su dokumentais, už kurį finansų skyrius šiandien moka žmogui: perskaityti sąskaitas, užregistruoti įrašus, suderinti banką, parengti deklaracijas. Tačiau jis vis dar klysta, o finansų darbe klaida brangiai kainuoja.",
+      "Kad agentas šį darbą atliktų gerai, reikia programuotojo darbo: prijungti jį prie jūsų sistemų, išbandyti su jūsų dokumentais ir pakeisti, kai keičiasi jūsų procesas. Tokį darbą įmonėms dariau daug metų.",
+      "Todėl agento jums neparduodu. Su juo dirbu aš: patikrinu kiekvieną jo rezultatą ir už jį atsakau. Jūs gaunate atliktą darbą, o niekam jūsų komandoje nereikia mokytis naujos programos.",
+    ],
     clientsHeading: "Prieš tai kūriau programinę įrangą šioms įmonėms",
-    referencesTitle: "Šešios rekomendacijos, cituojamos be pakeitimų",
-    referencesNote: "Jas parašė žmonės, su kuriais Karolis dirbo kurdamas programinę įrangą. Jos cituojamos originalo kalba, nieko nekeičiant.",
+    referencesTitle: "Šešios rekomendacijos iš mano programuotojo karjeros",
+    referencesNote:
+      "Jas parašė žmonės, su kuriais kūriau programinę įrangą. Jos cituojamos originalo kalba, nieko nekeičiant, ir kalba apie mano programuotojo darbą, ne apie šią paslaugą.",
     trialHeading: "Išbandykite su savo dokumentais.",
     trialNote: "Parašykite, koks tai darbas, ir per dvi savaites pamatysite, kaip jis atliekamas.",
   },
   en: {
-    heading: `${founder} checks every result and answers for it.`,
-    lede: `He founded ${brand} in ${location.city}. Before that, he built software for ${clients.length} companies on four continents. Now an AI agent does most of the work, and he checks every result before it comes back to you.`,
-    founderTitle: "The founder",
-    founderNote: `He runs the company from ${location.city}. The register names him as its director.`,
+    heading: "I check every result, and I answer for it.",
+    lede: `I’m ${founder}, a software engineer in ${location.city} and the founder of ${brand}. For years I built software for ${clients.length} companies on four continents. Now an AI agent does most of your work, and I check every result before it comes back to you.`,
+    founderTitle: "Who answers for the work",
+    founderNote:
+      "The register names me as the company’s director, so the person who checks your work is the person who answers for it.",
     worksFrom: "Works from",
     worksFromValue: `${location.city}, ${location.country.en}`,
     register: "In the register",
     registerValue: `Director of ${company.legalName}`,
     registerLink: "Read the register entry",
     profilesTerm: "Profiles",
-    profilesValue: "His own accounts, apart from the company’s. Both link back to this site.",
+    profilesValue: "My own accounts, apart from the company’s. Both link back to this site.",
+    whyTitle: "Why a software engineer does finance work",
+    why: [
+      "An AI agent can now do most of the repetitive document work a finance team pays a person for: reading invoices, posting entries, reconciling the bank, preparing returns. It still makes mistakes, and in finance work a mistake is expensive.",
+      "Getting an agent to do this work well is a software engineer’s job: connecting it to your systems, testing it on your documents, and changing it when your process changes. It is the work I did for companies for years.",
+      "So I don’t sell you the agent. I run it, check every result it produces, and answer for it. You get the finished work, and nobody on your team has to learn a new tool.",
+    ],
     clientsHeading: "Before this, I built software for these companies",
-    referencesTitle: "Six references, quoted as written",
-    referencesNote: `People who worked with ${founder} wrote these about his software work. Nothing in them is edited.`,
+    referencesTitle: "Six references from my software career",
+    referencesNote:
+      "People I built software with wrote these. They are quoted as written, with nothing edited, and they are about my software work, not about this service.",
     trialHeading: "Try it on your own documents.",
     trialNote: "Tell me which work it is, and in two weeks you will see it done.",
   },
@@ -129,6 +146,17 @@ export function AboutPage({ locale }: { locale: Locale }) {
                 ))}
               </Row>
             </FactRows>
+          </UnitBody>
+        </Unit>
+      </Band>
+
+      <Band id="why" aria-labelledby="why-title">
+        <Unit>
+          <UnitHead title={words.whyTitle} titleId="why-title" />
+          <UnitBody>
+            {words.why.map((paragraph) => (
+              <Prose key={paragraph}>{paragraph}</Prose>
+            ))}
           </UnitBody>
         </Unit>
       </Band>

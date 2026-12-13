@@ -1,6 +1,15 @@
 import Link from "next/link";
 import { type LegalCopy, LegalDocument } from "@/components/pages/legal-document";
-import { company, contactEmail, imprintPage, type Locale, localized, privacyPage } from "@/content";
+import {
+  company,
+  contactEmail,
+  founder,
+  imprintPage,
+  type Locale,
+  localized,
+  privacyPage,
+  termsPage,
+} from "@/content";
 
 /* What Vercel keeps for each visit it counts. README's Analytics section
  * names this document as the source a privacy policy states, rather than a
@@ -15,19 +24,22 @@ const hostingNotice = "https://vercel.com/legal/privacy-notice";
 const mailbox = <a href={`mailto:${contactEmail}`}>{contactEmail}</a>;
 
 /*
- * What the site collects, in both languages. The facts are the ones the
- * previous privacy page stated, carried over: the analytics, the mailbox,
- * the lawful basis, the host and the retention.
+ * What the site collects and how a client's documents are processed, in
+ * both languages. The client documents part states only what the outreach
+ * states (EU servers, Claude through the AWS Bedrock EU region, the agent on
+ * the client's own infrastructure on request) and how the service is run
+ * from that: documents used for the client's work alone, no training on
+ * them (Bedrock does not train on its inputs), deletion when the work ends.
+ * No certificate, audit or insurance is claimed, and none may be added.
+ * The site part carries over the previous page's facts: the analytics, the
+ * mailbox, the lawful basis, the host and the retention.
  *
- * OWNER REVIEW: this text is to be read by the owner before the site goes
- * live. Ticket 04 of `.scratch/finished-work-site` adds how client documents
- * are processed (EU servers, Claude through AWS Bedrock EU, no training on
- * client data, deletion at the end).
+ * OWNER REVIEW: see the note on `privacyPage` in `src/content/pages.ts`.
  */
 const copy = localized<LegalCopy>({
   lt: {
     heading: "Privatumo politika",
-    lede: "Ši svetainė – statinių failų rinkinys. Ji skaičiuoja apsilankymus, o kiekvienas mygtukas joje atidaro el. laišką. Tai viskas, ir šiame puslapyje paaiškinta, ką kiekvienas iš jų reiškia jums.",
+    lede: "Šiame puslapyje aprašyti du dalykai: ką ši svetainė surenka, kai ją aplankote, ir kaip tvarkomi dokumentai, kuriuos atsiunčiate darbui. Svetainė tik skaičiuoja apsilankymus, o kiekvienas mygtukas joje atidaro el. laišką. Jūsų dokumentai lieka ES ir naudojami tik jūsų darbui.",
     changed: "Paskutinį kartą keista",
     sections: [
       {
@@ -35,11 +47,79 @@ const copy = localized<LegalCopy>({
         title: "Kas tvarko duomenis",
         body: [
           <>
-            Viską, ką surenka ši svetainė, tvarko {company.legalName}. Įmonės kodas,
-            registracijos adresas ir vadovas nurodyti puslapyje{" "}
+            Už tai, ką surenka ši svetainė, atsako {company.legalName}. Ji tvarko ir
+            dokumentus, kuriuos klientai atsiunčia darbui. Įmonės kodas, registracijos
+            adresas ir vadovas nurodyti puslapyje{" "}
             <Link href={imprintPage.lt.path}>Rekvizitai</Link>.
           </>,
           <>Dėl bet kurio šio puslapio klausimo rašykite {mailbox}.</>,
+        ],
+      },
+      {
+        id: "documents",
+        title: "Dokumentai, kuriuos atsiunčiate",
+        body: [
+          <>
+            Bandymui ir kas mėnesį atliekamam darbui atsiunčiate dokumentus: sąskaitas
+            faktūras, banko išrašus, darbo laiko žiniaraščius, užsakymus ar kitus, kurių
+            reikia darbui. Juose dažnai būna jūsų darbuotojų, klientų ar tiekėjų asmens
+            duomenų.
+          </>,
+          <>
+            Šių duomenų valdytoja yra jūsų įmonė, o mes esame duomenų tvarkytojas. Juos
+            tvarkome tik tam, kad atliktume užsakytą darbą, ir tik pagal jūsų nurodymus,
+            remdamiesi duomenų tvarkymo sutartimi, kuri yra užsakymo dalis. Ką apima
+            darbas, nurodyta <Link href={termsPage.lt.path}>paslaugų teikimo sąlygose</Link>.
+          </>,
+        ],
+      },
+      {
+        id: "where",
+        title: "Kur jie tvarkomi",
+        body: [
+          <>
+            Dokumentai lieka ES: agentas veikia Europos serveriuose, o AI modelį (Claude)
+            naudojame per AWS Bedrock ES regioną, todėl jūsų dokumentai neišeina už
+            Europos Sąjungos ribų.
+          </>,
+          <>Jei reikia, agentą įdiegiame jūsų pačių infrastruktūroje.</>,
+        ],
+      },
+      {
+        id: "training",
+        title: "Modeliai jais nemokomi",
+        body: [
+          <>
+            Jūsų dokumentai naudojami tik jūsų darbui ir niekam kitam. AWS Bedrock jam
+            pateiktų duomenų nenaudoja modeliams mokyti, o mes jais taip pat nemokome jokio
+            modelio.
+          </>,
+        ],
+      },
+      {
+        id: "access",
+        title: "Kas juos mato",
+        body: [
+          <>
+            {founder}, kuris patikrina kiekvieną rezultatą prieš grąžindamas jį jums, ir
+            paslaugų teikėjai, kurių infrastruktūroje vyksta darbas: Europos serverių, kuriuose
+            veikia agentas, teikėjas ir AWS, per kurią naudojamas modelis. Niekam kitam jų
+            neperduodame.
+          </>,
+        ],
+      },
+      {
+        id: "end",
+        title: "Kai darbas baigiasi",
+        body: [
+          <>
+            Jei po bandymo darbo netęsiate arba jį nutraukiate, grąžiname tai, kas jūsų, ir
+            ištriname jūsų dokumentus iš sistemų, kuriose vyko darbas.
+          </>,
+          <>
+            Atlikti įrašai ir parengti failai priklauso jums, o dokumentai, kuriuos įstatymai
+            įpareigoja saugoti, lieka pas jus.
+          </>,
         ],
       },
       {
@@ -100,15 +180,15 @@ const copy = localized<LegalCopy>({
           <>
             Svetainę talpina Vercel Inc. Talpintojas gauna užklausą, kurią jūsų naršyklė
             siunčia puslapiui gauti, nes būtent taip puslapis jus pasiekia. Savo serverio
-            neturime ir jokių žurnalų nesaugome. Ką „Vercel“ išsaugo iš užklausos ir kiek
-            laiko, nurodo pati „Vercel“ savo{" "}
+            svetainei neturime ir jokių jos žurnalų nesaugome. Ką „Vercel“ išsaugo iš
+            užklausos ir kiek laiko, nurodo pati „Vercel“ savo{" "}
             <a href={hostingNotice}>privatumo pranešime</a>.
           </>,
         ],
       },
       {
         id: "kept",
-        title: "Kiek laiko saugoma",
+        title: "Kiek laiko saugomi svetainės duomenys",
         body: [
           <>
             Apsilankymo maiša ištrinama po 24 valandų. Lieka tik apsilankymų skaičius,
@@ -130,9 +210,8 @@ const copy = localized<LegalCopy>({
             paties adreso.
           </>,
           <>
-            Čia nėra paskyros, kurią reikėtų uždaryti, ir profilio, kurį galėtume jums
-            atiduoti. Apsilankymų skaičiai nieko neįvardija, todėl juose nėra nieko, kas
-            būtų jūsų.
+            Jei jūsų duomenys pas mus pateko kliento dokumentuose, kaip juos tvarkyti,
+            sprendžia tas klientas: kreipkitės į jį, o mes padėsime jam atsakyti.
           </>,
           <>Taip pat galite pateikti skundą savo šalies duomenų apsaugos institucijai.</>,
         ],
@@ -141,7 +220,7 @@ const copy = localized<LegalCopy>({
   },
   en: {
     heading: "Privacy",
-    lede: "This site is a set of static files. It counts visits, and every button on it opens a mail. That is all of it, and this page says what each one means for you.",
+    lede: "This page covers two things: what this site collects when you visit it, and how the documents you send for your work are processed. The site only counts visits, and every button on it opens a mail. Your documents stay in the EU and are used for your work alone.",
     changed: "Last changed on",
     sections: [
       {
@@ -149,11 +228,77 @@ const copy = localized<LegalCopy>({
         title: "Who holds it",
         body: [
           <>
-            {company.legalName} holds anything this site collects. The registration code,
-            the registered address and the director are on the{" "}
+            {company.legalName} is responsible for what this site collects, and processes
+            the documents a client sends for its work. The registration code, the
+            registered address and the director are on the{" "}
             <Link href={imprintPage.en.path}>imprint</Link>.
           </>,
           <>Write to {mailbox} about anything on this page.</>,
+        ],
+      },
+      {
+        id: "documents",
+        title: "The documents you send",
+        body: [
+          <>
+            For the trial and the monthly work you send us documents: invoices, bank
+            statements, timesheets, orders, or whatever else the work takes. They often hold
+            personal data about your staff, customers or suppliers.
+          </>,
+          <>
+            Your company is the controller of that data, and we are its processor. We
+            process it only to do the work you ordered and only as you instruct, under the
+            data processing agreement that is part of the order. What the work covers is in
+            the <Link href={termsPage.en.path}>terms of service</Link>.
+          </>,
+        ],
+      },
+      {
+        id: "where",
+        title: "Where they are processed",
+        body: [
+          <>
+            Your documents stay in the EU: the agent runs on European servers, and we use the
+            AI model (Claude) through the AWS Bedrock EU region, so your documents do not
+            leave the European Union.
+          </>,
+          <>If you need it, we install the agent on your own infrastructure instead.</>,
+        ],
+      },
+      {
+        id: "training",
+        title: "No model is trained on them",
+        body: [
+          <>
+            Your documents are used for your work and for nothing else. AWS Bedrock does not
+            use the inputs it receives to train models, and we do not train any model on
+            them either.
+          </>,
+        ],
+      },
+      {
+        id: "access",
+        title: "Who sees them",
+        body: [
+          <>
+            {founder}, who checks every result before it goes back to you, and the
+            providers the work runs on: the host of the European servers the agent runs on,
+            and AWS, through which the model is reached. Nobody else receives them.
+          </>,
+        ],
+      },
+      {
+        id: "end",
+        title: "When the work ends",
+        body: [
+          <>
+            If you do not go on after the trial, or when you end the work, we hand back
+            what is yours and delete your documents from the systems the work ran on.
+          </>,
+          <>
+            The finished entries and files are yours, and the records the law asks you to
+            keep stay with you.
+          </>,
         ],
       },
       {
@@ -214,15 +359,15 @@ const copy = localized<LegalCopy>({
           <>
             Vercel Inc. hosts the site. A host receives the request your browser makes for a
             page, because that request is how the page reaches you. We run no server of our
-            own and keep no log of our own. What Vercel keeps of a request, and for how
-            long, is Vercel&rsquo;s to state, and it states it in its{" "}
+            own for the site and keep no log of it. What Vercel keeps of a request, and for
+            how long, is Vercel&rsquo;s to state, and it states it in its{" "}
             <a href={hostingNotice}>privacy notice</a>.
           </>,
         ],
       },
       {
         id: "kept",
-        title: "How long it stays",
+        title: "How long the site keeps it",
         body: [
           <>
             The hash behind a counted visit is discarded 24 hours later. What is left is a
@@ -243,8 +388,8 @@ const copy = localized<LegalCopy>({
             to delete it, or tell us to stop. The same mailbox answers.
           </>,
           <>
-            There is no account here to close and no profile to hand you. The visit counts
-            name nobody, so there is nothing in them that is yours to take back.
+            If your data reached us in a client&rsquo;s documents, that client decides how
+            it is processed: ask them, and we help them answer.
           </>,
           <>You can also complain to the data protection authority in your own country.</>,
         ],

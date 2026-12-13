@@ -16,8 +16,24 @@
  * written.
  */
 import { expect, test } from "bun:test";
-import { company, contactEmail, imprintPage, legalPages, locales, privacyPage } from "../src/content";
-import { decodeEntities, everyPage, fileFor, localeOf, mainOf, readExport } from "./export";
+import {
+  company,
+  contactEmail,
+  imprintPage,
+  legalPages,
+  locales,
+  privacyPage,
+  termsPage,
+} from "../src/content";
+import {
+  decodeEntities,
+  everyPage,
+  fileFor,
+  indexableRoutes,
+  localeOf,
+  mainOf,
+  readExport,
+} from "./export";
 
 for (const file of everyPage) {
   test(`${file} links every legal page in its language from its footer`, () => {
@@ -56,3 +72,40 @@ for (const locale of locales) {
     );
   });
 }
+
+for (const locale of locales) {
+  test(`the ${locale} terms and privacy page lead to each other in their language`, () => {
+    /* The terms send a reader to the privacy page for how documents are
+     * processed, and the privacy page sends them back to the terms that
+     * govern the work; a link into the other language loses the reader. */
+    const links = (path: string) =>
+      [...mainOf(fileFor(path)).matchAll(/\shref="([^"]*)"/g)].map(([, href]) => href);
+    expect(links(termsPage[locale].path)).toContain(privacyPage[locale].path);
+    expect(links(privacyPage[locale].path)).toContain(termsPage[locale].path);
+  });
+
+  test(`the ${locale} terms and privacy page print the day their copy last changed`, () => {
+    /* The date under a legal text is the record's date, so a reader and a
+     * crawler read the same day. */
+    for (const page of [termsPage[locale], privacyPage[locale]]) {
+      /* HTML attribute names are case-blind, and React writes `dateTime`. */
+      expect(mainOf(fileFor(page.path))).toMatch(new RegExp(`datetime="${page.date}"`, "i"));
+    }
+  });
+}
+
+test("no page claims a certification, insurance or a review note", () => {
+  /* The offer makes no claim it cannot show (PRODUCT.md): no certificate, no
+   * standard it is audited against, no insurance. And the note that asks the
+   * owner to review a legal text lives in the content module, never on a
+   * page. */
+  const claim =
+    /certif|sertifik|\bISO\s?\d{4,5}|\bSOC\s?2\b|insur|GDPR[- ]compliant|atitinka BDAR|OWNER REVIEW/i;
+  for (const route of indexableRoutes) {
+    const text = decodeEntities(mainOf(route.file).replace(/<[^>]+>/g, " "));
+    expect({ path: route.path, claim: claim.exec(text)?.[0] ?? null }).toEqual({
+      path: route.path,
+      claim: null,
+    });
+  }
+});

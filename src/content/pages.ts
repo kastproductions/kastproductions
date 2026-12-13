@@ -15,14 +15,14 @@ export const aboutPage = twinPages({
     path: "/apie",
     title: `${founder}, įkūrėjas`,
     name: "Apie",
-    description: `${founder} įkūrė ${brand} Vilniuje. Septyniolika įmonių, kurioms jis kūrė programinę įrangą, ir šešios rekomendacijos, cituojamos be pakeitimų.`,
+    description: `${founder} tikrina kiekvieną rezultatą ir už jį atsako. Kodėl finansų darbą atlieka programuotojas ir kam jis anksčiau kūrė programinę įrangą.`,
     date: "2026-12-13",
   },
   en: {
     path: "/en/about",
     title: `${founder}, founder`,
     name: "About",
-    description: `${founder} founded ${brand} in ${location.city}. The seventeen companies he built software for, and six references quoted as written.`,
+    description: `${founder} checks every result and answers for it: why a software engineer does finance work, and the companies he built software for before.`,
     date: "2026-12-13",
   },
 });
@@ -49,13 +49,22 @@ export const contactPage = twinPages({
  * there is counted under the contact page. */
 export const contactSubject = localized({ lt: "Kontaktų puslapis", en: "Contact page" });
 
+/*
+ * OWNER REVIEW: the privacy text (`src/components/pages/privacy.tsx`) is to
+ * be read by the owner before the site goes live. It states how client
+ * documents are processed (EU servers, Claude through the AWS Bedrock EU
+ * region, no training on them, deletion when the work ends) and that the
+ * client's company is the controller and we are its processor under a data
+ * processing agreement in the order. Check the agreement exists before the
+ * first trial.
+ */
 export const privacyPage = twinPages({
   lt: {
     path: "/privatumas",
     title: "Privatumo politika",
     name: "Privatumas",
     description:
-      "Ką ši svetainė renka ir ko nerenka: apsilankymai skaičiuojami be slapukų, kas tvarko duomenis ir kaip paprašyti juos ištrinti.",
+      "Kaip tvarkomi jūsų dokumentai (ES serveriai, Claude per AWS Bedrock ES, modeliai jais nemokomi, baigus darbą ištrinami) ir ką renka ši svetainė.",
     date: "2026-12-13",
   },
   en: {
@@ -63,24 +72,30 @@ export const privacyPage = twinPages({
     title: "Privacy",
     name: "Privacy",
     description:
-      "What this site collects and what it does not: visits counted with no cookie, who processes the data, and how to have it deleted.",
+      "How your documents are processed (EU servers, Claude through AWS Bedrock EU, no training on them, deleted when the work ends) and what this site collects.",
     date: "2026-12-13",
   },
 });
 
+/*
+ * OWNER REVIEW: the terms (`src/components/pages/terms.tsx`) are to be read
+ * by the owner before the site goes live: the liability limit (the month's
+ * fee), the client's obligations, Lithuanian law, and the data processing
+ * agreement they say is part of the order.
+ */
 export const termsPage = twinPages({
   lt: {
     path: "/salygos",
     title: "Paslaugų teikimo sąlygos",
     name: "Sąlygos",
-    description: `${brand} paslaugų teikimo sąlygos: nemokamas bandymas, fiksuota mėnesio kaina, rezultatų tikrinimas ir sutarties nutraukimas.`,
+    description: `${brand} paslaugų teikimo sąlygos: nemokamas bandymas, fiksuota mėnesio kaina, kas tikrina ir kas pasirašo, atsakomybė, konfidencialumas ir nutraukimas.`,
     date: "2026-12-13",
   },
   en: {
     path: "/en/terms",
     title: "Terms of service",
     name: "Terms",
-    description: `Terms of service for ${brand}: the free trial, the fixed monthly fee, who checks the work, and how either side ends it.`,
+    description: `Terms of service for ${brand}: the free trial, the fixed monthly fee, who checks and who signs, liability, confidentiality, and ending the work.`,
     date: "2026-12-13",
   },
 });

@@ -9,6 +9,7 @@ import {
   HeroFrame,
   HeroTitle,
   Lede,
+  PullLink,
   Row,
   TrialAction,
   Unit,
@@ -25,6 +26,7 @@ import {
   localized,
   location,
   mailtoFor,
+  privacyPage,
   registerLabels,
 } from "@/content";
 
@@ -32,13 +34,12 @@ import {
  * The ways to reach us, and who the reader is writing to, in both
  * languages. Every value comes from `company` and `location` in the content
  * module; the labels and the sentences are this page's own (ADR-0004). The
- * register holds the legal name, the numbers and the registered address; the
- * founder works in Vilnius, which is why the two addresses differ. The full
- * entry is on the imprint, and this page points there rather than printing
- * it twice.
- *
- * The page is rewritten for the new offer in ticket 04 of
- * `.scratch/finished-work-site`; until then it carries the facts over.
+ * steps after a mail promise only what the offer does (the trial, the fee
+ * set after it, nothing paid for a result that isn't good enough): no reply
+ * time and no start date. The register holds the legal name, the numbers and
+ * the registered address; the founder works in Vilnius, which is why the two
+ * addresses differ. The full entry is on the imprint, and this page points
+ * there rather than printing it twice.
  */
 const copy = localized({
   lt: {
@@ -47,18 +48,23 @@ const copy = localized({
     nextTitle: "Kas nutinka, kai parašote",
     next: [
       {
-        term: "Per vieną darbo dieną",
-        value: "Atsakau ir, jei darbas tinka, susitariame, kokius dokumentus atsiunčiate bandymui.",
+        term: "Atsakau aš pats",
+        value: "Jei darbas tinka, susitariame, kokį darbą apima bandymas ir kokius dokumentus atsiunčiate.",
+        privacyLink: "Kur keliauja jūsų dokumentai",
       },
       {
         term: "Dvi savaites",
-        value: "Darbas atliekamas su jūsų tikrais dokumentais. Jei rezultatas netiks, nieko nemokate.",
+        value: "Darbas atliekamas su jūsų tikrais dokumentais, o kiekvieną rezultatą patikrinu aš.",
+      },
+      {
+        term: "Po bandymo",
+        value: "Pagal tikrą darbų apimtį nustatau fiksuotą mėnesio kainą, mažesnę nei šios pozicijos kaštai jums. Jei rezultatas netiks, nieko nemokate.",
       },
     ],
     identityTitle: "Kam rašote",
     identityNote: "Visi įmonės rekvizitai pateikti puslapyje",
     identityLink: "Rekvizitai",
-    worksFrom: "Dirbame",
+    worksFrom: "Dirbu",
   },
   en: {
     heading: "Start the free trial, or simply write.",
@@ -66,12 +72,17 @@ const copy = localized({
     nextTitle: "What happens once you write",
     next: [
       {
-        term: "Within one working day",
-        value: "I reply, and if the work fits, we agree which documents you send for the trial.",
+        term: "I reply myself",
+        value: "If the work fits, we agree which work the trial covers and which documents you send.",
+        privacyLink: "Where your documents go",
       },
       {
         term: "Two weeks",
-        value: "The work runs on your real documents. If the result isn’t good enough, you pay nothing.",
+        value: "The work runs on your real documents, and I check every result.",
+      },
+      {
+        term: "After the trial",
+        value: "I set one fixed monthly fee from the real volume, lower than what the role costs you. If the result isn’t good enough, you pay nothing.",
       },
     ],
     identityTitle: "Who you are writing to",
@@ -115,6 +126,13 @@ export function ContactPage({ locale }: { locale: Locale }) {
                 <Row stack key={step.term}>
                   <FactTerm>{step.term}</FactTerm>
                   <FactValue>{step.value}</FactValue>
+                  {"privacyLink" in step ? (
+                    <dd className="mt-0.5">
+                      <PullLink href={privacyPage[locale].path}>
+                        {step.privacyLink}
+                      </PullLink>
+                    </dd>
+                  ) : null}
                 </Row>
               ))}
             </FactRows>
