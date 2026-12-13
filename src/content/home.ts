@@ -39,7 +39,7 @@ export const home = localized({
     },
     closing: {
       heading: "Išbandykite su savo dokumentais.",
-      body: "Parašykite, koks tai darbas, kiek maždaug dokumentų per mėnesį tenka ir kokią sistemą naudojate. Atsakysiu per vieną darbo dieną.",
+      body: "Parašykite, koks tai darbas, kiek maždaug dokumentų susidaro per mėnesį ir kokią sistemą naudojate. Atsakysiu per vieną darbo dieną.",
     },
   },
   en: {

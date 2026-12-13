@@ -63,6 +63,29 @@ export const company = {
   director: founder,
 };
 
+/* What each line of `company` is called, in each language: the imprint and
+ * the contact page print the register entry under these labels. */
+export const registerLabels = localized({
+  lt: {
+    legalName: "Pavadinimas",
+    legalForm: "Teisinė forma",
+    registrationCode: "Įmonės kodas",
+    vatNumber: "PVM mokėtojo kodas",
+    registeredAddress: "Registracijos adresas",
+    director: "Vadovas",
+    email: "El. paštas",
+  },
+  en: {
+    legalName: "Legal name",
+    legalForm: "Legal form",
+    registrationCode: "Registration code",
+    vatNumber: "VAT number",
+    registeredAddress: "Registered address",
+    director: "Director",
+    email: "Email",
+  },
+});
+
 /* The seventeen companies the founder built software for, across four
  * continents, before this offer. They show who does the work; they are not
  * clients of this service, and a page that prints them says so. */

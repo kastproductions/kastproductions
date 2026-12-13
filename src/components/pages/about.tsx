@@ -51,7 +51,7 @@ const profiles = founderProfiles.map((href) => {
 const copy = localized({
   lt: {
     heading: `${founder} tikrina kiekvieną rezultatą ir už jį atsako.`,
-    lede: `Jis įkūrė ${brand} Vilniuje. Prieš tai jis kūrė programinę įrangą ${clients.length} įmonių keturiuose žemynuose. Dabar didžiąją darbo dalį atlieka AI agentas, o jis patikrina kiekvieną rezultatą, kol šis grįžta pas jus.`,
+    lede: `Jis įkūrė ${brand} Vilniuje. Prieš tai jis kūrė programinę įrangą ${clients.length} įmonių keturiuose žemynuose. Dabar didžiąją darbo dalį atlieka AI agentas, o jis patikrina kiekvieną rezultatą prieš grąžindamas jį jums.`,
     founderTitle: "Įkūrėjas",
     founderNote: "Įmonei jis vadovauja iš Vilniaus. Registre jis nurodytas kaip jos vadovas.",
     worksFrom: "Dirba",

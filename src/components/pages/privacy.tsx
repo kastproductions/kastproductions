@@ -125,9 +125,9 @@ const copy = localized<LegalCopy>({
         title: "Ko galite paprašyti",
         body: [
           <>
-            Parašykite {mailbox} ir paklauskite, ką apie jus turime, paprašykite tai
-            ištaisyti ar ištrinti arba nurodykite liautis. Atsakoma iš tos pačios
-            dėžutės.
+            Parašykite {mailbox} ir paklauskite, kokius duomenis apie jus turime,
+            paprašykite juos ištaisyti, ištrinti arba nebetvarkyti. Atsakysime iš to
+            paties adreso.
           </>,
           <>
             Čia nėra paskyros, kurią reikėtų uždaryti, ir profilio, kurį galėtume jums

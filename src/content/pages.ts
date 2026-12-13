@@ -55,7 +55,7 @@ export const privacyPage = twinPages({
     title: "Privatumo politika",
     name: "Privatumas",
     description:
-      "Ką ši svetainė renka ir ko nerenka: lankymai skaičiuojami be slapukų, kas tvarko duomenis ir kaip paprašyti juos ištrinti.",
+      "Ką ši svetainė renka ir ko nerenka: apsilankymai skaičiuojami be slapukų, kas tvarko duomenis ir kaip paprašyti juos ištrinti.",
     date: "2026-12-13",
   },
   en: {

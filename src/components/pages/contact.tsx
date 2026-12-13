@@ -25,6 +25,7 @@ import {
   localized,
   location,
   mailtoFor,
+  registerLabels,
 } from "@/content";
 
 /*
@@ -42,7 +43,7 @@ import {
 const copy = localized({
   lt: {
     heading: "Pradėkite nemokamą bandymą arba tiesiog parašykite.",
-    lede: "Parašykite, koks tai darbas, kiek maždaug dokumentų per mėnesį tenka ir kokią sistemą naudojate dabar. Laiško juodraštis jau paruoštas – užtenka atsakyti į tris klausimus.",
+    lede: "Parašykite, koks tai darbas, kiek maždaug dokumentų susidaro per mėnesį ir kokią sistemą naudojate dabar. Laiško juodraštis jau paruoštas – užtenka atsakyti į tris klausimus.",
     nextTitle: "Kas nutinka, kai parašote",
     next: [
       {
@@ -57,14 +58,7 @@ const copy = localized({
     identityTitle: "Kam rašote",
     identityNote: "Visi įmonės rekvizitai pateikti puslapyje",
     identityLink: "Rekvizitai",
-    labels: {
-      legalName: "Pavadinimas",
-      registrationCode: "Įmonės kodas",
-      vatNumber: "PVM mokėtojo kodas",
-      registeredAddress: "Registracijos adresas",
-      works: "Dirbame",
-      email: "El. paštas",
-    },
+    worksFrom: "Dirbame",
   },
   en: {
     heading: "Start the free trial, or simply write.",
@@ -83,30 +77,24 @@ const copy = localized({
     identityTitle: "Who you are writing to",
     identityNote: "The full register entry is on the",
     identityLink: "imprint",
-    labels: {
-      legalName: "Legal name",
-      registrationCode: "Registration code",
-      vatNumber: "VAT number",
-      registeredAddress: "Registered address",
-      works: "Works from",
-      email: "Email",
-    },
+    worksFrom: "Works from",
   },
 });
 
 export function ContactPage({ locale }: { locale: Locale }) {
   const words = copy[locale];
   const page = contactPage[locale];
+  const labels = registerLabels[locale];
   /* The mailbox, with the subject that names this page: a click here is
    * counted under the contact page, and the first line of the mail says
    * where the reader came from. */
   const mailbox = <a href={mailtoFor(contactSubject[locale])}>{contactEmail}</a>;
   const identity = [
-    { label: words.labels.legalName, value: company.legalName },
-    { label: words.labels.registrationCode, value: company.registrationCode, machine: true },
-    { label: words.labels.vatNumber, value: company.vatNumber, machine: true },
-    { label: words.labels.registeredAddress, value: company.registeredAddress[locale] },
-    { label: words.labels.works, value: `${location.city}, ${location.country[locale]}` },
+    { label: labels.legalName, value: company.legalName },
+    { label: labels.registrationCode, value: company.registrationCode, machine: true },
+    { label: labels.vatNumber, value: company.vatNumber, machine: true },
+    { label: labels.registeredAddress, value: company.registeredAddress[locale] },
+    { label: words.worksFrom, value: `${location.city}, ${location.country[locale]}` },
   ];
   return (
     <PageShell page={page}>
@@ -150,7 +138,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
                 </Row>
               ))}
               <Row stack>
-                <FactTerm>{words.labels.email}</FactTerm>
+                <FactTerm>{labels.email}</FactTerm>
                 <FactValue>{mailbox}</FactValue>
               </Row>
             </FactRows>

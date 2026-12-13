@@ -14,12 +14,11 @@ import { decodeEntities, everyPage, localeOf, mainOf } from "./export";
 
 type Block = { text: string; badges: string[] };
 
-/* The marked blocks in a page's main, and the main's text outside them. */
-function readBlocks(html: string): { blocks: Block[]; outside: string } {
+/* The marked blocks in a page's main. */
+function readBlocks(html: string): { blocks: Block[] } {
   const blocks: Block[] = [];
   const open: Block[] = [];
   let badge: string[] | null = null;
-  let outside = "";
 
   new HTMLRewriter()
     .on("[data-example]", {
@@ -47,18 +46,13 @@ function readBlocks(html: string): { blocks: Block[]; outside: string } {
     .on("*", {
       text(chunk) {
         badge?.push(chunk.text);
-        if (open.length > 0) {
-          for (const block of open) block.text += chunk.text;
-        } else {
-          outside += chunk.text;
-        }
+        for (const block of open) block.text += chunk.text;
       },
     })
     .transform(html);
 
   return {
     blocks: blocks.map((block) => ({ ...block, text: decodeEntities(block.text) })),
-    outside: decodeEntities(outside),
   };
 }
 

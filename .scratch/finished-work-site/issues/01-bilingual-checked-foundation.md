@@ -4,11 +4,23 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] `out/index.html` has `lang="lt"`, `out/en.html` (or the export's equivalent) has `lang="en"`, both print the fixed hero and the trial mailto
-- [ ] Every page names its twin and `x-default` in `hreflang` links; the header language switch links the twin
-- [ ] No route, component or content entry of the old offer remains; every retired path in the spec has a permanent redirect to a built page
-- [ ] Checked tokens, Newsreader headings with Lithuanian letters, one olive accent, light only; no mono strings
-- [ ] The test suite reads both languages; tests of retired pages deleted; new assertions for `lang`, `hreflang` twins, redirects and "no euro amount"
-- [ ] `bun run lint` and `bun run test` pass
+- [x] `out/index.html` has `lang="lt"`, `out/en.html` (or the export's equivalent) has `lang="en"`, both print the fixed hero and the trial mailto
+- [x] Every page names its twin and `x-default` in `hreflang` links; the header language switch links the twin
+- [x] No route, component or content entry of the old offer remains; every retired path in the spec has a permanent redirect to a built page
+- [x] Checked tokens, Newsreader headings with Lithuanian letters, one olive accent, light only; no mono strings
+- [x] The test suite reads both languages; tests of retired pages deleted; new assertions for `lang`, `hreflang` twins, redirects and "no euro amount"
+- [x] `bun run lint` and `bun run test` pass
+
+## Comments
+
+Done on 2026-12-13. Notes for tickets 02 to 05:
+
+- Content lives in `src/content/` (`locale`, `site`, `records`, `home`, `work`, `pages`, re-exported from `index.ts`). Write words with `localized({ lt, en })` and records with `twinPages({ lt, en })`; a missing translation fails `tsc`.
+- Each language has a root layout in `src/app/(lt)` and `src/app/(en)`; both render `RootDocument` in `src/app/root-document.tsx`. The 404 is `src/app/global-not-found.tsx` (`experimental.globalNotFound`).
+- Pages are drawn once by a component in `src/components/pages/` and wrapped in `PageShell` (header, footer, graph); the two route files only pass the locale. `TrialAction` and `TrialBand` in `section.tsx` are the one action.
+- 02: the hero still needs its two example panels, the entrance animation and the secondary "how it works" link; `chrome.example` holds the "Pavyzdys"/"Example" label; `work` in `work.ts` holds the eleven kinds of work (the five without a page are drafts to check against `scripts/emails.py`). Pass the FAQ list to `PageShell` as `questions`.
+- 03: add work page records to `workPages` in `work.ts`; the footer, sitemap, `llms.txt` and suite pick them up. Point `/failed-payment-recovery` in `vercel.json` at `/saskaitu-apdorojimas` (it goes to `/` until that page exists).
+- 04: privacy and terms are marked OWNER REVIEW in their components; `registerLabels` in `site.ts` labels the register entry.
+- 05: README, DESIGN.md and the OG image per language are still to do; `structured-data.ts` already states no offer.

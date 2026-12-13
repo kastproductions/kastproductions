@@ -35,6 +35,7 @@ export function MenuSheet({ label, children }: { label: string; children: ReactN
           <SheetTitle>{label}</SheetTitle>
         </SheetHeader>
         <nav
+          aria-label={label}
           className="flex max-h-[calc(100dvh-4.5rem)] flex-col overflow-y-auto overscroll-contain px-(--gutter) pt-3 pb-5"
           onClick={(event) => {
             if ((event.target as HTMLElement).closest("a")) setOpen(false);
