@@ -31,29 +31,29 @@ const mailbox = <a href={`mailto:${contactEmail}`}>{contactEmail}</a>;
 const copy = localized<LegalCopy>({
   lt: {
     heading: "Paslaugų teikimo sąlygos",
-    lede: "Šios sąlygos nusako, ką perkate ir ko abi pusės gali tikėtis. Jūsų darbą ir jo kainą nurodo užsakymas, kurį pasirašome, o jei jis skiriasi nuo šių sąlygų, galioja užsakymas.",
-    changed: "Paskutinį kartą keista",
+    lede: "Šios sąlygos nusako, ką perkate ir ko abi šalys gali tikėtis. Konkretų darbą ir jo kainą nurodo mūsų pasirašomas užsakymas. Jei užsakymas skiriasi nuo šių sąlygų, taikomas užsakymas.",
+    changed: "Paskutinį kartą atnaujinta",
     sections: [
       {
         id: "parties",
-        title: "Tarp ko sudaromos sąlygos",
+        title: "Šalys",
         body: [
           <>
-            Jos sudaromos tarp {company.legalName} (toliau – „mes“) ir įmonės, kuri iš mūsų
-            užsako darbą. Įmonės kodas, registracijos adresas ir vadovas nurodyti puslapyje{" "}
+            Šios sąlygos taikomos {company.legalName} (toliau – „mes“) ir įmonei, kuri iš
+            mūsų užsako darbą. Įmonės kodas, registracijos adresas ir vadovas nurodyti puslapyje{" "}
             <Link href={imprintPage.lt.path}>Rekvizitai</Link>.
           </>,
         ],
       },
       {
         id: "sell",
-        title: "Ką parduodame",
+        title: "Paslauga",
         body: [
           <>
-            Atliktą darbą, ne programinę įrangą: užsakyme nurodytą darbą, kas mėnesį
-            atliekamą ir grąžinamą jums. Didžiąją jo dalį atlieka AI agentas, o kiekvienas
-            rezultatas patikrinamas prieš grąžinant jį jums. Jums nereikia nieko diegti ir
-            nieko mokytis.
+            Parduodame atliktą darbą, o ne programinę įrangą: kas mėnesį atliekame užsakyme
+            nurodytą darbą ir grąžiname jį jums. Didžiąją jo dalį atlieka AI agentas, o
+            kiekvienas rezultatas patikrinamas prieš perduodant jį jums. Jums nereikia nieko
+            diegti ar mokytis.
           </>,
         ],
       },
@@ -63,8 +63,8 @@ const copy = localized<LegalCopy>({
         body: [
           <>{trial.lt.promise}</>,
           <>
-            Prieš pradėdami susitariame, kokį darbą apima bandymas ir kokius dokumentus
-            atsiunčiate.
+            Prieš pradėdami bandymą, susitariame, kokį darbą jis apims ir kokius dokumentus
+            atsiųsite.
           </>,
         ],
       },
@@ -81,12 +81,12 @@ const copy = localized<LegalCopy>({
         title: "Kas tikrina darbą",
         body: [
           <>
-            Kiekvieną rezultatą prieš grąžindamas jį jums patikrina {founder},{" "}
-            {company.legalName} vadovas, ir už jį atsako.
+            {founder}, {company.legalName} vadovas, patikrina kiekvieną rezultatą prieš
+            grąžindamas jį jums ir už jį atsako.
           </>,
           <>
-            Tai, ko agentas negali išspręsti pagal jūsų dokumentus, laukia jūsų sprendimo ir
-            nurodoma kartu su grąžinamu darbu.
+            Klausimai, kurių agentas negali išspręsti remdamasis jūsų dokumentais, paliekami
+            jūsų sprendimui ir nurodomi kartu su grąžinamu darbu.
           </>,
         ],
       },
@@ -95,10 +95,10 @@ const copy = localized<LegalCopy>({
         title: "Ką pasirašote jūs",
         body: [
           <>
-            Parašas, kurį įstatymas ar jūsų pačių taisyklės priskiria žmogui, lieka jūsų
-            žmogui: deklaraciją pasirašo jūsų mokesčių specialistas, KYC sprendimą priima jūsų
-            už atitiktį atsakingas asmuo. Mes darbą parengiame ir patikriname, o pasirašo jūsų
-            atsakingas asmuo.
+            Jei įstatymas ar jūsų vidaus taisyklės reikalauja žmogaus parašo, pasirašo jūsų
+            atsakingas asmuo: deklaraciją pasirašo jūsų mokesčių specialistas, KYC sprendimą
+            priima jūsų atitikties pareigūnas. Mes darbą parengiame ir patikriname, o
+            pasirašote jūs.
           </>,
         ],
       },
@@ -107,9 +107,9 @@ const copy = localized<LegalCopy>({
         title: "Ką pateikiate jūs",
         body: [
           <>
-            Dokumentus ir prieigas, kurių reikia darbui, laiku ir tokius, kokie jie yra.
-            Dirbame su tuo, ką atsiunčiate, ir rezultatus tikriname pagal tai, todėl už
-            klaidas pačiuose jūsų dokumentuose atsakyti negalime.
+            Laiku pateikiate darbui reikalingus dokumentus tokius, kokie jie yra, ir
+            reikiamas prieigas. Dirbame su tuo, ką atsiunčiate, ir pagal tai tikriname
+            rezultatus, todėl už klaidas pačiuose jūsų dokumentuose atsakyti negalime.
           </>,
         ],
       },
@@ -117,7 +117,7 @@ const copy = localized<LegalCopy>({
         id: "liability",
         title: "Atsakomybė",
         body: [
-          <>Jei grąžintame rezultate yra klaida, praneškite, ir ją ištaisysime.</>,
+          <>Jei grąžintame rezultate rasite klaidą, praneškite mums, o mes ją ištaisysime.</>,
           <>
             Mūsų atsakomybė už mėnesio darbą neviršija to mėnesio kainos, išskyrus atvejus,
             kai įstatymas atsakomybės riboti neleidžia.
@@ -129,7 +129,8 @@ const copy = localized<LegalCopy>({
         title: "Konfidencialumas",
         body: [
           <>
-            Jūsų dokumentus ir viską, ką sužinome apie jūsų verslą, laikome konfidencialiu,
+            Jūsų dokumentus ir viską, ką sužinome apie jūsų verslą, laikome konfidencialia
+            informacija,
             naudojame tik jūsų darbui ir niekam neperduodame, išskyrus paslaugų teikėjus,
             kurių infrastruktūroje vyksta darbas, kaip aprašyta{" "}
             <Link href={privacyPage.lt.path}>privatumo politikoje</Link>. Ši pareiga galioja
@@ -158,7 +159,7 @@ const copy = localized<LegalCopy>({
         title: "Sutarties nutraukimas",
         body: [
           <>
-            Darbą galite nutraukti bet kurio mėnesio pabaigoje, parašę {mailbox}. Tada
+            Darbą galite nutraukti bet kurio mėnesio pabaigoje, parašę adresu {mailbox}. Tada
             grąžiname tai, kas jūsų, ir ištriname jūsų dokumentus.
           </>,
         ],
@@ -171,19 +172,19 @@ const copy = localized<LegalCopy>({
             Šioms sąlygoms ir kiekvienam pagal jas sudarytam užsakymui taikoma Lietuvos
             Respublikos teisė.
           </>,
-          <>Klausimus dėl šių sąlygų siųskite {mailbox}.</>,
+          <>Klausimus dėl šių sąlygų siųskite adresu {mailbox}.</>,
         ],
       },
     ],
   },
   en: {
     heading: "Terms of service",
-    lede: "These terms say what you buy and what both sides can expect. The order we sign states your work and its fee, and where the order and these terms differ, the order is what binds us.",
+    lede: "These terms say what you buy and what both sides can expect. The order we sign states your work and its fee, and where the order and these terms differ, the order applies.",
     changed: "Last changed on",
     sections: [
       {
         id: "parties",
-        title: "Who these terms are between",
+        title: "The parties",
         body: [
           <>
             They are between {company.legalName}, called &ldquo;we&rdquo; below, and the
@@ -238,9 +239,9 @@ const copy = localized<LegalCopy>({
         title: "What you still sign",
         body: [
           <>
-            A sign-off the law or your own rules put on a person stays with your person: your
-            tax specialist signs the return, and your compliance officer makes the KYC
-            decision. We prepare the work and check it; your signatory signs it.
+            Where the law or your own rules require a person&rsquo;s signature, your own
+            signatory signs: your tax specialist signs the return, and your compliance officer
+            makes the KYC decision. We prepare the work and check it.
           </>,
         ],
       },

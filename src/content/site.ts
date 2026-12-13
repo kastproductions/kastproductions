@@ -180,7 +180,7 @@ export const trial = localized({
     ],
     /* The promise beside the button, as the spec fixes it. */
     promise:
-      "Pirmos dvi savaitės – su jūsų tikrais dokumentais. Jei rezultatas netiks, nieko nemokate.",
+      "Pirmąsias dvi savaites dirbame su jūsų tikrais dokumentais. Jei rezultatas netiks, nieko nemokėsite.",
   },
   en: {
     cta: "Start the free trial",
@@ -200,7 +200,7 @@ export const trial = localized({
  * no number. The home page, every work page and the terms print it, so it
  * is written once here. */
 export const priceRule = localized({
-  lt: "Fiksuota mėnesio kaina nustatoma po bandymo, pagal tikrą darbų apimtį, ir visada mažesnė nei šios pozicijos kaštai jums. Be atrankos, apmokymo ir atostogų pavadavimo.",
+  lt: "Fiksuota mėnesio kaina nustatoma po bandymo pagal tikrą darbų apimtį ir visada yra mažesnė, nei jums kainuoja ši pozicija. Jums nereikia nei ieškoti darbuotojo, nei jo mokyti, nei rūpintis pavadavimu atostogų metu.",
   en: "One fixed monthly fee, set after the trial from the real volume, and always lower than what the role costs you. No recruiting, training or holiday cover.",
 });
 

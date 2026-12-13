@@ -15,7 +15,7 @@ export const aboutPage = twinPages({
     path: "/apie",
     title: `${founder}, įkūrėjas`,
     name: "Apie",
-    description: `${founder} tikrina kiekvieną rezultatą ir už jį atsako. Kodėl finansų darbą atlieka programuotojas ir kam jis anksčiau kūrė programinę įrangą.`,
+    description: `${founder} tikrina kiekvieną rezultatą ir už jį atsako. Kodėl finansų darbus atlieka programuotojas ir kam jis anksčiau kūrė programinę įrangą.`,
     date: "2026-12-13",
   },
   en: {
@@ -33,7 +33,7 @@ export const contactPage = twinPages({
     path: "/kontaktai",
     title: "Kontaktai",
     name: "Kontaktai",
-    description: `Pradėkite nemokamą bandymą arba tiesiog parašykite: kam rašote, kur mus rasti ir kas nutinka, kai parašote.`,
+    description: `Pradėkite nemokamą bandymą arba tiesiog parašykite. Kam rašote, kur mus rasti ir kas vyksta, kai parašote.`,
     date: "2026-12-13",
   },
   en: {
@@ -64,7 +64,7 @@ export const privacyPage = twinPages({
     title: "Privatumo politika",
     name: "Privatumas",
     description:
-      "Kaip tvarkomi jūsų dokumentai (ES serveriai, Claude per AWS Bedrock ES, modeliai jais nemokomi, baigus darbą ištrinami) ir ką renka ši svetainė.",
+      "Kaip tvarkomi jūsų dokumentai (ES serveriai, Claude per AWS Bedrock ES, modeliai jais nemokomi, baigus darbą ištrinami) ir kokius duomenis renka ši svetainė.",
     date: "2026-12-13",
   },
   en: {

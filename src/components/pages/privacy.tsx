@@ -39,20 +39,20 @@ const mailbox = <a href={`mailto:${contactEmail}`}>{contactEmail}</a>;
 const copy = localized<LegalCopy>({
   lt: {
     heading: "Privatumo politika",
-    lede: "Šiame puslapyje aprašyti du dalykai: ką ši svetainė surenka, kai ją aplankote, ir kaip tvarkomi dokumentai, kuriuos atsiunčiate darbui. Svetainė tik skaičiuoja apsilankymus, o kiekvienas mygtukas joje atidaro el. laišką. Jūsų dokumentai lieka ES ir naudojami tik jūsų darbui.",
-    changed: "Paskutinį kartą keista",
+    lede: "Čia aprašyta, kokius duomenis ši svetainė surenka, kai ją aplankote, ir kaip tvarkomi dokumentai, kuriuos atsiunčiate darbui atlikti. Svetainė tik skaičiuoja apsilankymus, o kiekvienas jos mygtukas atidaro el. laišką. Jūsų dokumentai lieka ES ir naudojami tik jūsų darbui.",
+    changed: "Paskutinį kartą atnaujinta",
     sections: [
       {
         id: "holder",
         title: "Kas tvarko duomenis",
         body: [
           <>
-            Už tai, ką surenka ši svetainė, atsako {company.legalName}. Ji tvarko ir
-            dokumentus, kuriuos klientai atsiunčia darbui. Įmonės kodas, registracijos
+            Už tai, ką surenka ši svetainė, atsako {company.legalName}. Ji taip pat tvarko
+            dokumentus, kuriuos klientai atsiunčia darbui atlikti. Įmonės kodas, registracijos
             adresas ir vadovas nurodyti puslapyje{" "}
             <Link href={imprintPage.lt.path}>Rekvizitai</Link>.
           </>,
-          <>Dėl bet kurio šio puslapio klausimo rašykite {mailbox}.</>,
+          <>Visais su šiuo puslapiu susijusiais klausimais rašykite adresu {mailbox}.</>,
         ],
       },
       {
@@ -61,12 +61,12 @@ const copy = localized<LegalCopy>({
         body: [
           <>
             Bandymui ir kas mėnesį atliekamam darbui atsiunčiate dokumentus: sąskaitas
-            faktūras, banko išrašus, darbo laiko žiniaraščius, užsakymus ar kitus, kurių
-            reikia darbui. Juose dažnai būna jūsų darbuotojų, klientų ar tiekėjų asmens
+            faktūras, banko išrašus, darbo laiko žiniaraščius, užsakymus ar kitus dokumentus,
+            kurių reikia darbui. Juose dažnai būna jūsų darbuotojų, klientų ar tiekėjų asmens
             duomenų.
           </>,
           <>
-            Šių duomenų valdytoja yra jūsų įmonė, o mes esame duomenų tvarkytojas. Juos
+            Jūsų įmonė yra šių duomenų valdytojas, o mes esame duomenų tvarkytojas. Juos
             tvarkome tik tam, kad atliktume užsakytą darbą, ir tik pagal jūsų nurodymus,
             remdamiesi duomenų tvarkymo sutartimi, kuri yra užsakymo dalis. Ką apima
             darbas, nurodyta <Link href={termsPage.lt.path}>paslaugų teikimo sąlygose</Link>.
@@ -79,7 +79,7 @@ const copy = localized<LegalCopy>({
         body: [
           <>
             Dokumentai lieka ES: agentas veikia Europos serveriuose, o AI modelį (Claude)
-            naudojame per AWS Bedrock ES regioną, todėl jūsų dokumentai neišeina už
+            naudojame per AWS Bedrock ES regioną, todėl jūsų dokumentai nepatenka už
             Europos Sąjungos ribų.
           </>,
           <>Jei reikia, agentą įdiegiame jūsų pačių infrastruktūroje.</>,
@@ -101,10 +101,10 @@ const copy = localized<LegalCopy>({
         title: "Kas juos mato",
         body: [
           <>
-            {founder}, kuris patikrina kiekvieną rezultatą prieš grąžindamas jį jums, ir
-            paslaugų teikėjai, kurių infrastruktūroje vyksta darbas: Europos serverių, kuriuose
-            veikia agentas, teikėjas ir AWS, per kurią naudojamas modelis. Niekam kitam jų
-            neperduodame.
+            Juos mato {founder}, kuris patikrina kiekvieną rezultatą prieš grąžindamas jį
+            jums, ir paslaugų teikėjai, kurių infrastruktūroje atliekamas darbas: Europos
+            serverių, kuriuose veikia agentas, teikėjas ir AWS, per kurią pasiekiamas modelis.
+            Niekam kitam jų neperduodame.
           </>,
         ],
       },
@@ -117,8 +117,8 @@ const copy = localized<LegalCopy>({
             ištriname jūsų dokumentus iš sistemų, kuriose vyko darbas.
           </>,
           <>
-            Atlikti įrašai ir parengti failai priklauso jums, o dokumentai, kuriuos įstatymai
-            įpareigoja saugoti, lieka pas jus.
+            Atlikti įrašai ir parengti failai priklauso jums, o dokumentus, kuriuos privalote
+            saugoti pagal įstatymus, saugote jūs.
           </>,
         ],
       },
@@ -128,20 +128,20 @@ const copy = localized<LegalCopy>({
         body: [
           <>
             Apsilankymus svetainė skaičiuoja su „Vercel Web Analytics“. Duomenis tvarko
-            Vercel Inc., bendrovė, kuri ir teikia svetainę. Skaitiklis nenaudoja slapukų,
+            Vercel Inc., bendrovė, kuri ir talpina svetainę. Skaitiklis nenaudoja slapukų,
             nieko nesaugo jūsų įrenginyje ir nesuteikia jums jokio identifikatoriaus:
-            apsilankymas susiejamas su gaunamos užklausos maiša, kuri po 24 valandų
+            apsilankymas susiejamas su gaunamos užklausos maišos reikšme, kuri po 24 valandų
             ištrinama. Kas išsaugoma apie kiekvieną apsilankymą, nurodyta{" "}
             <a href={analyticsDoc}>„Vercel“ privatumo dokumentacijoje</a>.
           </>,
           <>
             Svetainė skaičiuoja puslapių peržiūras. Paspaudus el. laiško nuorodą, taip pat
-            siunčiamas įvykis, tačiau pagal šio projekto planą jis nesaugomas, todėl iš
-            paspaudimo šiandien nieko neišlieka.
+            siunčiamas įvykis, tačiau pagal šiai svetainei taikomą „Vercel“ planą jis
+            nesaugomas, todėl iš paspaudimo šiuo metu niekas neišsaugoma.
           </>,
           <>
             Skaitiklis įkeliamas iš pačios svetainės adreso, todėl jūsų naršyklė
-            nesikreipia į jokį trečiosios šalies serverį. Čia nėra reklamos tinklų ir
+            nesikreipia į jokį trečiosios šalies serverį. Čia nėra nei reklamos tinklų, nei
             sekimo pikselių. Kadangi jūsų įrenginyje nieko nesaugoma, svetainė neprašo
             sutikimo ir nerodo slapukų juostos.
           </>,
@@ -149,33 +149,33 @@ const copy = localized<LegalCopy>({
       },
       {
         id: "mailbox",
-        title: "Ką gauna pašto dėžutė",
+        title: "Ką gauname, kai parašote",
         body: [
           <>
-            Kiekvienas mygtukas šioje svetainėje yra el. laiško nuoroda. Kai rašote{" "}
-            {mailbox}, gauname jūsų adresą, vardą, kurį siunčia jūsų pašto programa, ir
-            viską, ką parašote laiške.
+            Kiekvienas mygtukas šioje svetainėje yra el. laiško nuoroda. Kai rašote adresu{" "}
+            {mailbox}, gauname jūsų el. pašto adresą, vardą, kurį kartu siunčia jūsų el. pašto
+            programa, ir viską, ką parašote laiške.
           </>,
-          <>Jį skaitome tam, kad atsakytume ir susitartume dėl nemokamo bandymo.</>,
+          <>Laišką skaitome, kad galėtume atsakyti ir susitarti dėl nemokamo bandymo.</>,
         ],
       },
       {
         id: "basis",
-        title: "Kodėl tai leidžiama",
+        title: "Teisinis pagrindas",
         body: [
           <>
             Pagal BDAR apsilankymus skaičiuojame remdamiesi teisėtu interesu: turime
-            žinoti, kurie puslapiai skaitomi, o skaičius nieko neįvardija.
+            žinoti, kurie puslapiai skaitomi, o iš skaičiaus nieko neįmanoma atpažinti.
           </>,
           <>
-            Jūsų laišką tvarkome todėl, kad jūs prašote atlikti veiksmus prieš sudarant
-            sutartį. Parašėte norėdami gauti atsakymą, ir būtent tam jį naudojame.
+            Jūsų laišką tvarkome, nes to reikia, kad jūsų prašymu imtumėmės veiksmų prieš
+            sudarant sutartį. Parašėte norėdami gauti atsakymą, ir laišką naudojame būtent tam.
           </>,
         ],
       },
       {
         id: "host",
-        title: "Kas pateikia puslapį",
+        title: "Svetainės talpinimas",
         body: [
           <>
             Svetainę talpina Vercel Inc. Talpintojas gauna užklausą, kurią jūsų naršyklė
@@ -191,12 +191,12 @@ const copy = localized<LegalCopy>({
         title: "Kiek laiko saugomi svetainės duomenys",
         body: [
           <>
-            Apsilankymo maiša ištrinama po 24 valandų. Lieka tik apsilankymų skaičius,
-            kuris nieko neįvardija ir į nieką nerodo.
+            Apsilankymo maišos reikšmė ištrinama po 24 valandų. Lieka tik apsilankymų
+            skaičius, iš kurio nieko neįmanoma atpažinti.
           </>,
           <>
-            Jūsų laiškas lieka pašto dėžutėje, kol kalbamės apie darbą. Paprašykite ištrinti
-            susirašinėjimą, ir jį ištrinsime.
+            Jūsų laišką saugome pašto dėžutėje, kol tariamės dėl darbo. Jei paprašysite
+            ištrinti susirašinėjimą, jį ištrinsime.
           </>,
         ],
       },
@@ -205,12 +205,12 @@ const copy = localized<LegalCopy>({
         title: "Ko galite paprašyti",
         body: [
           <>
-            Parašykite {mailbox} ir paklauskite, kokius duomenis apie jus turime,
-            paprašykite juos ištaisyti, ištrinti arba nebetvarkyti. Atsakysime iš to
-            paties adreso.
+            Parašę adresu {mailbox}, galite paklausti, kokius duomenis apie jus turime, ir
+            paprašyti juos ištaisyti, ištrinti arba nebetvarkyti. Atsakysime iš to paties
+            adreso.
           </>,
           <>
-            Jei jūsų duomenys pas mus pateko kliento dokumentuose, kaip juos tvarkyti,
+            Jei jūsų duomenis gavome su kliento dokumentais, kaip juos tvarkyti,
             sprendžia tas klientas: kreipkitės į jį, o mes padėsime jam atsakyti.
           </>,
           <>Taip pat galite pateikti skundą savo šalies duomenų apsaugos institucijai.</>,
@@ -220,7 +220,7 @@ const copy = localized<LegalCopy>({
   },
   en: {
     heading: "Privacy",
-    lede: "This page covers two things: what this site collects when you visit it, and how the documents you send for your work are processed. The site only counts visits, and every button on it opens a mail. Your documents stay in the EU and are used for your work alone.",
+    lede: "This page says what this site collects when you visit it, and how the documents you send for your work are processed. The site only counts visits, and every button on it opens a mail. Your documents stay in the EU and are used for your work alone.",
     changed: "Last changed on",
     sections: [
       {
@@ -359,8 +359,8 @@ const copy = localized<LegalCopy>({
           <>
             Vercel Inc. hosts the site. A host receives the request your browser makes for a
             page, because that request is how the page reaches you. We run no server of our
-            own for the site and keep no log of it. What Vercel keeps of a request, and for
-            how long, is Vercel&rsquo;s to state, and it states it in its{" "}
+            own for the site and keep no log of it. Vercel states what it keeps of a request,
+            and for how long, in its{" "}
             <a href={hostingNotice}>privacy notice</a>.
           </>,
         ],
@@ -371,7 +371,7 @@ const copy = localized<LegalCopy>({
         body: [
           <>
             The hash behind a counted visit is discarded 24 hours later. What is left is a
-            number of visits, which names nobody and points at nobody.
+            number of visits, which identifies nobody.
           </>,
           <>
             Your mail stays in the mailbox while we are talking about the work. Ask us to

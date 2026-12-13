@@ -19,7 +19,7 @@ export const homePage = twinPages({
     title: "Buhalterinė apskaita ir sąskaitos su AI | KastProductions",
     name: "Pradžia",
     description:
-      "AI agentas atlieka apskaitą, sąskaitas, darbo užmokestį ar KYC patikras, o žmogus patikrina kiekvieną rezultatą. Fiksuota kaina, dvi savaitės nemokamai.",
+      "Apskaitą, sąskaitas, darbo užmokestį ar KYC patikras perima AI agentas, o kiekvieną rezultatą patikrina žmogus. Fiksuota kaina, dvi savaitės nemokamai.",
     date: "2026-12-13",
   },
   en: {
@@ -48,13 +48,13 @@ export const home = localized({
   lt: {
     hero: {
       heading: "Atliktas darbas, ne dar viena programa.",
-      lede: "Buhalterinę apskaitą, sąskaitas, darbo užmokestį ar KYC patikras atlieka AI agentas. Kiekvieną rezultatą patikrinu aš ir už jį atsakau. Jūs mokate fiksuotą mėnesio kainą, mažesnę nei naujo darbuotojo kaštai.",
+      lede: "Buhalterinę apskaitą, sąskaitų tvarkymą, darbo užmokesčio skaičiavimą ar KYC patikras atlieka AI agentas. Kiekvieną rezultatą patikrinu aš ir už jį atsakau. Jūs mokate fiksuotą mėnesio kainą, mažesnę, nei kainuotų naujas darbuotojas.",
       how: "Kaip tai vyksta",
       sent: {
         title: "Ką atsiunčiate",
         period: "Lapkričio dokumentai",
         documents: [
-          { name: "Pirkimo sąskaitos", kind: "PDF" },
+          { name: "Pirkimo sąskaitos faktūros", kind: "PDF" },
           { name: "Banko išrašas", kind: "XML" },
           { name: "Darbo laiko žiniaraštis", kind: "XLSX" },
         ],
@@ -75,7 +75,7 @@ export const home = localized({
     },
     work: {
       heading: "Kokį darbą perimame",
-      fit: "Darbą imame tik tada, kai tinka visos keturios sąlygos:",
+      fit: "Darbą perimame tik tada, kai jis atitinka visas keturias sąlygas:",
       conditions: [
         "už šį darbą šiandien mokama žmogui;",
         "jis kartojasi kas mėnesį;",
@@ -85,11 +85,11 @@ export const home = localized({
       main: "Pagrindiniai darbai",
       also: "Taip pat perimame",
       missing:
-        "Jūsų darbo nėra sąraše? Parašykite, ir patikrinsiu jį pagal tas pačias keturias sąlygas.",
+        "Jūsų darbo sąraše nėra? Parašykite, o aš patikrinsiu, ar jis atitinka tas pačias keturias sąlygas.",
     },
     how: {
       heading: "Kaip tai vyksta",
-      note: "Pirmiausia dvi savaitės bandymo, paskui įprastas mėnuo.",
+      note: "Pirmiausia dvi savaites bandome, paskui dirbame kas mėnesį.",
       steps: [
         {
           label: "Parašote",
@@ -97,25 +97,25 @@ export const home = localized({
         },
         {
           label: "Dvi savaitės su jūsų dokumentais",
-          text: "Agentas dirba su jūsų tikrais dokumentais, o aš tikrinu kiekvieną rezultatą, todėl matote, ką gautumėte įprastą mėnesį. Jei rezultatas netiks, nieko nemokate.",
+          text: "Agentas dirba su jūsų tikrais dokumentais, o aš tikrinu kiekvieną rezultatą, todėl matote, ką gautumėte įprastą mėnesį. Jei rezultatas netiks, nieko nemokėsite.",
         },
         {
           label: "Fiksuota kaina",
-          text: "Po bandymo pagal tikrą darbų apimtį nustatau mėnesio kainą. Jei ji jums tinka, tęsiame.",
+          text: "Po bandymo pagal tikrą darbų apimtį nustatau mėnesio kainą. Jei ji jums tinka, dirbame toliau.",
         },
         {
           label: "Kas mėnesį",
-          text: "Dokumentus siunčiate kaip iki šiol, o atgal gaunate atliktą darbą, patikrintų dalykų sąrašą ir klausimus, kurie laukia jūsų sprendimo.",
+          text: "Dokumentus siunčiate kaip iki šiol. Atgal gaunate atliktą darbą, sąrašą to, kas patikrinta, ir klausimus, kuriuos spręsti turite jūs.",
         },
       ],
     },
     checks: {
       heading: "Kas tikrina ir kas pasirašo",
-      note: "Agentas parengia, aš patikrinu, o pasirašo jūsų žmogus ten, kur parašas priklauso jam.",
+      note: "Agentas parengia, aš patikrinu, o ten, kur reikia jūsų darbuotojo parašo, pasirašo jis.",
       roles: [
         {
           label: "Agentas parengia",
-          text: "Atlieka didžiąją darbo dalį: nuskaito dokumentus, suveda įrašus, suderina sąskaitas ir parengia deklaracijų projektus. Kur trūksta duomenų ar reikia sprendimo, sustoja ir palieka klausimą žmogui.",
+          text: "Atlieka didžiąją darbo dalį: nuskaito dokumentus, suveda įrašus, suderina sąskaitų likučius ir parengia deklaracijų projektus. Jei trūksta duomenų ar reikia priimti sprendimą, sustoja ir palieka klausimą žmogui.",
         },
         {
           label: `${founder} patikrina`,
@@ -123,13 +123,13 @@ export const home = localized({
         },
         {
           label: "Jūsų atsakingas asmuo pasirašo",
-          text: "Parašas, kurį įstatymas ar jūsų taisyklės skiria žmogui, lieka jums: mokesčių specialistas tvirtina deklaraciją, atitikties pareigūnas priima galutinį KYC sprendimą.",
+          text: "Kur įstatymas ar jūsų vidaus taisyklės reikalauja žmogaus parašo, pasirašo jūsų darbuotojas: deklaraciją tvirtina mokesčių specialistas, galutinį KYC sprendimą priima atitikties pareigūnas.",
         },
       ],
       outside: "Agentas savarankiškai nieko nesiunčia už jūsų įmonės ribų.",
     },
     data: {
-      heading: "Kur lieka duomenys",
+      heading: "Kur lieka jūsų duomenys",
       body: "Duomenys lieka ES: agentas veikia Europos serveriuose, o AI modelį (Claude) naudoju per AWS Bedrock ES regioną. Jei reikia, agentą įdiegiu jūsų infrastruktūroje.",
       training: "Jūsų dokumentų nenaudoju AI modeliams mokyti.",
       privacy: "Kaip tvarkomi duomenys",
@@ -137,12 +137,12 @@ export const home = localized({
     price: {
       heading: "Kiek kainuoja",
       hire: {
-        title: "Naujo darbuotojo kaštai",
+        title: "Ką jums kainuoja naujas darbuotojas",
         items: [
-          "Bruto atlyginimas",
+          "Bruto darbo užmokestis",
           "Darbdavio „Sodros“ įmokos",
           "Atranka",
-          "Apmokymas",
+          "Mokymas",
           "Pavadavimas atostogų ir ligos metu",
         ],
       },
@@ -150,48 +150,48 @@ export const home = localized({
         title: "Atliktas darbas",
         items: [
           "Viena fiksuota mėnesio kaina",
-          "Nustatoma po bandymo pagal tikrą apimtį",
-          "Visada mažesnė nei pozicijos kaštai",
+          "Nustatoma po bandymo pagal tikrą darbų apimtį",
+          "Visada mažesnė, nei jums kainuoja ši pozicija",
         ],
       },
-      note: "Kainos skaičiumi čia nerašau: ji priklauso nuo jūsų darbų apimties, o apimtį parodo bandymas.",
+      note: "Konkrečios sumos čia nenurodau: kaina priklauso nuo jūsų darbų apimties, o ją parodo bandymas.",
     },
     founder: {
-      heading: `Kas stovi už ${brand}`,
+      heading: `Apie ${brand} įkūrėją`,
       role: "Įkūrėjas, Vilnius",
       bio: "Esu programuotojas ir dirbu su AI agentais, kurie atlieka šį darbą. Kiekvieną rezultatą tikrinu pats ir už jį atsakau.",
-      about: "Apie mane ir šešios rekomendacijos",
+      about: "Apie mane ir šešias rekomendacijas",
       clients: "Prieš tai kūriau programinę įrangą šioms įmonėms",
       referenceNote:
         "Tai rekomendacija apie mano ankstesnį programuotojo darbą, ne apie šią paslaugą. Ji cituojama originalo kalba.",
     },
     questions: {
       heading: "Klausimai",
-      note: "Tai, ko paklaustumėte per pirmą pokalbį.",
+      note: "Tai, ko paklaustumėte per pirmąjį pokalbį.",
       items: [
         {
-          q: "Ar reikės diegti ar mokytis naują programą?",
+          q: "Ar reikės diegti naują programą ar mokytis ja naudotis?",
           a: "Ne. Perkate atliktą darbą, ne programą: nieko nereikia diegti, mokytis ar prižiūrėti. Dokumentus siunčiate kaip iki šiol, o atgal gaunate rezultatą.",
         },
         {
           q: "Kas bus, jei agentas suklys?",
-          a: "Kiekvieną rezultatą patikrinu prieš atiduodamas jums, todėl agento klaida pirmiausia turi praeiti pro mane. Jei klaidą vis tiek rasite, ją ištaisau ir pakeičiu patikrą, kad ji nepasikartotų.",
+          a: "Kiekvieną rezultatą patikrinu prieš atiduodamas jums, todėl agento klaida pirmiausia turi praeiti pro mane. Jei klaidą vis tiek rasite, ją ištaisysiu ir pakeisiu patikrą, kad ji nepasikartotų.",
         },
         {
           q: "Kas atsako už rezultatą?",
-          a: "Aš. Kiekvieną rezultatą patikrinu ir už jį atsakau, o mano atsakomybė pagal sutartį neviršija mėnesio kainos. Parašas, kurį įstatymas skiria jūsų žmogui, pavyzdžiui, mokesčių specialistui ar atitikties pareigūnui, lieka jums.",
+          a: "Aš. Kiekvieną rezultatą patikrinu ir už jį atsakau, o mano atsakomybė pagal sutartį neviršija mėnesio kainos. Dokumentus, kuriuos pagal įstatymą turi pasirašyti jūsų darbuotojas, pavyzdžiui, mokesčių specialistas ar atitikties pareigūnas, ir toliau pasirašo jis.",
         },
         {
           q: "Su kokiomis sistemomis dirbate?",
-          a: "Su ta, kurią naudojate dabar. Bandymo pradžioje sutariame, kaip agentas gauna dokumentus ir kur grąžina rezultatą: tiesiai į jūsų sistemą arba failu, kurį importuojate.",
+          a: "Su ta, kurią naudojate dabar. Bandymo pradžioje sutariame, kaip agentas gaus dokumentus ir kur grąžins rezultatą: tiesiai į jūsų sistemą arba failu, kurį importuosite patys.",
         },
         {
-          q: "Kiek laiko užtrunka pradėti?",
-          a: "Atsakau per vieną darbo dieną. Bandymas prasideda, kai tik sutariame, kokius dokumentus siunčiate ir kur grąžinti rezultatą.",
+          q: "Per kiek laiko galime pradėti?",
+          a: "Atsakau per vieną darbo dieną. Bandymą pradedame, kai tik sutariame, kokius dokumentus atsiųsite ir kur grąžinti rezultatą.",
         },
         {
-          q: "Ar galiu bet kada sustoti?",
-          a: "Taip. Per bandymą galite sustoti bet kada ir nieko nemokate. Vėliau sutartį galite nutraukti bet kurio mėnesio pabaigoje.",
+          q: "Ar galiu bet kada atsisakyti paslaugos?",
+          a: "Taip. Bandymo galite atsisakyti bet kada ir nieko nemokėsite. Vėliau sutartį galite nutraukti bet kurio mėnesio pabaigoje.",
         },
         {
           q: "Kaip užtikrinate konfidencialumą?",
@@ -259,13 +259,13 @@ export const home = localized({
         },
         {
           label: "Every month",
-          text: "You send the documents as you do today. Back come the finished work, a list of what was checked and the items that wait for your decision.",
+          text: "You send the documents as you do today and get back the finished work, a list of what was checked and the items that wait for your decision.",
         },
       ],
     },
     checks: {
       heading: "Who checks, and who signs",
-      note: "The agent prepares, I check, and your own person signs wherever the signature belongs to them.",
+      note: "The agent prepares, I check, and where a signature has to come from your side, your own signatory signs.",
       roles: [
         {
           label: "The agent prepares",
@@ -277,7 +277,7 @@ export const home = localized({
         },
         {
           label: "Your signatory signs",
-          text: "A sign-off the law or your own rules give to a person stays with you: your tax specialist approves the return, and your compliance officer makes the final KYC call.",
+          text: "Where the law or your own rules require a person’s signature, your own staff sign: your tax specialist approves the return, and your compliance officer makes the final KYC call.",
         },
       ],
       outside: "The agent sends nothing outside your company on its own.",
@@ -333,7 +333,7 @@ export const home = localized({
         },
         {
           q: "Who answers for the result?",
-          a: "I do. I check every result and answer for it, and the agreement limits liability to the monthly fee. A sign-off the law gives to your own person, such as your tax specialist or compliance officer, stays with you.",
+          a: "I do. I check every result and answer for it, and the agreement limits liability to the monthly fee. Anything the law requires one of your staff to sign, such as your tax specialist or compliance officer, they still sign.",
         },
         {
           q: "Which systems do you work with?",
