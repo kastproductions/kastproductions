@@ -7,7 +7,7 @@
  * Everything here reads the emitted export.
  */
 import { expect, test } from "bun:test";
-import { indexablePages, pageUrl } from "../src/app/content";
+import { indexablePages, pageUrl } from "../src/content";
 import { readExport, tagTexts } from "./export";
 
 type Entry = { url: string; lastModified: string | undefined };

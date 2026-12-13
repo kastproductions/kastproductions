@@ -1,13 +1,14 @@
 /*
  * The visual world every page wears, as the browser receives it.
  *
- * ADR-0007 keeps one light theme. A reader whose system asks for dark mode gets
- * the same page, so the stylesheet the export ships must hold no second
+ * ADR-0010 keeps one light theme. A reader whose system asks for dark mode
+ * gets the same page, so the stylesheet the export ships must hold no second
  * theme: no `dark` class, no dark colour scheme, and no rule that answers a
- * dark system preference. The two families load from the export itself,
- * because a request to Google at runtime is a request a reader did not agree
- * to, and the body face must carry the Latin Extended letters in the names the
- * site prints.
+ * dark system preference. The two families, Newsreader for headings and
+ * Schibsted Grotesk for the rest, load from the export itself, because a
+ * request to Google at runtime is a request a reader did not agree to, and
+ * both must carry every Lithuanian letter, because half the site is written
+ * in Lithuanian. There are no mono strings.
  *
  * Every assertion reads the emitted export: the HTML of every page and the
  * stylesheets that HTML links.
@@ -15,8 +16,16 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "bun:test";
-import { references } from "../src/app/content";
-import { everyPage, exportRoot, linkHrefs, metaContents, readExport, siteUrl } from "./export";
+import { chrome, references } from "../src/content";
+import {
+  everyPage,
+  exportRoot,
+  linkHrefs,
+  localeOf,
+  metaContents,
+  readExport,
+  siteUrl,
+} from "./export";
 
 /* Every stylesheet any page links, read once. A page that links none is a
  * page with no world, which is a failure. */
@@ -91,7 +100,7 @@ function fontFaces(): FontFace[] {
 
 const faces = fontFaces();
 
-for (const family of ["Schibsted Grotesk", "IBM Plex Mono"]) {
+for (const family of ["Newsreader", "Schibsted Grotesk"]) {
   test(`${family} loads from the export`, () => {
     const own = faces.filter((face) => face.family === family);
     expect(own.length).toBeGreaterThan(0);
@@ -112,21 +121,33 @@ test("no page and no stylesheet asks Google for a font", () => {
   expect(css).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
 });
 
-test("the body face carries every letter of every reference's name", () => {
-  /* The body face is a variable font, so one face per subset carries every
-   * weight. A letter outside every range it states falls to another face. */
-  const regular = faces.filter((face) => face.family === "Schibsted Grotesk");
-  const covered = (code: number) =>
-    regular.some((face) => face.ranges.some(([start, end]) => code >= start && code <= end));
-  for (const { name } of references) {
-    for (const letter of name) {
-      expect({ name, letter, covered: covered(letter.codePointAt(0) ?? 0) }).toEqual({
-        name,
-        letter,
-        covered: true,
-      });
-    }
+/* Every letter Lithuanian adds to the Latin alphabet, in both cases. */
+const lithuanianLetters = "ąčęėįšųūžĄČĘĖĮŠŲŪŽ";
+
+for (const family of ["Newsreader", "Schibsted Grotesk"]) {
+  test(`${family} carries every Lithuanian letter and every letter of every reference's name`, () => {
+    /* Both faces are variable fonts, so one face per subset carries every
+     * weight. A letter outside every range they state falls to another face,
+     * and a heading set half in one face and half in another reads as a
+     * fault. */
+    const own = faces.filter((face) => face.family === family);
+    const covered = (code: number) =>
+      own.some((face) => face.ranges.some(([start, end]) => code >= start && code <= end));
+    const letters = [...lithuanianLetters, ...references.flatMap(({ name }) => [...name])];
+    expect(letters.filter((letter) => !covered(letter.codePointAt(0) ?? 0))).toEqual([]);
+  });
+}
+
+test("no page sets a mono string, and no stylesheet loads a mono face", () => {
+  /* ADR-0010: the strings a machine wrote are gone from the offer, and every
+   * word on the page is a person's. */
+  for (const file of everyPage) {
+    const classes = [...readExport(file).matchAll(/\bclass="([^"]*)"/g)].flatMap(([, value]) =>
+      value.split(/\s+/),
+    );
+    expect(classes).not.toContain("font-mono");
   }
+  expect(faces.filter((face) => /mono/i.test(face.family))).toEqual([]);
 });
 
 test("the browser chrome takes the paper colour the manifest states", () => {
@@ -140,8 +161,8 @@ test("the browser chrome takes the paper colour the manifest states", () => {
     expect(metaContents(readExport(file), "theme-color")).toEqual([manifest.theme_color]);
   }
   expect(manifest.background_color).toBe(manifest.theme_color);
-  /* The page colour, which globals.css states as --paper. */
-  expect(manifest.theme_color.toLowerCase()).toBe("#fbfbfc");
+  /* The page colour, which globals.css states as --paper: white. */
+  expect(manifest.theme_color.toLowerCase()).toBe("#ffffff");
 });
 
 /* A colour written straight into a class or a style, rather than read from a
@@ -175,12 +196,12 @@ for (const file of everyPage) {
      * focus. */
     const body = /<body\b[^>]*>[\s\S]*?(<a\b[^>]*>[\s\S]*?<\/a>)/.exec(document);
     expect(body?.[1]).toMatch(/href="#main"/);
-    expect(body?.[1]).toContain("Skip to content");
+    expect(body?.[1]).toContain(chrome[localeOf(file)].skip);
     expect(document).toMatch(/<main\b[^>]*\bid="main"/);
   });
 
   test(`${file} draws no illustration`, () => {
-    /* ADR-0007: the pages carry no drawn pictures. The one SVG a page may
+    /* ADR-0010: the pages carry no drawn pictures. The one SVG a page may
      * hold is an icon from lucide-react inside a link or a control. */
     const svgs = readExport(file).match(/<svg\b[^>]*>/g) ?? [];
     for (const tag of svgs) {

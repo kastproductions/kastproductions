@@ -10,7 +10,7 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { companyProfiles, contactEmail, founderProfiles } from "../src/app/content";
+import { companyProfiles, contactEmail, founderProfiles } from "../src/content";
 import {
   exportRoot,
   type GraphNode,

@@ -1,18 +1,20 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { brand, contactEmail, hero, homePage, location } from "./content";
+import { brand, contactEmail, home, homePage, location } from "@/content";
 
 export const dynamic = "force-static";
-export const alt = homePage.title;
+export const alt = homePage.lt.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/* The same sentence the home page leads with, so a link preview and the page a
- * reader lands on cannot say two different things. */
-const HEADLINE = hero.heading;
+/* The same sentence the Lithuanian home page leads with, so a link preview
+ * and the page a reader lands on cannot say two different things. One image
+ * serves both languages until each language gets its own (ticket 05 of
+ * `.scratch/finished-work-site`). */
+const HEADLINE = home.lt.hero.heading;
 const NAME = brand;
-const LINE = `Software factory on demand, ${location.city}, ${location.country}`;
+const LINE = `${location.city}, ${location.country.lt}`;
 
 /*
  * The page's own tokens, read from globals.css at build time. A preview that
@@ -45,9 +47,9 @@ const SIGNAL = token("signal-foreground");
 /*
  * Satori reads TTF only. Google Fonts serves a static, subset TTF when the
  * request comes from a non-browser client, so each face is fetched once at
- * build time with just the glyphs this image uses. The face and weights are
- * the page's own: Schibsted Grotesk 600 for the headline, 700 for the name,
- * and 500 for the line under them.
+ * build time with just the glyphs this image uses. The faces and weights are
+ * the page's own: Newsreader 500 for the headline, Schibsted Grotesk 700 for
+ * the name and 500 for the line under them.
  */
 async function loadFont(family: string, weight: number, text: string): Promise<ArrayBuffer> {
   const css = await fetch(
@@ -65,7 +67,7 @@ async function loadFont(family: string, weight: number, text: string): Promise<A
 }
 
 const [display, nameplate, label] = await Promise.all([
-  loadFont("Schibsted Grotesk", 600, HEADLINE),
+  loadFont("Newsreader", 500, HEADLINE),
   loadFont("Schibsted Grotesk", 700, NAME),
   loadFont("Schibsted Grotesk", 500, `${LINE}${contactEmail}`),
 ]);
@@ -92,11 +94,12 @@ export default function Image() {
         <div
           style={{
             display: "flex",
-            fontSize: 84,
-            fontWeight: 600,
-            lineHeight: 1.02,
-            letterSpacing: "-0.03em",
-            maxWidth: 900,
+            fontFamily: "Newsreader",
+            fontSize: 88,
+            fontWeight: 500,
+            lineHeight: 1.06,
+            letterSpacing: "-0.018em",
+            maxWidth: 960,
           }}
         >
           {HEADLINE}
@@ -120,7 +123,7 @@ export default function Image() {
     {
       ...size,
       fonts: [
-        { name: "Schibsted Grotesk", data: display, weight: 600, style: "normal" },
+        { name: "Newsreader", data: display, weight: 500, style: "normal" },
         { name: "Schibsted Grotesk", data: nameplate, weight: 700, style: "normal" },
         { name: "Schibsted Grotesk", data: label, weight: 500, style: "normal" },
       ],

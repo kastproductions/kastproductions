@@ -6,7 +6,7 @@
  * Every assertion reads the emitted export. Nothing here pins page copy.
  */
 import { expect, test } from "bun:test";
-import { brand } from "../src/app/content";
+import { brand } from "../src/content";
 import {
   fileFor,
   indexableRoutes,

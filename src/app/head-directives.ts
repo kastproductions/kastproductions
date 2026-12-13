@@ -3,7 +3,7 @@
  * the title and the description a search result prints, the canonical URL,
  * the picture a link unfurls with, and what we ask a crawler to do with the
  * page. None of it is a word a reader sees on the page, so none of it belongs
- * in `content.ts`, which holds the copy.
+ * in the content module (`src/content/`), which holds the copy.
  *
  * Every page builds its `metadata` with `pageMetadata`, and states nothing
  * beside it. Next.js merges metadata shallowly, so a page that declares an
@@ -14,7 +14,14 @@
  * else.
  */
 import type { Metadata } from "next";
-import { brand, homePage, language, type PageRecord } from "./content";
+import {
+  brand,
+  defaultLocale,
+  homeOf,
+  openGraphLocale,
+  type PageRecord,
+  pageUrl,
+} from "@/content";
 
 /*
  * The unfurl image, named by the route that renders it.
@@ -31,7 +38,7 @@ import { brand, homePage, language, type PageRecord } from "./content";
  * card read out hears which page the link goes to.
  */
 const openGraphImage = {
-  url: "/opengraph-image?v=5",
+  url: "/opengraph-image?v=6",
   width: 1200,
   height: 630,
   type: "image/png",
@@ -52,19 +59,36 @@ const indexedRobots = {
 
 /*
  * The title a page states, which is the page's own title with the brand after
- * it, the way a search result reads. The home page states its title whole,
- * brand and all, because it is the site's title as well.
+ * it, the way a search result reads. A home page states its title whole,
+ * brand and all, because it is the site's title in that language as well.
  */
 function headTitle(page: PageRecord): string {
-  return page.path === homePage.path ? page.title : `${page.title} | ${brand}`;
+  return page.path === homeOf(page.locale).path ? page.title : `${page.title} | ${brand}`;
+}
+
+/*
+ * The page in each language, as `hreflang` alternates: the page itself, its
+ * twin, and `x-default`, which names the Lithuanian page for a searcher
+ * whose language is neither (ADR-0009). Each twin states the same three, so
+ * the pair names each other both ways, which is the only way a search engine
+ * pairs them.
+ */
+function languages(page: PageRecord): Record<string, string> {
+  const own = pageUrl(page.path);
+  const twin = pageUrl(page.twin);
+  return {
+    [page.locale]: own,
+    [page.locale === "lt" ? "en" : "lt"]: twin,
+    "x-default": page.locale === defaultLocale ? own : twin,
+  };
 }
 
 /*
  * Everything one page tells a machine, from its record. A page assigns this
  * to its `metadata` and writes nothing else: the title, the description, the
- * canonical URL, the indexing directive and every unfurl field follow the
- * record, so a page cannot state one title to a search engine and another to
- * a scraper.
+ * canonical URL, the language alternates, the indexing directive and every
+ * unfurl field follow the record, so a page cannot state one title to a
+ * search engine and another to a scraper.
  *
  * The title is absolute rather than a template the layout fills in, because
  * the home page's title already names the brand and a template would name it
@@ -75,15 +99,15 @@ export function pageMetadata(page: PageRecord): Metadata {
   return {
     title: { absolute: title },
     description: page.description,
-    alternates: { canonical: page.path },
+    alternates: { canonical: page.path, languages: languages(page) },
     robots: indexedRobots,
     openGraph: {
       images: [{ ...openGraphImage, alt: title }],
       type: "website",
       url: page.path,
       siteName: brand,
-      /* Open Graph spells a locale with an underscore: en_GB, not en-GB. */
-      locale: language.replace("-", "_"),
+      locale: openGraphLocale[page.locale],
+      alternateLocale: openGraphLocale[page.locale === "lt" ? "en" : "lt"],
       title,
       description: page.description,
     },

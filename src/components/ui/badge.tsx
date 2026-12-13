@@ -25,7 +25,7 @@ const badgeVariants = cva(
       size: {
         default: "",
         /* A name in a list a reader can check, set at reading size. */
-        lg: "h-auto rounded-md px-3 py-1.5 font-heading text-small",
+        lg: "h-auto rounded-md px-3 py-1.5 text-small",
       },
     },
     defaultVariants: {

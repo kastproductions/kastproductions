@@ -1,7 +1,7 @@
 import { ArrowUpRightIcon } from "lucide-react";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
-import { briefCta, callCta, callHref, contactEmail } from "@/app/content";
+import { contactEmail, type Locale, localized, trial, trialHref } from "@/content";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -11,8 +11,8 @@ import { cn } from "@/lib/utils";
  * unit: the heading column and the body column, under one rule that runs the
  * width of the content.
  * Type that recurs across pages (the hero heading, a lede, a note, a pull
- * link, a row of label and body) is a component here rather than a string of
- * utilities copied into twelve files.
+ * link, a row of label and body, the trial action) is a component here
+ * rather than a string of utilities copied into every page file.
  */
 
 type Tone = "paper" | "panel" | "ink";
@@ -95,7 +95,7 @@ export function UnitHead({
       )}
     >
       <h2
-        className="font-heading text-headline font-semibold text-balance"
+        className="font-heading text-headline font-medium text-balance"
         id={titleId}
       >
         {title}
@@ -119,7 +119,7 @@ export function HeadNote({ className, ...props }: ComponentProps<"p">) {
 }
 
 /* The body column. A paragraph set straight in it reads as body copy, a
- * `Note` included, and its links are the signature blue. */
+ * `Note` included, and its links are the olive. */
 export function UnitBody({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
@@ -150,30 +150,28 @@ export function HeroCopy({ className, ...props }: ComponentProps<"div">) {
   return <div className={cn("flex flex-col gap-6", className)} {...props} />;
 }
 
-/* The first screen of a page with words only: the hero column, left aligned
- * at reading width. */
+/* The first screen of a page: the hero column. A page with words only sets
+ * it left aligned at reading width; the home page sets it `centered`, with
+ * the heading, the lede and the action on one axis (ADR-0010). */
 export function HeroFrame({
+  centered = false,
   className,
   children,
 }: {
+  centered?: boolean;
   className?: string;
   children: ReactNode;
 }) {
   return (
     <div className={cn("wrap", className)}>
-      <HeroCopy className="max-w-[52rem]">{children}</HeroCopy>
-    </div>
-  );
-}
-
-/* The first screen of a page with an example beside its words: the hero
- * column, and the example in the wider column from lg up. Below lg the
- * example goes under the words. */
-export function HeroSplit({ aside, children }: { aside: ReactNode; children: ReactNode }) {
-  return (
-    <div className="wrap grid grid-cols-1 items-center gap-(--split) lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-      <HeroCopy>{children}</HeroCopy>
-      {aside}
+      <HeroCopy
+        className={cn(
+          "max-w-[52rem]",
+          centered && "mx-auto items-center text-center *:mx-auto",
+        )}
+      >
+        {children}
+      </HeroCopy>
     </div>
   );
 }
@@ -182,7 +180,7 @@ export function HeroTitle({ className, ...props }: ComponentProps<"h1">) {
   return (
     <h1
       className={cn(
-        "max-w-[18ch] font-heading text-display font-semibold text-balance",
+        "max-w-[20ch] font-heading text-display font-medium text-balance",
         className,
       )}
       {...props}
@@ -207,23 +205,12 @@ export function Lede({
   );
 }
 
-/* The blue rule and the wash a gate carries everywhere (DESIGN.md, the
- * Signature Rule): a `Note` with `gate`, the stop point on a product or job
- * page, and the merge line of an example run. */
-export const gateClass = "border-l-2 border-signal bg-signal-tint";
-
-/* A side remark under a block. `gate` marks the sentence that says where a
- * person has to sign, with the blue rule a gate carries everywhere. */
-export function Note({
-  gate = false,
-  className,
-  ...props
-}: ComponentProps<"p"> & { gate?: boolean }) {
+/* A side remark under a block. */
+export function Note({ className, ...props }: ComponentProps<"p">) {
   return (
     <p
       className={cn(
         "mt-5 max-w-(--measure) text-note leading-relaxed text-muted-foreground",
-        gate && cn(gateClass, "rounded-r-md py-3 pr-4 pl-4 text-foreground"),
         className,
       )}
       {...props}
@@ -244,37 +231,76 @@ export function Actions({ className, ...props }: ComponentProps<"div">) {
   );
 }
 
-/* The calls to action under a hero heading: the one action a reader can
- * take, filled in the signature blue and named by what comes back, the call
- * beside it in outline, and under both the mailbox in plain text and the
- * reply time. Both buttons are mailto links, which do nothing for a reader
- * whose browser has no mail client, so the address is printed where that
- * reader can copy it. `href` carries the page's own mail subject, so a click
- * counts under the door a reader came through, the address's included. */
-export function HeroActions({ href, cta = briefCta }: { href: string; cta?: ReactNode }) {
+const trialWords = localized({
+  lt: { or: "Arba rašykite tiesiai" },
+  en: { or: "Or write straight to" },
+});
+
+/*
+ * The one action a reader can take, wherever a page offers it: the trial
+ * button, filled in the olive, the promise that makes it safe to press, and
+ * the mailbox in plain text for a reader whose browser has no mail client.
+ * `subject` names the page's work, so a click is counted under it and the
+ * founder's first line says what the reader wants; a page with no work
+ * leaves it out and the mail is titled as the trial.
+ */
+export function TrialAction({
+  locale,
+  subject,
+  className,
+}: {
+  locale: Locale;
+  subject?: string;
+  className?: string;
+}) {
+  const href = trialHref(locale, subject);
   return (
-    <>
-      <Actions>
-        <a className={buttonVariants()} href={href}>
-          {cta}
+    <div className={cn("flex flex-col gap-4", className)}>
+      <Actions className="mt-0">
+        <a className={buttonVariants({ size: "lg" })} href={href}>
+          {trial[locale].cta}
           <ArrowUpRightIcon data-icon="inline-end" />
         </a>
-        <a className={buttonVariants({ variant: "outline" })} href={callHref}>
-          {callCta}
-        </a>
       </Actions>
-      <p className="meta text-faint [&_a]:text-foreground">
-        Or write to <a href={href}>{contactEmail}</a>. We reply within one
-        working day.
+      <p className="max-w-[46ch] text-note leading-relaxed text-muted-foreground">
+        {trial[locale].promise}
       </p>
-    </>
+      <p className="meta font-normal text-faint [&_a]:text-foreground">
+        {trialWords[locale].or} <a href={href}>{contactEmail}</a>
+      </p>
+    </div>
+  );
+}
+
+/* The band a page closes on: a heading, a line, and the trial action, set
+ * on the panel tone so the page ends on the one thing to do. */
+export function TrialBand({
+  locale,
+  heading,
+  subject,
+  children,
+}: {
+  locale: Locale;
+  heading: ReactNode;
+  subject?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <Band aria-labelledby="trial-title" id="trial" tone="panel">
+      <Unit className="border-t-0 pt-0 lg:pt-0">
+        <UnitHead title={heading} titleId="trial-title">
+          {children ? <HeadNote>{children}</HeadNote> : null}
+        </UnitHead>
+        <TrialAction locale={locale} subject={subject} />
+      </Unit>
+    </Band>
   );
 }
 
 const pullClass =
-  "font-heading text-note font-semibold text-signal-foreground underline decoration-signal/35 decoration-1 underline-offset-[0.3em] transition-[text-decoration-color] hover:decoration-signal";
+  "text-note font-semibold text-signal-foreground underline decoration-signal/35 decoration-1 underline-offset-[0.3em] transition-[text-decoration-color] hover:decoration-signal";
 
-/* A link onward, in the signature blue. A page on this site goes through
+/* A link onward, in the olive. A page on this site goes through
  * next/link; a mailbox or another site is a plain anchor. */
 export function PullLink({
   href,
@@ -289,14 +315,8 @@ export function PullLink({
   );
 }
 
-/* A pull that is not itself a link, inside a card that is one. */
-export function PullLabel({ className, ...props }: ComponentProps<"span">) {
-  return <span className={cn(pullClass, className)} {...props} />;
-}
-
 const rowsClass = "flex flex-col divide-y divide-hairline";
-const rowLabelClass =
-  "font-heading text-body font-semibold text-foreground";
+const rowLabelClass = "text-body font-semibold text-foreground";
 const rowTextClass =
   "max-w-(--measure) text-body leading-relaxed text-prose [&_a]:text-signal-foreground";
 
@@ -353,16 +373,6 @@ export function RowText({ className, ...props }: ComponentProps<"p">) {
   return (
     <p
       className={cn(rowTextClass, className)}
-      {...props}
-    />
-  );
-}
-
-/* The machine string under a row: the systems a job touches. */
-export function RowNote({ className, ...props }: ComponentProps<"span">) {
-  return (
-    <span
-      className={cn("font-mono text-caption text-faint", className)}
       {...props}
     />
   );

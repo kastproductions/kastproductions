@@ -1,20 +1,18 @@
 /*
- * KastProductions theme: Signed off (ADR-0007).
+ * KastProductions theme: Checked (ADR-0010).
  *
- * A cool white page, blue-black ink, and one fountain-pen blue. The blue is
- * the colour of a signature, so it marks the places a person acts: the one
- * action a reader can take in a view, a link that leads on, and the gate a
- * standing agent stops at. A rule, a number or a table cell is never blue.
- * Green marks a check that passed. The ink band is the one dark surface: a
- * band or a card set on it turns the same variables over through the
- * `inverse` utility, so a component never states a colour for one
- * background. There is one theme, and a system that asks for dark mode gets
- * the same page.
+ * A white page, near-black ink, and one muted olive. The olive is the colour
+ * of a result someone checked, so it marks the places a person acts and the
+ * mark that says a result was checked: the primary button, a link that leads
+ * on, the check mark, and the label on an example. A rule, a number or a
+ * table cell is never olive. There is one theme, and a system that asks for
+ * dark mode gets the same page.
  *
- * Schibsted Grotesk sets every word a person wrote, headings and body alike.
- * IBM Plex Mono sets only the strings a machine wrote: a handle, a channel, a
- * branch, a timestamp. The fonts load through next/font in layout.tsx, which
- * sets the two --font-* variables on <html>.
+ * Newsreader, a transitional serif, sets the headings in sentence case.
+ * Schibsted Grotesk sets everything else: body copy, labels and controls.
+ * There are no mono strings. Both load through next/font in the layouts,
+ * with Latin Extended for the Lithuanian letters, and set the two --font-*
+ * variables on <html>.
  *
  * Every style is a Tailwind utility in the component that draws it, and every
  * control is a shadcn/ui component in src/components/ui. This file holds only
@@ -28,8 +26,7 @@
 
 @theme inline {
   --font-sans: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
-  --font-heading: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-heading: var(--font-newsreader), Georgia, "Times New Roman", serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -51,11 +48,11 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* The site's own tokens. Signal is the signature blue, signal-foreground
-   * the colour to set type in where the blue marks an action, signal-tint the
-   * wash behind a gate. Prose is the colour of body copy, faint the colour of
-   * a label, hairline the soft rule between rows, line the firmer rule under
-   * a section. Pass is the green of a check that passed. */
+  /* The site's own tokens. Signal is the olive, signal-foreground the
+   * colour to set type in where the olive marks an action or a check,
+   * signal-tint the wash behind a checked result or an example label. Prose
+   * is the colour of body copy, faint the colour of a label, hairline the
+   * soft rule between rows, line the firmer rule under a section. */
   --color-signal: var(--signal);
   --color-signal-foreground: var(--signal-foreground);
   --color-signal-tint: var(--signal-tint);
@@ -63,9 +60,6 @@
   --color-faint: var(--faint);
   --color-hairline: var(--hairline);
   --color-line: var(--line);
-  --color-pass: var(--pass);
-  --color-pass-tint: var(--pass-tint);
-  --color-halt-tint: var(--halt-tint);
 
   /* Radius follows hierarchy: a badge is the tightest, a control a little
    * rounder, a card the roundest thing on the page. */
@@ -77,46 +71,43 @@
   --radius-3xl: calc(var(--radius) * 3);
   --radius-4xl: calc(var(--radius) * 4);
 
-  /* The one entrance a page may carry: see the motion rule in README.md.
-   * An element staggers its rise through --rise-delay (and may slow it
-   * through --rise-duration); the signature line waits for --sign-delay.
-   * They are inline so each var() resolves on the element that animates. */
+  /* The one entrance a page may carry, on load: the hero's hand-back panel
+   * rises part by part. An element staggers its rise through --rise-delay
+   * (and may slow it through --rise-duration). They are inline so each
+   * var() resolves on the element that animates. */
   --animate-rise: rise var(--rise-duration, 0.6s) var(--ease-settle) var(--rise-delay, 0s) both;
-  --animate-sign: sign 0.9s var(--ease-settle) var(--sign-delay, 600ms) both;
 }
 
 @theme {
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* The lift of an example: the console, the run record and the example
-   * run. They are the things the agent makes, so they sit a little above the
-   * page. A card a reader compares (a plan) stays flat. */
-  --shadow-sheet: 0 1px 2px rgb(23 32 51 / 0.04), 0 12px 32px -12px rgb(23 32 51 / 0.14);
+  /* The lift of an example document: what a client sends and what comes
+   * back. They are the work itself, so they sit a little above the page.
+   * Everything else is flat. */
+  --shadow-sheet: 0 1px 2px rgb(28 29 26 / 0.04), 0 12px 32px -12px rgb(28 29 26 / 0.14);
 
-  /* The type ramp, as DESIGN.md lists it, on a classical scale from a 17px
-   * body. A size not on it is drift: pick the nearest step. Display is the
-   * h1, headline a section's h2, lede the paragraph under the h1, quote a
-   * pulled quote. Title is a card's name or a question, body is reading
-   * text, note a side remark, small a figure in a form or a list, caption a
-   * machine string, label and label-sm a short tag. Figure is a price.
-   * src/lib/utils.ts names every step for `cn`, so a size and a colour on one
-   * element both survive a merge. */
-  --text-display: clamp(2.5rem, 1.7rem + 2.5vw, 3.875rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.03em;
-  --text-headline: clamp(1.6rem, 1.25rem + 1.1vw, 2.25rem);
-  --text-headline--line-height: 1.1;
-  --text-headline--letter-spacing: -0.02em;
-  --text-figure: 2rem;
-  --text-figure--letter-spacing: -0.02em;
+  /* The type ramp, on a classical scale from a 17px body. A size not on it
+   * is drift: pick the nearest step. Display is the h1 and headline a
+   * section's h2, both in the serif; lede is the paragraph under the h1,
+   * quote a pulled quote. Title is a card's name or a question, body is
+   * reading text, note a side remark, small the header's links and the
+   * words inside an example, label and label-sm a short tag. Every step but
+   * display, headline and quote is set in the sans. src/lib/utils.ts names
+   * every step for `cn`, so a size and a colour on one element both survive
+   * a merge. */
+  --text-display: clamp(2.5rem, 1.55rem + 3vw, 4.25rem);
+  --text-display--line-height: 1.06;
+  --text-display--letter-spacing: -0.018em;
+  --text-headline: clamp(1.75rem, 1.35rem + 1.25vw, 2.5rem);
+  --text-headline--line-height: 1.12;
+  --text-headline--letter-spacing: -0.012em;
   --text-quote: clamp(1.3rem, 1.1rem + 0.7vw, 1.65rem);
-  --text-quote--letter-spacing: -0.01em;
+  --text-quote--letter-spacing: -0.005em;
   --text-lede: clamp(1.15rem, 1.05rem + 0.35vw, 1.3125rem);
   --text-title: 1.125rem;
   --text-body: 1.0625rem;
   --text-note: 0.9375rem;
   --text-small: 0.875rem;
-  --text-caption: 0.8125rem;
   --text-label: 0.8125rem;
   --text-label--line-height: 1.35;
   --text-label-sm: 0.75rem;
@@ -139,20 +130,11 @@
       transform: none;
     }
   }
-  /* The signature line of the gate, drawn left to right. */
-  @keyframes sign {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
 }
 
 :root {
-  --paper: #fbfbfc;
-  --ink: #172033;
+  --paper: #ffffff;
+  --ink: #1c1d1a;
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -160,69 +142,66 @@
   --card-foreground: var(--ink);
   --popover: #ffffff;
   --popover-foreground: var(--ink);
-  --primary: #2443b8;
+  --primary: #55600f;
   --primary-foreground: #ffffff;
-  --primary-hover: #1b3394;
-  --secondary: #f0f2f6;
+  --primary-hover: #444d0a;
+  --secondary: #f6f6f2;
   --secondary-foreground: var(--ink);
-  --muted: #f0f2f6;
-  --muted-foreground: #4e5869;
-  --accent: #e8ecf3;
+  --muted: #f6f6f2;
+  --muted-foreground: #565850;
+  --accent: #eeefe8;
   --accent-foreground: var(--ink);
   --destructive: #b42318;
-  --border: #d6dbe4;
-  --input: #7c8697;
-  --ring: #2443b8;
-  --radius: 0.375rem;
+  --border: #dfe0d8;
+  --input: #84867c;
+  --ring: #55600f;
+  --radius: 0.5rem;
 
-  --signal: #2443b8;
-  --signal-foreground: #2443b8;
-  --signal-tint: rgb(36 67 184 / 0.06);
-  --prose: #3e4757;
-  --faint: #5b6475;
-  --hairline: #e4e8ee;
-  --line: #c9d0db;
-  --pass: #1f7a4d;
-  --pass-tint: rgb(31 122 77 / 0.09);
-  --halt-tint: rgb(180 35 24 / 0.08);
+  --signal: #55600f;
+  --signal-foreground: #55600f;
+  --signal-tint: rgb(85 96 15 / 0.07);
+  --prose: #3b3d37;
+  --faint: #5f6158;
+  --hairline: #ebebe5;
+  --line: #d3d4cb;
 
   --measure: 66ch;
   --gutter: clamp(1.25rem, 4vw, 3rem);
-  --band: clamp(3rem, 5.5vw, 5rem);
+  --band: clamp(3rem, 6vw, 5rem);
   --head-col: 19rem;
   --split: clamp(2rem, 5vw, 5rem);
 }
 
 /*
- * The ink band: the closing call to action, the footer, and the plan a price
- * list leads with. On it the action turns white with ink type, and links
- * take a light blue that reads on the dark.
+ * The ink surface, for a band that has to stand apart from the page. On it
+ * the primary button turns white with ink type, and the olive lightens to
+ * read on the dark. A component never states a colour for one background.
  */
 @utility inverse {
   --background: var(--ink);
-  --foreground: #f4f6fa;
-  --card: #1f2a40;
-  --card-foreground: #f4f6fa;
+  --foreground: #f5f5f1;
+  --card: #292a26;
+  --card-foreground: #f5f5f1;
   --popover: var(--ink);
-  --popover-foreground: #f4f6fa;
+  --popover-foreground: #f5f5f1;
   --primary: #ffffff;
   --primary-foreground: var(--ink);
-  --primary-hover: #dfe5f4;
-  --secondary: #1f2a40;
-  --secondary-foreground: #f4f6fa;
-  --muted: #1f2a40;
-  --muted-foreground: #b4bccb;
-  --accent: #26324b;
-  --accent-foreground: #f4f6fa;
+  --primary-hover: #e9eadf;
+  --secondary: #292a26;
+  --secondary-foreground: #f5f5f1;
+  --muted: #292a26;
+  --muted-foreground: #bfc0b6;
+  --accent: #33342f;
+  --accent-foreground: #f5f5f1;
   --border: rgb(255 255 255 / 0.16);
   --input: rgb(255 255 255 / 0.4);
-  --ring: #a9bbff;
+  --ring: #c8d47e;
 
-  --signal: #a9bbff;
-  --signal-foreground: #a9bbff;
-  --signal-tint: rgb(169 187 255 / 0.1);
-  --prose: #d3d9e4;
-  --faint: #a3adbf;
+  --signal: #c8d47e;
+  --signal-foreground: #c8d47e;
+  --signal-tint: rgb(200 212 126 / 0.1);
+  --prose: #dcddd4;
+  --faint: #acada3;
   --hairline: rgb(255 255 255 / 0.12);
   --line: rgb(255 255 255 / 0.2);
 
@@ -235,8 +214,8 @@
   margin-inline: auto;
 }
 
-/* A short tag in the text face: a price unit, a footer column's name, the
- * reply time under a button. It is sentence case and stays quiet. */
+/* A short tag in the text face: a footer column's name, the line under a
+ * button. It is sentence case and stays quiet. */
 @utility meta {
   font-size: var(--text-label);
   font-weight: 500;
@@ -262,10 +241,17 @@
   p {
     text-wrap: pretty;
   }
+  /* The footer sits at the foot of the viewport on a short page: the main
+   * element takes whatever height the header and the footer leave. */
   body {
+    display: flex;
+    flex-direction: column;
     min-height: 100dvh;
     overflow-x: clip;
     background: var(--background);
+  }
+  main {
+    flex: 1 0 auto;
   }
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -276,8 +262,8 @@
     background: var(--signal);
     color: var(--primary-foreground);
   }
-  /* A focus ring in the signature blue, clear of the edge it rings, on every
-   * surface: the inverse utility sets the ring to a light blue. */
+  /* A focus ring in the olive, clear of the edge it rings, on every
+   * surface: the inverse utility sets the ring to a light olive. */
   :focus-visible {
     outline: 3px solid var(--ring);
     outline-offset: 4px;
@@ -306,14 +292,14 @@
   strong {
     font-weight: 600;
   }
+  /* A heading in the serif carries its emphasis in its size, at a book
+   * weight; an h3 is a label in the sans and takes the semibold. */
   h1,
-  h2,
+  h2 {
+    font-weight: 500;
+  }
   h3 {
     font-weight: 600;
-  }
-  code {
-    font-family: var(--font-mono);
-    font-size: 0.86em;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {

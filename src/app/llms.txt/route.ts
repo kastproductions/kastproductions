@@ -4,8 +4,8 @@
  * saying what the site is, then one Markdown link per page with the sentence
  * that page states about itself.
  *
- * Every line below the heading comes from the page records, which is the same
- * list the sitemap walks and the same list carrying the metadata that asks a
+ * Every line below the heading comes from the page records, in both
+ * languages, which is the same list the sitemap walks and the same list carrying the metadata that asks a
  * crawler to index a page. A page added to `indexablePages` is therefore
  * listed here in that one edit, and a page we do not ask anyone to index is
  * absent from both files without a second rule saying so.
@@ -18,26 +18,36 @@
  * `vercel.json` needs no header for it, while `/opengraph-image`, which the
  * framework writes with no extension at all, does.
  */
-import { brand, homePage, indexablePages, pageUrl } from "../content";
+import { brand, homePage, indexablePages, type Locale, pageUrl } from "@/content";
 
 export const dynamic = "force-static";
 
-export function GET(): Response {
-  const listing = indexablePages.map(
-    (page) => `- [${page.title}](${pageUrl(page.path)}): ${page.description}`,
-  );
+/* The heading over each language's pages. */
+const sectionTitle: Record<Locale, string> = {
+  lt: "Puslapiai lietuviškai",
+  en: "Pages in English",
+};
 
-  /* The home page's description is the site's own sentence, so the summary is
-   * read off that record rather than written a second time here. */
+export function GET(): Response {
+  const listing = (locale: Locale) =>
+    indexablePages
+      .filter((page) => page.locale === locale)
+      .map((page) => `- [${page.title}](${pageUrl(page.path)}): ${page.description}`);
+
+  /* The English home page's description is the site's own sentence for a
+   * reader of this file, so the summary is read off that record rather than
+   * written a second time here. */
   const body = [
     `# ${brand}`,
     "",
-    `> ${homePage.description}`,
+    `> ${homePage.en.description}`,
     "",
-    "## Pages",
-    "",
-    ...listing,
-    "",
+    ...(["lt", "en"] as const).flatMap((locale) => [
+      `## ${sectionTitle[locale]}`,
+      "",
+      ...listing(locale),
+      "",
+    ]),
   ].join("\n");
 
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
