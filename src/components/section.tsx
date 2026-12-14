@@ -241,8 +241,9 @@ export function PullLink({
 
 /* The foot of a document as a form: who prepares, who checks, who signs,
  * each over a ruled signature line with the name under it and one or two
- * sentences after. The checker's line and name (`checker`) are in ballpoint, the
- * agent's and the signatory's in print. Three columns from md. */
+ * sentences after. The checker's line and name (`checker`) are in
+ * ballpoint, the agent's and the signatory's in print. Three columns from
+ * md. */
 export function Signatures({
   entries,
   className,

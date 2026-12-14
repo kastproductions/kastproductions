@@ -11,7 +11,8 @@
  * What a page quotes is not its own voice, so two things are left out of
  * the reading: a blockquote (the references, quoted as written) and an
  * example (`data-example`, whose made-up customers write "Kur mano siunta?").
- * The rest of the page's main, its title and its description are read. The
+ * The rest of the page's main, its header and footer, its title and its
+ * description are read. The
  * words are written here, not read from the source, so a sentence that
  * slips back into the first person singular fails.
  *
@@ -34,15 +35,19 @@ const onePerson = {
 };
 
 /* The words a reader reads as the page's own: the main without its quotes
- * and examples, and the title and description in the head. */
+ * and examples, the header and the footer, and the title and description
+ * in the head. */
 function ownWords(file: string): string {
+  const document = readExport(file);
+  const chrome = ["header", "footer"].map(
+    (tag) => new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`).exec(document)?.[1] ?? "",
+  );
   const main = mainOf(file)
     .replace(/<blockquote\b[\s\S]*?<\/blockquote>/g, " ")
-    .replace(/<figure\b[^>]*\sdata-example\b[\s\S]*?<\/figure>/g, " ")
-    .replace(/<[^>]+>/g, " ");
-  const document = readExport(file);
+    .replace(/<figure\b[^>]*\sdata-example\b[\s\S]*?<\/figure>/g, " ");
   const head = [...documentTitles(document), ...metaContents(document, "description")];
-  return decodeEntities([...head, main].join(" ")).replace(/\s+/g, " ");
+  const text = [...chrome, main].join(" ").replace(/<[^>]+>/g, " ");
+  return decodeEntities([...head, text].join(" ")).replace(/\s+/g, " ");
 }
 
 for (const file of everyPage) {
