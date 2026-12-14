@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils";
 
 /*
  * The parts a document artefact is set from (ADR-0011): every example the
- * site shows is a real-looking paper (an invoice, a ledger entry, a payslip,
- * a file note), set on `sheet` with hairlines between its rows and its
+ * site shows is a real-looking paper (a work log, an order confirmation, an
+ * invoice and its ledger entry, a file note), set on `sheet` with hairlines between its rows and its
  * figures in tabular numerals (`Figure`), and marked by the checker's red
  * pen.
  *

@@ -2,7 +2,7 @@ import { WorkPage } from "@/components/pages/work-page";
 import { workPageAt } from "@/content";
 import { pageMetadata } from "../../../head-directives";
 
-const entry = workPageAt("/en/order-administration");
+const entry = workPageAt("/en/customer-requests");
 
 export const metadata = pageMetadata(entry.record.en);
 

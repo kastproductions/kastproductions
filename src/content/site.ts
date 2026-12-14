@@ -175,7 +175,7 @@ export const trial = localized({
     subject: "Nemokamas bandymas",
     prompts: [
       "Koks darbas",
-      "Kiek maždaug dokumentų per mėnesį",
+      "Kiek maždaug dokumentų ar užklausų per mėnesį",
       "Kokią sistemą naudojate dabar",
     ],
     /* The promise beside the button, as the spec fixes it. */
@@ -188,7 +188,7 @@ export const trial = localized({
     subject: "Free trial",
     prompts: [
       "Which work",
-      "Roughly how many documents a month",
+      "Roughly how many documents or requests a month",
       "Which system you use today",
     ],
     promise:

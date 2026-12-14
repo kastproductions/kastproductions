@@ -15,15 +15,15 @@ export const aboutPage = twinPages({
     path: "/apie",
     title: `${founder}, įkūrėjas`,
     name: "Apie",
-    description: `${founder} tikrina kiekvieną rezultatą ir už jį atsako. Kodėl finansų darbus atlieka programuotojas ir kam jis anksčiau kūrė programinę įrangą.`,
-    date: "2026-12-13",
+    description: `${founder} tikrina kiekvieną rezultatą ir už jį atsako. Kodėl šį darbą atlieka programuotojas ir kam jis anksčiau kūrė programinę įrangą.`,
+    date: "2026-12-14",
   },
   en: {
     path: "/en/about",
     title: `${founder}, founder`,
     name: "About",
-    description: `${founder} checks every result and answers for it: why a software engineer does finance work, and the companies he built software for before.`,
-    date: "2026-12-13",
+    description: `${founder} checks every result and answers for it: why a software engineer does this work, and the companies he built software for before.`,
+    date: "2026-12-14",
   },
 });
 
@@ -34,14 +34,14 @@ export const contactPage = twinPages({
     title: "Kontaktai",
     name: "Kontaktai",
     description: `Pradėkite nemokamą bandymą arba tiesiog parašykite. Kam rašote, kur mus rasti ir kas vyksta, kai parašote.`,
-    date: "2026-12-13",
+    date: "2026-12-14",
   },
   en: {
     path: "/en/contact",
     title: "Contact",
     name: "Contact",
     description: `Start the free trial or write to ${brand} in ${location.city}: who you are writing to, and what happens once you write.`,
-    date: "2026-12-13",
+    date: "2026-12-14",
   },
 });
 
@@ -65,7 +65,7 @@ export const privacyPage = twinPages({
     name: "Privatumas",
     description:
       "Kaip tvarkomi jūsų dokumentai (ES serveriai, Claude per AWS Bedrock ES, modeliai jais nemokomi, baigus darbą ištrinami) ir kokius duomenis renka ši svetainė.",
-    date: "2026-12-13",
+    date: "2026-12-14",
   },
   en: {
     path: "/en/privacy",
@@ -73,7 +73,7 @@ export const privacyPage = twinPages({
     name: "Privacy",
     description:
       "How your documents are processed (EU servers, Claude through AWS Bedrock EU, no training on them, deleted when the work ends) and what this site collects.",
-    date: "2026-12-13",
+    date: "2026-12-14",
   },
 });
 
@@ -89,14 +89,14 @@ export const termsPage = twinPages({
     title: "Paslaugų teikimo sąlygos",
     name: "Sąlygos",
     description: `${brand} paslaugų teikimo sąlygos: nemokamas bandymas, fiksuota mėnesio kaina, kas tikrina ir kas pasirašo, atsakomybė, konfidencialumas ir nutraukimas.`,
-    date: "2026-12-13",
+    date: "2026-12-14",
   },
   en: {
     path: "/en/terms",
     title: "Terms of service",
     name: "Terms",
     description: `Terms of service for ${brand}: the free trial, the fixed monthly fee, who checks and who signs, liability, confidentiality, and ending the work.`,
-    date: "2026-12-13",
+    date: "2026-12-14",
   },
 });
 

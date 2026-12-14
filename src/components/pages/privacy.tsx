@@ -60,9 +60,9 @@ const copy = localized<LegalCopy>({
         title: "Dokumentai, kuriuos atsiunčiate",
         body: [
           <>
-            Bandymui ir kas mėnesį atliekamam darbui atsiunčiate dokumentus: sąskaitas
-            faktūras, banko išrašus, darbo laiko žiniaraščius, užsakymus ar kitus dokumentus,
-            kurių reikia darbui. Juose dažnai būna jūsų darbuotojų, klientų ar tiekėjų asmens
+            Bandymui ir kas mėnesį atliekamam darbui atsiunčiate dokumentus ir laiškus:
+            užsakymus, klientų užklausas, sąskaitas faktūras, darbo laiko žiniaraščius ar
+            kitus dokumentus, kurių reikia darbui. Juose dažnai būna jūsų darbuotojų, klientų ar tiekėjų asmens
             duomenų.
           </>,
           <>
@@ -241,8 +241,8 @@ const copy = localized<LegalCopy>({
         title: "The documents you send",
         body: [
           <>
-            For the trial and the monthly work you send us documents: invoices, bank
-            statements, timesheets, orders, or whatever else the work takes. They often hold
+            For the trial and the monthly work you send us documents and emails: orders,
+            customer requests, invoices, timesheets, or whatever else the work takes. They often hold
             personal data about your staff, customers or suppliers.
           </>,
           <>

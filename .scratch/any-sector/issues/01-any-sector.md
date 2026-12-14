@@ -4,10 +4,10 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The home hero names no accounting-specific term; the artefact is a cross-function work log
-- [ ] Six function pages built in both languages with their own example documents; old work paths redirect to them
-- [ ] No page claims a sector as a client
-- [ ] Lithuanian natural and correct; English British; humanizer applied to new copy
-- [ ] `bun run lint` and `bun run test` pass; screenshots checked
+- [x] The home hero names no accounting-specific term; the artefact is a cross-function work log
+- [x] Six function pages built in both languages with their own example documents; old work paths redirect to them
+- [x] No page claims a sector as a client
+- [x] Lithuanian natural and correct; English British; humanizer applied to new copy
+- [x] `bun run lint` and `bun run test` pass; screenshots checked

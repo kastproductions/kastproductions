@@ -95,10 +95,10 @@ const copy = localized<LegalCopy>({
         title: "Ką pasirašote jūs",
         body: [
           <>
-            Jei įstatymas ar jūsų vidaus taisyklės reikalauja žmogaus parašo, pasirašo jūsų
-            atsakingas asmuo: deklaraciją pasirašo jūsų mokesčių specialistas, KYC sprendimą
-            priima jūsų atitikties pareigūnas. Mes darbą parengiame ir patikriname, o
-            pasirašote jūs.
+            Jei įstatymas ar jūsų vidaus taisyklės reikalauja žmogaus parašo ar sprendimo,
+            pasirašo ar sprendžia jūsų atsakingas asmuo: pavyzdžiui, darbo sutartį pasirašo jūsų vadovas, o
+            KYC sprendimą priima jūsų atitikties pareigūnas. Mes darbą parengiame ir
+            patikriname, o pasirašote jūs.
           </>,
         ],
       },
@@ -239,9 +239,10 @@ const copy = localized<LegalCopy>({
         title: "What you still sign",
         body: [
           <>
-            Where the law or your own rules require a person&rsquo;s signature, your own
-            signatory signs: your tax specialist signs the return, and your compliance officer
-            makes the KYC decision. We prepare the work and check it.
+            Where the law or your own rules require a person&rsquo;s signature or decision,
+            your own signatory gives it: your director signs an employment contract, for
+            example, and your compliance officer makes the KYC decision. We prepare the work
+            and check it.
           </>,
         ],
       },

@@ -38,7 +38,7 @@ import {
 const copy = localized({
   lt: {
     heading: "Pradėkite nemokamą bandymą arba tiesiog parašykite.",
-    lede: "Parašykite, koks tai darbas, kiek maždaug dokumentų susidaro per mėnesį ir kokią sistemą naudojate dabar. Laiškas jau paruoštas: tereikia atsakyti į tris jame esančius klausimus.",
+    lede: "Parašykite, koks tai darbas, kiek maždaug dokumentų ar užklausų susidaro per mėnesį ir kokią sistemą naudojate dabar. Laiškas jau paruoštas: tereikia atsakyti į tris jame esančius klausimus.",
     nextTitle: "Kas vyksta, kai parašote",
     privacyLink: "Kur tvarkomi jūsų dokumentai",
     next: [
@@ -62,7 +62,7 @@ const copy = localized({
   },
   en: {
     heading: "Start the free trial, or simply write.",
-    lede: "Tell me which work it is, roughly how many documents it takes a month, and which system you use today. The mail is drafted for you: answer the three questions in it.",
+    lede: "Tell me which work it is, roughly how many documents or requests it takes a month, and which system you use today. The mail is drafted for you: answer the three questions in it.",
     nextTitle: "What happens once you write",
     privacyLink: "Where your documents go",
     next: [

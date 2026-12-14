@@ -37,7 +37,7 @@ const profiles = founderProfiles.map((href) => {
  * Every fact comes from the content module; the words are this page's own
  * (ADR-0004). The page says three things in order: who checks every result
  * and answers for it (and that the register names the same person), why a
- * software engineer delivers finance work through an agent, and his
+ * software engineer delivers this work through an agent, and his
  * software career. The seventeen companies and the six references belong to
  * that career, and their headings say so: they are not clients of this
  * service. The quotes are printed as written, in English on both pages, and
@@ -57,9 +57,9 @@ const copy = localized({
     registerLink: "Peržiūrėti rekvizitus",
     profilesTerm: "Profiliai",
     profilesValue: "Mano asmeninės paskyros, ne įmonės. Abiejose yra nuoroda į šią svetainę.",
-    whyTitle: "Kodėl finansų darbus atlieka programuotojas",
+    whyTitle: "Kodėl šį darbą atlieka programuotojas",
     why: [
-      "AI agentas jau gali atlikti didžiąją dalį pasikartojančio darbo su dokumentais, už kurį finansų skyrius šiandien moka žmogui: nuskaityti sąskaitas faktūras, užregistruoti įrašus, suderinti banko išrašus, parengti deklaracijas. Tačiau jis vis dar klysta, o finansų darbe klaida brangiai kainuoja.",
+      "AI agentas jau gali atlikti didžiąją dalį pasikartojančio darbo, už kurį įmonės šiandien moka žmonėms: suvesti užsakymus, parengti atsakymus klientams, užregistruoti sąskaitas, patikrinti klientų bylas. Tačiau jis vis dar klysta, o šiame darbe klaida brangiai kainuoja.",
       "Kad agentas šį darbą atliktų gerai, reikia programuotojo darbo: prijungti jį prie jūsų sistemų, išbandyti su jūsų dokumentais ir pritaikyti, kai keičiasi jūsų procesai. Programinę įrangą įmonėms kūriau daug metų.",
       "Todėl agento jums neparduodu. Su juo dirbu aš: patikrinu kiekvieną jo rezultatą ir už jį atsakau. Jūs gaunate atliktą darbą, o niekam jūsų komandoje nereikia mokytis naujos programos.",
     ],
@@ -83,9 +83,9 @@ const copy = localized({
     registerLink: "Read the register entry",
     profilesTerm: "Profiles",
     profilesValue: "My own accounts, apart from the company’s. Both link back to this site.",
-    whyTitle: "Why a software engineer does finance work",
+    whyTitle: "Why a software engineer does this work",
     why: [
-      "An AI agent can now do most of the repetitive document work a finance team pays a person for: reading invoices, posting entries, reconciling the bank, preparing returns. It still makes mistakes, and in finance work a mistake is expensive.",
+      "An AI agent can now do most of the repetitive work companies pay people for: entering orders, drafting replies to customers, posting invoices, checking customer files. It still makes mistakes, and in this work a mistake is expensive.",
       "Getting an agent to do this work well is a software engineer’s job: connecting it to your systems, testing it on your documents, and changing it when your process changes. I built software for companies for years.",
       "So I don’t sell you the agent. I run it, check every result it produces, and answer for it. You get the finished work, and nobody on your team has to learn a new tool.",
     ],

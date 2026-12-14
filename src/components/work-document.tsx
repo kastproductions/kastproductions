@@ -4,10 +4,10 @@ import { type DocumentMark, type DocumentTable, documentWords, founder, type Loc
 import { cn } from "@/lib/utils";
 
 /*
- * A work page's artefact (ADR-0011, spec "Work pages"): the made-up paper of
+ * A function page's artefact (ADR-0011, ADR-0012): the made-up paper of
  * that work, set from its record in `src/content/work-documents.ts`. The
- * parties at the top, then its tables (the invoice lines and the entry, the
- * payslip's earnings and deductions, the checks on a KYC file), the facts it
+ * parties at the top, then its tables (the order's ERP lines, the request
+ * queue, the invoice lines and the entry, the checks on a KYC file), the facts it
  * states, the one question it leaves for the client, and the checker's line.
  *
  * The checker's red tick stands beside each line he matched, and an open

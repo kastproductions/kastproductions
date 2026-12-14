@@ -2,7 +2,7 @@
  * The home page, in each language, as a reader receives it.
  *
  * The home page makes the outreach email's promise believable in the order a
- * finance lead doubts it (the Ledger spec, "Home page composition"): what
+ * buyer doubts it (the Ledger spec, "Home page composition"): what
  * you get, the fit test, which work, how the trial and the month run, who checks and who signs, where the data
  * stays, what it costs against the hire, who is behind it, the questions,
  * and one action. A section out of order answers a doubt before it is
@@ -14,8 +14,12 @@
  * home page of its language with no edit here.
  */
 import { expect, test } from "bun:test";
-import { homeOf, workPages } from "../src/content";
+import { homeOf, workPageList, workPages } from "../src/content";
 import { decodeEntities, fileFor, mainOf } from "./export";
+
+/* The text a reader reads in a piece of markup. */
+const textOf = (html: string) =>
+  decodeEntities(html.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 
 /* The ids of the sections a page's main element holds, in document order. */
 function sectionIds(main: string): string[] {
@@ -49,13 +53,37 @@ for (const locale of ["lt", "en"] as const) {
     expect(sectionIds(mainOf(fileFor(home.path)))).toEqual(order);
   });
 
-  test(`${home.path} shows one example document in its hero: an invoice and the entry it became`, () => {
+  test(`${home.path} shows one example document in its hero: a day's work log`, () => {
     /* `tests/examples.test.ts` holds every example to its label, and
      * `tests/anti-slop.test.ts` to naming its checker; this holds the hero
-     * to one artefact that holds both tables, the invoice and the entry. */
+     * to one artefact, a log of one table with a line for each piece of
+     * work that day, from more than one function (ADR-0012). */
     const hero = sectionOf(mainOf(fileFor(home.path)), "hero");
     expect(hero.match(/\sdata-example\b/g)?.length).toBe(1);
-    expect(hero.match(/<table\b/g)?.length).toBe(2);
+    expect(hero.match(/<table\b/g)?.length).toBe(1);
+    expect(hero.match(/<tr\b/g)?.length ?? 0).toBeGreaterThanOrEqual(6);
+  });
+
+  test(`${home.path} opens on no accounting-specific word`, () => {
+    /* The owner read the old hero as an accounting service (ADR-0012). The
+     * work index lower down may still name finance; the first screen may
+     * not. */
+    const hero = textOf(sectionOf(mainOf(fileFor(home.path)), "hero"));
+    expect(/buhalter|apskait|bookkeep|accounting/i.exec(hero)?.[0] ?? null).toBeNull();
+  });
+
+  test(`${home.path} names, on each function's row, the sectors where its work exists`, () => {
+    /* The owner's point (ADR-0012): the work is the same in any sector, so
+     * each row says where it lives. A row runs its sectors into one line,
+     * where only the first keeps its capital, so case is ignored. */
+    const work = sectionOf(mainOf(fileFor(home.path)), "work");
+    for (const { workFunction, record } of workPageList) {
+      const row = [...work.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)]
+        .map(([, item]) => item)
+        .find((item) => decodeEntities(item).includes(`href="${record[locale].path}"`));
+      const text = textOf(row ?? "").toLocaleLowerCase(locale);
+      for (const sector of workFunction.sectors) expect(text).toContain(sector[locale].toLocaleLowerCase(locale));
+    }
   });
 
   test(`${home.path} gives every cost of a hire its counterpart in the price ledger`, () => {

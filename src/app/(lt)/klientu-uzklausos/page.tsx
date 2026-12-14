@@ -2,7 +2,7 @@ import { WorkPage } from "@/components/pages/work-page";
 import { workPageAt } from "@/content";
 import { pageMetadata } from "../../head-directives";
 
-const entry = workPageAt("/kyc-aml-patikros");
+const entry = workPageAt("/klientu-uzklausos");
 
 export const metadata = pageMetadata(entry.record.lt);
 

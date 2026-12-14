@@ -16,49 +16,32 @@ import { brand, founder } from "./site";
 export const homePage = twinPages({
   lt: {
     path: "/",
-    title: "Buhalterinė apskaita ir sąskaitos su AI | KastProductions",
+    title: "Pasikartojantis darbas, atliktas su AI | KastProductions",
     name: "Pradžia",
     description:
-      "Apskaitą, sąskaitas, darbo užmokestį ar KYC patikras perima AI agentas, o kiekvieną rezultatą patikrina žmogus. Fiksuota kaina, dvi savaitės nemokamai.",
-    date: "2026-12-13",
+      "Užsakymus, klientų užklausas, dokumentus ir patikras perima AI agentas, o kiekvieną rezultatą patikrina žmogus. Fiksuota kaina, dvi savaitės nemokamai.",
+    date: "2026-12-14",
   },
   en: {
     path: "/en",
-    title: "Bookkeeping and invoices, done with AI | KastProductions",
+    title: "Repetitive work, done with AI | KastProductions",
     name: "Home",
     description:
-      "An AI agent does your bookkeeping, invoices, payroll or KYC checks, and a person checks every result. One fixed monthly fee, two weeks free.",
-    date: "2026-12-13",
+      "An AI agent takes over orders, customer requests, documents and checks, and a person checks every result. One fixed monthly fee, two weeks free.",
+    date: "2026-12-14",
   },
 });
 
 
 /*
- * What the hero's made-up invoice says the same way in both languages: it
- * is a Lithuanian invoice, so its parties, codes, dates and figures stay as
- * a Lithuanian invoice prints them (comma decimals, ISO dates), and only its
- * labels follow the page's language. The company codes are well formed
- * (nine digits with a valid check digit) and chosen to look like
- * placeholders; the seller's name says it is an example.
+ * The hero's made-up work log: one day of the agent's work across the six
+ * functions (ADR-0012), what came in and what was done, each line ticked by
+ * the checker but one, which waits for the client's decision. Its times and
+ * dates are the same in both languages; its words follow the page's.
  */
-export const exampleInvoice = {
-  date: "2026-11-28",
-  checkedOn: "2026-12-02",
-  seller: {
-    name: "UAB „Pavyzdys“",
-    code: "111111111",
-    vatCode: "LT111111111111",
-    address: "Pavyzdžių g. 1, Vilnius",
-  },
-  buyer: {
-    name: "UAB „Jūsų įmonė“",
-    code: "222222222",
-    vatCode: "LT222222222222",
-    address: "Pavyzdžių g. 7, Vilnius",
-  },
-  net: "382,00",
-  vat: "80,22",
-  total: "462,22",
+export const exampleLog = {
+  date: "2026-12-11",
+  times: ["08:14", "09:02", "10:37", "11:20", "13:45", "15:10"],
 };
 
 /*
@@ -66,8 +49,7 @@ export const exampleInvoice = {
  * page order"). The facts in them come from the outreach email
  * (`scripts/emails.py` of the lead pipeline) and from CONTEXT.md; nothing
  * here is a figure, a client or a testimonial of this offer. The hero's
- * invoice and the ledger entry it became are made up (`exampleInvoice`),
- * and the page labels them as an example.
+ * work log is made up (`exampleLog`), and the page labels it as an example.
  *
  * The questions are the ones a buyer asks on a first call (spec, user story
  * 20). The page prints them and hands the same list to the graph, so the
@@ -77,37 +59,22 @@ export const home = localized({
   lt: {
     hero: {
       heading: "Atliktas darbas, ne dar viena programa.",
-      lede: "Buhalterinę apskaitą, sąskaitų tvarkymą, darbo užmokesčio skaičiavimą ar KYC patikras atlieka AI agentas. Kiekvieną rezultatą patikrinu aš ir už jį atsakau. Jūs mokate fiksuotą mėnesio kainą, mažesnę, nei kainuotų naujas darbuotojas.",
+      lede: "Pasikartojantį darbą, kurį jūsų komanda atlieka kasdien, perima AI agentas: užsakymus, klientų užklausas, dokumentus, ataskaitas ar patikras. Kiekvieną rezultatą patikrinu aš ir už jį atsakau. Jūs mokate fiksuotą mėnesio kainą, mažesnę, nei kainuotų naujas darbuotojas.",
       how: "Kaip tai vyksta",
-      caption: "Pirkimo sąskaita ir patikrintas apskaitos įrašas",
-      invoice: {
-        title: "PVM sąskaita faktūra",
-        number: "Serija PVZ Nr. 00412",
-        dateLabel: "Data",
-        sellerLabel: "Pardavėjas",
-        buyerLabel: "Pirkėjas",
-        codeLabel: "Įm. k.",
-        vatCodeLabel: "PVM k.",
-        columns: { item: "Prekė ar paslauga", quantity: "Kiekis", price: "Kaina", amount: "Suma, Eur" },
+      caption: "Vienos dienos darbai skirtingose srityse",
+      log: {
+        title: "Darbų žurnalas",
+        columns: { time: "Laikas", received: "Gauta", done: "Atlikta" },
         lines: [
-          { item: "Biuro popierius A4, 80 g/m²", quantity: "10 dėž.", price: "24,00", amount: "240,00" },
-          { item: "Spausdintuvo kasetė", quantity: "2 vnt.", price: "63,50", amount: "127,00" },
-          { item: "Pristatymas", quantity: "1", price: "15,00", amount: "15,00" },
+          { area: "Užsakymai", received: "Užsakymas el. paštu, 14 eilučių", done: "Suvestas į ERP, patvirtinimas parengtas" },
+          { area: "Užklausos", received: "Prašymas grąžinti prekę", done: "Atitinka grąžinimo taisykles, atsakymas parengtas" },
+          { area: "Logistika", received: "CMR ir sąskaita už krovinį", done: "Sutikrinta su užsakymu, sutampa" },
+          { area: "Finansai", received: "Tiekėjo sąskaita", done: "Užregistruota ir susieta su užsakymu" },
+          { area: "Personalas", received: "Naujo darbuotojo duomenys", done: "Sutartis ir pranešimas „Sodrai“ parengti" },
+          { area: "Atitiktis", received: "Naujo kliento anketa", done: "Sankcijų sąrašuose nėra, PEP sąraše panašus vardas" },
         ],
-        net: "Suma be PVM",
-        vat: "PVM 21 %",
-        total: "Iš viso",
-        inWords: "Suma žodžiais: keturi šimtai šešiasdešimt du eurai, dvidešimt du centai",
-      },
-      entry: {
-        title: "Apskaitos įrašas",
-        vatCode: "PVM kodas PVM1",
-        columns: { account: "Sąskaita", debit: "Debetas", credit: "Kreditas" },
-        rows: [
-          { account: "6304 Kanceliarinių prekių sąnaudos", debit: "382,00", credit: "" },
-          { account: "2441 Gautinas PVM", debit: "80,22", credit: "" },
-          { account: "4430 Skolos tiekėjams", debit: "", credit: "462,22" },
-        ],
+        open: "Laukia jūsų sprendimo",
+        question: "Naujo kliento vardas panašus į PEP sąraše esančio asmens vardą. Ar tai tas pats asmuo?",
         checkedBy: "Patikrino",
       },
     },
@@ -120,8 +87,8 @@ export const home = localized({
         "Klaida jame brangiai kainuoja.",
         "Didžiąją dalį gali atlikti agentas, o žmogus patikrina ir pasirašo.",
       ],
-      main: "Pagrindiniai darbai",
-      also: "Taip pat perimame",
+      main: "Darbo sritys",
+      sectors: "Šakos, kuriose toks darbas kartojasi",
       missing:
         "Jūsų darbo sąraše nėra? Parašykite, o aš patikrinsiu, ar jis atitinka tas pačias keturias sąlygas.",
     },
@@ -132,7 +99,7 @@ export const home = localized({
         {
           when: "Šiandien",
           label: "Parašote",
-          text: "Nurodote, koks tai darbas, kiek maždaug dokumentų susidaro per mėnesį ir kokią sistemą naudojate. Atsakau per vieną darbo dieną.",
+          text: "Nurodote, koks tai darbas, kiek maždaug dokumentų ar užklausų susidaro per mėnesį ir kokią sistemą naudojate. Atsakau per vieną darbo dieną.",
         },
         {
           when: "1–14 diena",
@@ -158,7 +125,7 @@ export const home = localized({
         {
           act: "Parengia",
           who: "AI agentas",
-          text: "Atlieka didžiąją darbo dalį: nuskaito dokumentus, suveda įrašus, suderina sąskaitų likučius ir parengia deklaracijų projektus. Jei trūksta duomenų ar reikia priimti sprendimą, sustoja ir palieka klausimą žmogui.",
+          text: "Atlieka didžiąją darbo dalį: nuskaito laiškus ir dokumentus, suveda duomenis į jūsų sistemas, parengia atsakymų ir dokumentų projektus. Jei trūksta duomenų ar reikia priimti sprendimą, sustoja ir palieka klausimą žmogui.",
         },
         {
           act: "Patikrina",
@@ -168,7 +135,7 @@ export const home = localized({
         {
           act: "Pasirašo",
           who: "Jūsų atsakingas asmuo",
-          text: "Kur įstatymas ar jūsų vidaus taisyklės reikalauja žmogaus parašo, pasirašo jūsų darbuotojas: deklaraciją tvirtina mokesčių specialistas, galutinį KYC sprendimą priima atitikties pareigūnas.",
+          text: "Kur įstatymas ar jūsų vidaus taisyklės reikalauja žmogaus parašo ar sprendimo, pasirašo ar sprendžia jūsų darbuotojas: darbo sutartį pasirašo vadovas, o galutinį KYC sprendimą priima atitikties pareigūnas.",
         },
       ],
       outside: "Agentas savarankiškai nieko nesiunčia už jūsų įmonės ribų.",
@@ -210,12 +177,16 @@ export const home = localized({
           a: "Ne. Perkate atliktą darbą, ne programą: nieko nereikia diegti, mokytis ar prižiūrėti. Dokumentus siunčiate kaip iki šiol, o atgal gaunate rezultatą.",
         },
         {
+          q: "Ar tai tinka mūsų šakai?",
+          a: "Tinka, jei darbas atitinka keturias sąlygas: už jį šiandien mokama žmogui, jis kartojasi kas mėnesį, klaida jame brangiai kainuoja, o didžiąją dalį gali atlikti agentas. Šaka čia mažiau svarbi nei pats darbas, o bandymas su jūsų dokumentais parodo, ar jis tinka.",
+        },
+        {
           q: "Kas bus, jei agentas suklys?",
           a: "Kiekvieną rezultatą patikrinu prieš atiduodamas jums, todėl agento klaida pirmiausia turi praeiti pro mane. Jei klaidą vis tiek rasite, ją ištaisysiu ir pakeisiu patikrą, kad ji nepasikartotų.",
         },
         {
           q: "Kas atsako už rezultatą?",
-          a: "Aš. Kiekvieną rezultatą patikrinu ir už jį atsakau, o mano atsakomybė pagal sutartį neviršija mėnesio kainos. Dokumentus, kuriuos pagal įstatymą turi pasirašyti jūsų darbuotojas, pavyzdžiui, mokesčių specialistas ar atitikties pareigūnas, ir toliau pasirašo jis.",
+          a: "Aš. Kiekvieną rezultatą patikrinu ir už jį atsakau, o mano atsakomybė pagal sutartį neviršija mėnesio kainos. Dokumentus, kuriuos pagal įstatymą turi pasirašyti jūsų darbuotojas, pavyzdžiui, vadovas ar atitikties pareigūnas, ir toliau pasirašo jis.",
         },
         {
           q: "Su kokiomis sistemomis dirbate?",
@@ -237,43 +208,28 @@ export const home = localized({
     },
     closing: {
       heading: "Išbandykite su savo dokumentais.",
-      body: "Parašykite, koks tai darbas, kiek maždaug dokumentų susidaro per mėnesį ir kokią sistemą naudojate. Atsakysiu per vieną darbo dieną.",
+      body: "Parašykite, koks tai darbas, kiek maždaug dokumentų ar užklausų susidaro per mėnesį ir kokią sistemą naudojate. Atsakysiu per vieną darbo dieną.",
     },
   },
   en: {
     hero: {
       heading: "Finished work, not another piece of software.",
-      lede: "An AI agent does your bookkeeping, invoices, payroll or KYC checks. I check every result and answer for it. You pay one fixed monthly fee, lower than the cost of a new hire.",
+      lede: "An AI agent takes over the repetitive work your team does every day: orders, customer requests, documents, reports and checks. I check every result and answer for it. You pay one fixed monthly fee, lower than the cost of a new hire.",
       how: "How it works",
-      caption: "A Lithuanian purchase invoice and its checked ledger entry",
-      invoice: {
-        title: "VAT invoice",
-        number: "Series PVZ No. 00412",
-        dateLabel: "Date",
-        sellerLabel: "Seller",
-        buyerLabel: "Buyer",
-        codeLabel: "Reg. no.",
-        vatCodeLabel: "VAT no.",
-        columns: { item: "Goods or service", quantity: "Qty", price: "Price", amount: "Amount, EUR" },
+      caption: "One day’s work across functions",
+      log: {
+        title: "Work log",
+        columns: { time: "Time", received: "Came in", done: "Done" },
         lines: [
-          { item: "Office paper A4, 80 g/m²", quantity: "10 boxes", price: "24,00", amount: "240,00" },
-          { item: "Printer cartridge", quantity: "2 pcs", price: "63,50", amount: "127,00" },
-          { item: "Delivery", quantity: "1", price: "15,00", amount: "15,00" },
+          { area: "Orders", received: "An order by email, 14 lines", done: "Entered in the ERP, confirmation drafted" },
+          { area: "Requests", received: "A request to return an item", done: "Within the returns rules, reply drafted" },
+          { area: "Logistics", received: "CMR and invoice for a load", done: "Matched to the order, both agree" },
+          { area: "Finance", received: "A supplier invoice", done: "Posted and linked to its order" },
+          { area: "HR", received: "A new employee’s details", done: "Contract and Sodra notice drafted" },
+          { area: "Compliance", received: "A new client’s questionnaire", done: "No sanctions match, a similar name on the PEP list" },
         ],
-        net: "Total before VAT",
-        vat: "VAT 21 %",
-        total: "Total",
-        inWords: "In words: four hundred and sixty-two euros and twenty-two cents",
-      },
-      entry: {
-        title: "Ledger entry",
-        vatCode: "VAT code PVM1",
-        columns: { account: "Account", debit: "Debit", credit: "Credit" },
-        rows: [
-          { account: "6304 Office supplies expense", debit: "382,00", credit: "" },
-          { account: "2441 VAT receivable", debit: "80,22", credit: "" },
-          { account: "4430 Payables to suppliers", debit: "", credit: "462,22" },
-        ],
+        open: "Waiting for your decision",
+        question: "The new client’s name is close to a person’s on the PEP list. Is it the same person?",
         checkedBy: "Checked by",
       },
     },
@@ -286,8 +242,8 @@ export const home = localized({
         "A mistake in it is expensive.",
         "An agent can do most of it while a person checks and signs.",
       ],
-      main: "The main work",
-      also: "We also take on",
+      main: "Areas of work",
+      sectors: "Sectors where this work repeats",
       missing: "Not on the list? Write, and I’ll check your work against the same four conditions.",
     },
     how: {
@@ -297,7 +253,7 @@ export const home = localized({
         {
           when: "Today",
           label: "You write",
-          text: "Tell me which work it is, roughly how many documents it takes a month and which system you use. I reply within one working day.",
+          text: "Tell me which work it is, roughly how many documents or requests it takes a month and which system you use. I reply within one working day.",
         },
         {
           when: "Days 1–14",
@@ -323,7 +279,7 @@ export const home = localized({
         {
           act: "Prepared by",
           who: "The AI agent",
-          text: "It does most of the work: reads the documents, posts the entries, reconciles the accounts and drafts the returns. Where data is missing or a decision is needed, it stops and leaves the question for a person.",
+          text: "It does most of the work: reads the emails and documents, enters the data in your systems, and drafts the replies and documents. Where data is missing or a decision is needed, it stops and leaves the question for a person.",
         },
         {
           act: "Checked by",
@@ -333,7 +289,7 @@ export const home = localized({
         {
           act: "Signed by",
           who: "Your signatory",
-          text: "Where the law or your own rules require a person’s signature, your own staff sign: your tax specialist approves the return, and your compliance officer makes the final KYC call.",
+          text: "Where the law or your own rules require a person’s signature or decision, your own staff give it: your director signs an employment contract, and your compliance officer makes the final KYC call.",
         },
       ],
       outside: "The agent sends nothing outside your company on its own.",
@@ -375,12 +331,16 @@ export const home = localized({
           a: "No. You buy the finished work, not software: there is nothing to install, learn or run. You send the documents as you do today and get the result back.",
         },
         {
+          q: "Does this work in our sector?",
+          a: "It does if the work meets the four conditions: a person is paid to do it today, it repeats every month, a mistake in it is expensive, and an agent can do most of it. The sector matters less than the work itself, and the trial on your documents shows whether it fits.",
+        },
+        {
           q: "What if the agent makes a mistake?",
           a: "I check every result before it reaches you, so a mistake by the agent has to get past me first. If you still find one, I correct it and change the check so it does not happen again.",
         },
         {
           q: "Who answers for the result?",
-          a: "I do. I check every result and answer for it, and the agreement limits liability to the monthly fee. Anything the law requires one of your staff to sign, such as your tax specialist or compliance officer, they still sign.",
+          a: "I do. I check every result and answer for it, and the agreement limits liability to the monthly fee. Anything the law requires one of your staff to sign, such as your director or compliance officer, they still sign.",
         },
         {
           q: "Which systems do you work with?",
@@ -402,7 +362,7 @@ export const home = localized({
     },
     closing: {
       heading: "Try it on your own documents.",
-      body: "Write and tell me which work it is, roughly how many documents it takes a month, and which system you use. I reply within one working day.",
+      body: "Write and tell me which work it is, roughly how many documents or requests it takes a month, and which system you use. I reply within one working day.",
     },
   },
 });
