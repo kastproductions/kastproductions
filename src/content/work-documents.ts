@@ -3,11 +3,12 @@ import { type Localized, localized } from "./locale";
 /* ---------------------------------------------------------------------------
  * The work pages' documents
  *
- * Each work page shows the work itself as a paper in its first screen
- * (ADR-0011, spec "Work pages"): an invoice and the entry it became, an
- * invoice matched to its order, a payslip, an order confirmation, a
- * month-end variance table, a KYC file note. Every one is made up, and the
- * page labels it as an example (`Artefact` in `src/components/document.tsx`).
+ * Each function page shows the work itself as a paper in its first screen
+ * (ADR-0011, ADR-0012): an order email turned into a confirmation, a
+ * morning's customer inbox, a tender requirements list, an invoice and the
+ * entry it became, a new employee's paperwork, a KYC file note. Every one is
+ * made up, and the page labels it as an example (`Artefact` in
+ * `src/components/document.tsx`).
  *
  * The rules every document keeps:
  *
@@ -20,9 +21,9 @@ import { type Localized, localized } from "./locale";
  * - A currency is named in a column or a row heading, never beside a figure,
  *   because no page prints a euro amount (`tests/languages.test.ts`).
  * - Its sums add up, its rates are the ones a Lithuanian document of 2026
- *   prints (PVM 21 %, GPM 20 %, employee Sodra 12,52 % and 6,98 %, employer
- *   Sodra 1,77 %), and one line in each waits for the client's decision:
- *   the hand-back's open question, which the checker never answers alone.
+ *   prints (PVM 21 %), and one line in each waits for the client's
+ *   decision: the hand-back's open question, which the checker never
+ *   answers alone.
  *
  * The English page shows the same Lithuanian paper: its parties, codes and
  * figures as a Lithuanian document prints them, its labels in English.
@@ -164,175 +165,27 @@ export const bookkeepingDocument: Localized<WorkDocument> = localized<WorkDocume
   },
 });
 
-/* Invoice processing: an incoming invoice matched line by line to its
- * order and the goods received note; the price does not agree. */
-export const invoiceMatchDocument: Localized<WorkDocument> = localized<WorkDocument>({
-  lt: {
-    caption: "Gauta sąskaita, sutikrinta su užsakymu",
-    title: "Sąskaitos ir užsakymo sutikrinimas",
-    meta: "Sąskaita PVZ Nr. 01845 · 2026-11-21",
-    parties: [
-      { label: "Tiekėjas", lines: [seller.name, `Įm. k. ${seller.code}`, `PVM k. ${seller.vat}`] },
-      { label: "Užsakymas", lines: ["Nr. UŽS-0412", "2026-11-03", "Prekių gavimas 2026-11-19"] },
-    ],
-    tables: [
-      {
-        columns: ["Kartoninė dėžė 40×30×30 cm", "Užsakyme", "Sąskaitoje"],
-        figures: true,
-        rows: [
-          { cells: ["Kiekis, vnt.", "400", "400"], mark: "checked" },
-          { cells: ["Gauta, vnt.", "400", "400"], mark: "checked" },
-          { cells: ["Vieneto kaina, Eur", "1,20", "1,32"], mark: "open" },
-          { cells: ["Suma be PVM, Eur", "480,00", "528,00"], mark: "open" },
-          { cells: ["Apmokėjimo terminas, d.", "30", "30"], mark: "checked" },
-        ],
-      },
-    ],
-    remarks: [
-      { label: "Dublikatų paieška", value: "Ši sąskaita anksčiau negauta" },
-      { label: "Tiekėjo banko sąskaita", value: "Sutampa su ankstesnėmis" },
-    ],
-    open: "Sąskaitoje vieneto kaina didesnė nei užsakyme. Patvirtinti ar grąžinti tiekėjui?",
-    checkedOn: "2026-11-24",
-  },
-  en: {
-    caption: "An incoming invoice, matched to its order",
-    title: "Invoice and order match",
-    meta: "Invoice PVZ No. 01845 · 2026-11-21",
-    parties: [
-      { label: "Supplier", lines: [seller.name, `Co. code ${seller.code}`, `VAT code ${seller.vat}`] },
-      { label: "Purchase order", lines: ["No. UŽS-0412", "2026-11-03", "Goods received 2026-11-19"] },
-    ],
-    tables: [
-      {
-        columns: ["Cardboard box 40×30×30 cm", "Order", "Invoice"],
-        figures: true,
-        rows: [
-          { cells: ["Quantity, pcs", "400", "400"], mark: "checked" },
-          { cells: ["Received, pcs", "400", "400"], mark: "checked" },
-          { cells: ["Unit price, EUR", "1,20", "1,32"], mark: "open" },
-          { cells: ["Net amount, EUR", "480,00", "528,00"], mark: "open" },
-          { cells: ["Payment terms, days", "30", "30"], mark: "checked" },
-        ],
-      },
-    ],
-    remarks: [
-      { label: "Duplicate search", value: "Not received before" },
-      { label: "Supplier’s bank account", value: "Same as on earlier invoices" },
-    ],
-    open: "The invoice’s unit price is higher than the order’s. Approve it, or send it back?",
-    checkedOn: "2026-11-24",
-  },
-});
-
-/* Payroll: one employee's payslip, gross to net, with the income tax and
- * Sodra rows and six hours of overtime nobody approved. Gross 3 000,00 is
- * above the line where the tax-free amount (NPD) runs out, so GPM is a flat
- * 20 % of it. */
-export const payslipDocument: Localized<WorkDocument> = localized<WorkDocument>({
-  lt: {
-    caption: "Darbuotojo algalapis prieš išmokant atlyginimą",
-    title: "Algalapis",
-    meta: "2026 m. lapkritis",
-    parties: [
-      { label: "Darbuotojas", lines: ["Vardenis Pavardenis", "Sandėlio vadovas", "Darbo dienų: 20"] },
-      { label: "Darbdavys", lines: [client.name, `Įm. k. ${client.code}`] },
-    ],
-    tables: [
-      {
-        columns: ["Priskaičiuota", "Suma, Eur"],
-        figures: true,
-        rows: [
-          { cells: ["Pagrindinis darbo užmokestis", sum("2700,00")], mark: "checked" },
-          { cells: ["Priedas už papildomas pareigas", "300,00"], mark: "checked" },
-          { cells: ["Viršvalandžiai, 6 val.", "Nepatvirtinti"], mark: "open" },
-        ],
-        foot: [["Iš viso priskaičiuota", sum("3000,00")]],
-      },
-      {
-        columns: ["Išskaičiuota", "Suma, Eur"],
-        figures: true,
-        rows: [
-          { cells: ["GPM 20 %", "600,00"], mark: "checked" },
-          { cells: ["„Sodros“ VSD įmoka 12,52 %", "375,60"], mark: "checked" },
-          { cells: ["PSD įmoka 6,98 %", "209,40"], mark: "checked" },
-        ],
-        foot: [
-          ["Iš viso išskaičiuota", sum("1185,00")],
-          ["Išmokėti", sum("1815,00")],
-        ],
-      },
-      {
-        columns: ["Darbdavio sąnaudos", "Suma, Eur"],
-        figures: true,
-        rows: [{ cells: ["„Sodros“ įmokos 1,77 %", "53,10"], mark: "checked" }],
-      },
-    ],
-    open: "Žiniaraštyje 6 val. viršvalandžių, kurių vadovas nepatvirtino. Apmokėti?",
-    checkedOn: "2026-12-03",
-  },
-  en: {
-    caption: "An employee’s payslip before it is paid",
-    title: "Payslip",
-    meta: "November 2026",
-    parties: [
-      { label: "Employee", lines: ["Vardenis Pavardenis", "Warehouse manager", "Working days: 20"] },
-      { label: "Employer", lines: [client.name, `Co. code ${client.code}`] },
-    ],
-    tables: [
-      {
-        columns: ["Earnings", "Amount, EUR"],
-        figures: true,
-        rows: [
-          { cells: ["Base salary", sum("2700,00")], mark: "checked" },
-          { cells: ["Allowance for extra duties", "300,00"], mark: "checked" },
-          { cells: ["Overtime, 6 h", "Not approved"], mark: "open" },
-        ],
-        foot: [["Gross pay", sum("3000,00")]],
-      },
-      {
-        columns: ["Deductions", "Amount, EUR"],
-        figures: true,
-        rows: [
-          { cells: ["Income tax (GPM) 20 %", "600,00"], mark: "checked" },
-          { cells: ["Sodra social insurance (VSD) 12,52 %", "375,60"], mark: "checked" },
-          { cells: ["Health insurance (PSD) 6,98 %", "209,40"], mark: "checked" },
-        ],
-        foot: [
-          ["Total deductions", sum("1185,00")],
-          ["Net pay", sum("1815,00")],
-        ],
-      },
-      {
-        columns: ["Employer’s cost", "Amount, EUR"],
-        figures: true,
-        rows: [{ cells: ["Sodra contributions 1,77 %", "53,10"], mark: "checked" }],
-      },
-    ],
-    open: "The timesheet shows 6 hours of overtime the manager has not approved. Pay it?",
-    checkedOn: "2026-12-03",
-  },
-});
-
-/* Order administration: the confirmation drafted for a customer's order,
- * one line short in stock. */
+/* Orders and logistics: a customer's emailed order, entered as lines in the
+ * client's ERP under its item codes and drafted as a confirmation, one line
+ * short in stock. */
 export const orderConfirmationDocument: Localized<WorkDocument> = localized<WorkDocument>({
   lt: {
-    caption: "Užsakymo patvirtinimas klientui, dar neišsiųstas",
+    caption: "Užsakymas iš el. laiško, suvestas į sistemą",
     title: "Užsakymo patvirtinimas",
     meta: "Nr. UŽS-0533 · 2026-11-20",
     parties: [
-      { label: "Pardavėjas", lines: [client.name, `Įm. k. ${client.code}`, `PVM k. ${client.vat}`] },
       { label: "Pirkėjas", lines: [seller.name, `Įm. k. ${seller.code}`, seller.address] },
+      { label: "Gauta", lines: ["El. laiškas su PDF užsakymu", "2026-11-20, 08:14", "Pirkėjo užsakymas Nr. P-1187"] },
     ],
     tables: [
       {
+        title: "Eilutės ERP sistemoje",
         columns: ["Prekė", "Kiekis", "Kaina", "Suma, Eur"],
         figures: true,
         rows: [
-          { cells: ["Metalinė lentyna, 180 cm", "12 vnt.", "45,00", "540,00"], mark: "checked" },
-          { cells: ["Lentynų tvirtinimo komplektas", "12 vnt.", "6,50", "78,00"], mark: "checked" },
-          { cells: ["Darbo stalas 160×80 cm", "4 vnt.", "189,00", "756,00"], mark: "open" },
+          { cells: ["LEN-180 Metalinė lentyna, 180 cm", "12 vnt.", "45,00", "540,00"], mark: "checked" },
+          { cells: ["LEN-KMP Tvirtinimo komplektas", "12 vnt.", "6,50", "78,00"], mark: "checked" },
+          { cells: ["STL-160 Darbo stalas 160×80 cm", "4 vnt.", "189,00", "756,00"], mark: "open" },
         ],
         foot: [
           ["Suma be PVM", "", "", sum("1374,00")],
@@ -349,21 +202,22 @@ export const orderConfirmationDocument: Localized<WorkDocument> = localized<Work
     checkedOn: "2026-11-20",
   },
   en: {
-    caption: "An order confirmation for a customer, not yet sent",
+    caption: "An emailed order, entered in the system",
     title: "Order confirmation",
     meta: "No. UŽS-0533 · 2026-11-20",
     parties: [
-      { label: "Seller", lines: [client.name, `Co. code ${client.code}`, `VAT code ${client.vat}`] },
       { label: "Buyer", lines: [seller.name, `Co. code ${seller.code}`, seller.address] },
+      { label: "Received", lines: ["Email with a PDF order", "2026-11-20, 08:14", "Buyer’s order No. P-1187"] },
     ],
     tables: [
       {
+        title: "Lines in the ERP",
         columns: ["Item", "Qty", "Price", "Amount, EUR"],
         figures: true,
         rows: [
-          { cells: ["Metal shelving unit, 180 cm", "12 pcs", "45,00", "540,00"], mark: "checked" },
-          { cells: ["Shelf fixing kit", "12 pcs", "6,50", "78,00"], mark: "checked" },
-          { cells: ["Work table 160×80 cm", "4 pcs", "189,00", "756,00"], mark: "open" },
+          { cells: ["LEN-180 Metal shelving unit, 180 cm", "12 pcs", "45,00", "540,00"], mark: "checked" },
+          { cells: ["LEN-KMP Fixing kit", "12 pcs", "6,50", "78,00"], mark: "checked" },
+          { cells: ["STL-160 Work table 160×80 cm", "4 pcs", "189,00", "756,00"], mark: "open" },
         ],
         foot: [
           ["Net", "", "", sum("1374,00")],
@@ -381,66 +235,189 @@ export const orderConfirmationDocument: Localized<WorkDocument> = localized<Work
   },
 });
 
-/* Financial reporting: the month's operating result against budget, each
- * variance explained from the entries but one. */
-export const varianceDocument: Localized<WorkDocument> = localized<WorkDocument>({
+/* Customer requests: a morning's shared inbox, each email filed and a reply
+ * drafted, and one complaint held for the client because the refund it asks
+ * for is above their limit. */
+export const customerQueueDocument: Localized<WorkDocument> = localized<WorkDocument>({
   lt: {
-    caption: "Mėnesio rezultatų nuokrypiai nuo biudžeto",
-    title: "Nuokrypių analizė",
-    meta: "2026 m. lapkritis",
+    caption: "Rytinės užklausos su parengtais atsakymais",
+    title: "Užklausų eilė",
+    meta: "2026-12-11, 08:00–12:00",
     parties: [
-      { label: "Įmonė", lines: [client.name, `Įm. k. ${client.code}`] },
-      { label: "Palyginta su", lines: ["2026 m. biudžetu", "Reikšmingumo riba: 5 tūkst."] },
+      { label: "Pašto dėžutė", lines: [client.name, "Bendra klientų aptarnavimo dėžutė"] },
+      { label: "Per rytą", lines: ["5 nauji laiškai", "4 atsakymai parengti, 1 perduotas jums"] },
     ],
     tables: [
       {
-        columns: ["Tūkst. Eur", "Faktas", "Biudžetas", "Nuokrypis"],
-        figures: true,
+        columns: ["Laiškas", "Kategorija", "Parengta"],
+        figures: false,
         rows: [
-          { cells: ["Pardavimo pajamos", "412,6", "400,0", "+12,6"], mark: "checked" },
-          { cells: ["Pardavimo savikaina", "−248,1", "−240,0", "−8,1"], mark: "checked" },
-          { cells: ["Rinkodaros sąnaudos", "−38,4", "−22,0", "−16,4"], mark: "open" },
-          { cells: ["Personalo sąnaudos", "−71,9", "−72,5", "+0,6"], mark: "checked" },
-          { cells: ["Kitos veiklos sąnaudos", "−19,7", "−21,0", "+1,3"], mark: "checked" },
+          { cells: ["„Kur mano siunta?“", "Užsakymo būsena", "Atsakymas su siuntos būsena"], mark: "checked" },
+          { cells: ["„Netiko dydis, noriu grąžinti“", "Grąžinimas", "Grąžinimo instrukcija, terminas nepraėjęs"], mark: "checked" },
+          { cells: ["„Sąskaitoje klaidingas adresas“", "Sąskaita", "Pataisyta sąskaita ir atsakymas"], mark: "checked" },
+          { cells: ["„Kada vėl turėsite šį modelį?“", "Prekės klausimas", "Atsakymas pagal likučius"], mark: "checked" },
+          { cells: ["„Jau trečią kartą gaunu sugadintą prekę“", "Skundas", "Perduota jums"], mark: "open" },
         ],
-        foot: [["Veiklos pelnas", "34,5", "44,5", "−10,0"]],
       },
     ],
     remarks: [
-      { label: "Pardavimo pajamos", value: "Du nauji klientai nuo spalio" },
-      { label: "Pardavimo savikaina", value: "Didėja kartu su pardavimais" },
+      { label: "Atsakymų tonas", value: "Pagal jūsų stiliaus gidą" },
+      { label: "CRM", value: "Visi penki laiškai įrašyti" },
     ],
-    open: "Rinkodaros sąnaudos 16,4 tūkst. viršija biudžetą. Vienkartinė kampanija ar nauja kryptis?",
-    checkedOn: "2026-12-04",
+    open: "Klientas prašo kompensacijos, didesnės už jūsų nustatytą ribą. Skirti ją ar pasiūlyti keitimą?",
+    checkedOn: "2026-12-11",
   },
   en: {
-    caption: "The month’s results against budget",
-    title: "Variance analysis",
-    meta: "November 2026",
+    caption: "A morning’s requests, with replies drafted",
+    title: "Request queue",
+    meta: "2026-12-11, 08:00–12:00",
     parties: [
-      { label: "Company", lines: [client.name, `Co. code ${client.code}`] },
-      { label: "Compared with", lines: ["The 2026 budget", "Materiality: 5 thousand"] },
+      { label: "Inbox", lines: [client.name, "Shared customer service inbox"] },
+      { label: "This morning", lines: ["5 new emails", "4 replies drafted, 1 passed to you"] },
     ],
     tables: [
       {
-        columns: ["EUR thousand", "Actual", "Budget", "Variance"],
-        figures: true,
+        columns: ["Email", "Category", "Drafted"],
+        figures: false,
         rows: [
-          { cells: ["Revenue", "412,6", "400,0", "+12,6"], mark: "checked" },
-          { cells: ["Cost of sales", "−248,1", "−240,0", "−8,1"], mark: "checked" },
-          { cells: ["Marketing", "−38,4", "−22,0", "−16,4"], mark: "open" },
-          { cells: ["Staff costs", "−71,9", "−72,5", "+0,6"], mark: "checked" },
-          { cells: ["Other operating costs", "−19,7", "−21,0", "+1,3"], mark: "checked" },
+          { cells: ["“Where is my parcel?”", "Order status", "Reply with the tracking status"], mark: "checked" },
+          { cells: ["“Wrong size, I want to return it”", "Return", "Return instructions, within the deadline"], mark: "checked" },
+          { cells: ["“The address on my invoice is wrong”", "Billing", "Corrected invoice and a reply"], mark: "checked" },
+          { cells: ["“When will this model be back?”", "Product question", "Reply from the stock levels"], mark: "checked" },
+          { cells: ["“The third damaged item in a row”", "Complaint", "Passed to you"], mark: "open" },
         ],
-        foot: [["Operating profit", "34,5", "44,5", "−10,0"]],
       },
     ],
     remarks: [
-      { label: "Revenue", value: "Two new customers since October" },
-      { label: "Cost of sales", value: "Rises with revenue" },
+      { label: "Tone", value: "Your style guide" },
+      { label: "CRM", value: "All five emails recorded" },
     ],
-    open: "Marketing is 16,4 thousand over budget. A one-off campaign, or a new direction?",
-    checkedOn: "2026-12-04",
+    open: "The customer asks for a refund above your limit. Grant it, or offer a replacement?",
+    checkedOn: "2026-12-11",
+  },
+});
+
+/* Sales administration: a tender's requirements, each against the document
+ * that proves it, and one certificate that has lapsed. */
+export const tenderChecklistDocument: Localized<WorkDocument> = localized<WorkDocument>({
+  lt: {
+    caption: "Pirkimo reikalavimai ir juos įrodantys dokumentai",
+    title: "Pirkimo reikalavimų sąrašas",
+    meta: "Pirkimas Nr. 1111 · 2026-12-08",
+    parties: [
+      { label: "Pirkėjas", lines: [seller.name, `Įm. k. ${seller.code}`] },
+      { label: "Pirkimo objektas", lines: ["Sandėlio lentynų tiekimas ir montavimas", "Pasiūlymai iki 2026-12-18"] },
+    ],
+    tables: [
+      {
+        columns: ["Reikalavimas", "Įrodantis dokumentas"],
+        figures: false,
+        rows: [
+          { cells: ["Nėra mokestinių skolų", "VMI pažyma, 2026-12-04"], mark: "checked" },
+          { cells: ["Nėra įsiskolinimų „Sodrai“", "„Sodros“ pažyma, 2026-12-04"], mark: "checked" },
+          { cells: ["Dvi panašios sutartys per trejus metus", "Dvi sutartys su pirkėjų atsiliepimais"], mark: "checked" },
+          { cells: ["Garantija ne trumpesnė nei 24 mėn.", "Pasiūlyme nurodyta 36 mėn."], mark: "checked" },
+          { cells: ["Montuotojas turi darbų aukštyje pažymėjimą", "Pažymėjimas galiojo iki 2026-10-31"], mark: "open" },
+        ],
+      },
+    ],
+    remarks: [
+      { label: "Kaina", value: "Pagal 2026 m. kainoraštį" },
+      { label: "Pasiūlymo forma", value: "Užpildyta" },
+    ],
+    open: "Montuotojo darbų aukštyje pažymėjimas nebegalioja. Nurodyti kitą darbuotoją ar laukti, kol jį atnaujins?",
+    checkedOn: "2026-12-09",
+  },
+  en: {
+    caption: "A tender’s requirements and the documents that prove them",
+    title: "Tender requirements list",
+    meta: "Tender No. 1111 · 2026-12-08",
+    parties: [
+      { label: "Buyer", lines: [seller.name, `Co. code ${seller.code}`] },
+      { label: "Subject", lines: ["Supply and fitting of warehouse shelving", "Bids due 2026-12-18"] },
+    ],
+    tables: [
+      {
+        columns: ["Requirement", "Proved by"],
+        figures: false,
+        rows: [
+          { cells: ["No tax arrears", "VMI certificate, 2026-12-04"], mark: "checked" },
+          { cells: ["No Sodra arrears", "Sodra certificate, 2026-12-04"], mark: "checked" },
+          { cells: ["Two similar contracts in three years", "Two contracts with buyers’ references"], mark: "checked" },
+          { cells: ["A warranty of at least 24 months", "The bid offers 36 months"], mark: "checked" },
+          { cells: ["The fitter holds a work-at-height certificate", "Certificate valid until 2026-10-31"], mark: "open" },
+        ],
+      },
+    ],
+    remarks: [
+      { label: "Price", value: "From the 2026 price list" },
+      { label: "Bid form", value: "Filled in" },
+    ],
+    open: "The fitter’s work-at-height certificate has lapsed. Name another fitter, or wait for the renewal?",
+    checkedOn: "2026-12-09",
+  },
+});
+
+/* HR administration: a new employee's paperwork before the first day, one
+ * item waiting for the client to say who gives the safety briefing. */
+export const onboardingDocument: Localized<WorkDocument> = localized<WorkDocument>({
+  lt: {
+    caption: "Naujo darbuotojo priėmimo dokumentai",
+    title: "Priėmimo į darbą dokumentai",
+    meta: "2026-12-11",
+    parties: [
+      { label: "Darbuotojas", lines: ["Vardenis Pavardenis", "Sandėlio operatorius", "Pradeda 2026-12-15"] },
+      { label: "Darbdavys", lines: [client.name, `Įm. k. ${client.code}`] },
+    ],
+    tables: [
+      {
+        columns: ["Dokumentas", "Būsena"],
+        figures: false,
+        rows: [
+          { cells: ["Darbo sutartis", "Parengta pagal jūsų šabloną"], mark: "checked" },
+          { cells: ["Įsakymas dėl priėmimo", "Parengtas"], mark: "checked" },
+          { cells: ["Pranešimas „Sodrai“", "Parengtas pateikti"], mark: "checked" },
+          { cells: ["Supažindinimas su darbo tvarkos taisyklėmis", "Lapas parengtas"], mark: "checked" },
+          { cells: ["Banko sąskaita darbo užmokesčiui", "Gauta iš anketos"], mark: "checked" },
+          { cells: ["Darbų saugos instruktažas", "Nenurodyta, kas jį praves"], mark: "open" },
+        ],
+      },
+    ],
+    remarks: [
+      { label: "Darbo laiko režimas", value: "Suminė darbo laiko apskaita" },
+      { label: "Išbandymo laikotarpis", value: "3 mėn." },
+    ],
+    open: "Kas ir kada praves darbų saugos instruktažą pirmąją darbo dieną?",
+    checkedOn: "2026-12-11",
+  },
+  en: {
+    caption: "A new employee’s paperwork",
+    title: "Onboarding documents",
+    meta: "2026-12-11",
+    parties: [
+      { label: "Employee", lines: ["Vardenis Pavardenis", "Warehouse operator", "Starts 2026-12-15"] },
+      { label: "Employer", lines: [client.name, `Co. code ${client.code}`] },
+    ],
+    tables: [
+      {
+        columns: ["Document", "Status"],
+        figures: false,
+        rows: [
+          { cells: ["Employment contract", "Drafted from your template"], mark: "checked" },
+          { cells: ["Hiring order", "Drafted"], mark: "checked" },
+          { cells: ["Sodra notice", "Ready to submit"], mark: "checked" },
+          { cells: ["Work rules acknowledgement", "Sheet drafted"], mark: "checked" },
+          { cells: ["Bank account for pay", "Taken from the form"], mark: "checked" },
+          { cells: ["Health and safety briefing", "Nobody named to give it"], mark: "open" },
+        ],
+      },
+    ],
+    remarks: [
+      { label: "Working time", value: "Hours averaged over a reference period" },
+      { label: "Probation", value: "3 months" },
+    ],
+    open: "Who gives the health and safety briefing on the first day, and when?",
+    checkedOn: "2026-12-11",
   },
 });
 

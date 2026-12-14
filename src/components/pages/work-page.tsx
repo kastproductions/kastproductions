@@ -28,24 +28,24 @@ import {
 import { cn } from "@/lib/utils";
 
 /*
- * One kind of work, in either language (ADR-0011, spec "Work pages"). The
- * first screen holds the heading, the lede and the trial beside a made-up
- * document of that work. Then each section takes its own form: what the
+ * One function, in either language (ADR-0011, ADR-0012). The first screen
+ * holds the heading, the lede and the trial beside a made-up document of
+ * that work. Then each section takes its own form: what the
  * client sends as a list of enclosures with the forms they come in; the
  * agent's steps as a ruled, numbered sequence; what is checked as the
  * checker's list on a sheet; where the work stops for a person, and who
  * prepares, checks and signs, as the foot of a document; the price rule as
  * one statement; and the trial on the closing block.
  *
- * The six work pages share this markup, so their words are on the work
- * records in `work.ts` and their documents in `work-documents.ts`; only the
+ * The six function pages share this markup, so their words are on the
+ * function records in `work.ts` and their documents in `work-documents.ts`; only the
  * section names, which every work page prints, are here (ADR-0004).
  */
 const words = localized({
   lt: {
     back: "Visi darbai",
     send: "Ką atsiunčiate",
-    sendNote: "Bandymui užtenka vieno mėnesio dokumentų. Agentas dirba toje sistemoje, kurią jau naudojate, ir nieko naujo diegti nereikia.",
+    sendNote: "Bandymui užtenka vieno mėnesio dokumentų ar užklausų. Agentas dirba toje sistemoje, kurią jau naudojate, ir nieko naujo diegti nereikia.",
     format: "Forma",
     steps: "Ką daro agentas",
     stepsNote: "Agentas kaskart atlieka tuos pačius žingsnius ta pačia tvarka.",
@@ -57,12 +57,12 @@ const words = localized({
     stopsNote: "Tokiais atvejais agentas nespėlioja, o klausia jūsų, ir kol neatsakysite, darbas toliau nejuda.",
     price: "Kaina",
     closing: "Išbandykite su savo dokumentais",
-    closingNote: "Laiško juodraštis jau parengtas: parašykite, maždaug kiek dokumentų susidaro per mėnesį ir kokią sistemą naudojate.",
+    closingNote: "Laiško juodraštis jau parengtas: parašykite, maždaug kiek dokumentų ar užklausų susidaro per mėnesį ir kokią sistemą naudojate.",
   },
   en: {
     back: "All the work we take on",
     send: "What you send",
-    sendNote: "One month’s documents are enough for the trial. The agent works in the system you already use, and there is nothing new to install.",
+    sendNote: "One month’s documents or requests are enough for the trial. The agent works in the system you already use, and there is nothing new to install.",
     format: "Form",
     steps: "What the agent does",
     stepsNote: "The agent follows the same steps in the same order every time.",
@@ -74,19 +74,18 @@ const words = localized({
     stopsNote: "In these cases the agent asks you instead of guessing, and the work waits for your answer.",
     price: "The price",
     closing: "Try it on your own documents",
-    closingNote: "The email is already drafted: add roughly how many documents you handle a month and which system you use.",
+    closingNote: "The email is already drafted: add roughly how many documents or requests you handle a month and which system you use.",
   },
 });
 
 export function WorkPage({ entry, locale }: { entry: WorkPageEntry; locale: Locale }) {
   const labels = words[locale];
   const copy = entry.copy[locale];
-  const subject = workTrialSubject(locale, entry.work);
+  const subject = workTrialSubject(locale, entry.workFunction);
   /* Who prepares and who checks are the same on every page, so they are
-   * the home page's words; who signs is this work's own, or, where no law
-   * or rule puts a sign-off on a person, the home page's general line. */
-  const [prepares, checks, signs] = home[locale].checks.roles;
-  const signatures = [prepares, checks, copy.signatory ?? signs];
+   * the home page's words; who signs or decides is this function's own. */
+  const [prepares, checks] = home[locale].checks.roles;
+  const signatures = [prepares, checks, copy.signatory];
   return (
     <PageShell page={entry.record[locale]}>
       <PageHero aria-labelledby="work-title" aside={<WorkDocumentArtefact document={copy.document} locale={locale} />}>

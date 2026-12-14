@@ -1,6 +1,6 @@
 # KastProductions
 
-Website for KastProductions, Vilnius, Lithuania. KastProductions delivers finished back-office work to Lithuanian companies: bookkeeping, invoices, payroll, order administration, financial reporting, KYC/AML checks and more. An AI agent does most of the work, the founder checks every result and answers for it, and the client pays one fixed monthly fee, lower than the cost of the role, after a free two-week trial on its real documents. Documents stay in the EU.
+Website for KastProductions, Vilnius, Lithuania. KastProductions delivers finished repetitive work to Lithuanian companies in any sector, named by function: orders and logistics, customer requests, sales administration, finance and accounting, HR administration, compliance and checks (ADR-0012). An AI agent does most of the work, the founder checks every result and answers for it, and the client pays one fixed monthly fee, lower than the cost of the role, after a free two-week trial on its real documents. Documents stay in the EU.
 
 The site is Lithuanian at `/` and English under `/en`, with a twin of every page in each language.
 
@@ -18,7 +18,7 @@ Read `PRODUCT.md` (what is sold, to whom, what the site must never claim), `CONT
 
 ## The design
 
-The design is called Ledger (ADR-0011): a white page and near-black ink on a twelve-column grid, sections divided by full-width ink rules, headings in Newsreader set large and flush left at a regular weight, body and controls in Schibsted Grotesk, and one red-pen vermilion (`pen`, `#b8380e`). The home page's first screen shows the work itself: a Lithuanian PVM invoice set as paper, the ledger entry it became and the checker's red ticks, labelled as an example. `DESIGN.md` is the full system and `PRODUCT.md` the brief; read both before a design change. Every page follows the same rules, and breaking one is a bug (`tests/anti-slop.test.ts` holds the ones the built HTML can show).
+The design is called Ledger (ADR-0011): a white page and near-black ink on a twelve-column grid, sections divided by full-width ink rules, headings in Newsreader set large and flush left at a regular weight, body and controls in Schibsted Grotesk, and one red-pen vermilion (`pen`, `#b8380e`). The home page's first screen shows the work itself: one day's work log across the six functions set as paper, what came in and what was done, with the checker's red ticks, labelled as an example. `DESIGN.md` is the full system and `PRODUCT.md` the brief; read both before a design change. Every page follows the same rules, and breaking one is a bug (`tests/anti-slop.test.ts` holds the ones the built HTML can show).
 
 1. **Rules and the grid are the structure.** A `Section` is one course of the page under a full-width ink rule, holding the twelve-column grid (`grid-page`). Nothing is boxed, tinted, rounded or lifted on a shadow; corners are square everywhere. The only surfaces are the document artefacts (`sheet`) and the one closing block.
 2. **Each section has its own form.** A four-cell grid, an index, a timeline, a signature row, a ledger table: no two sections of a page share one, and no list is set as check-mark bullets.
@@ -70,9 +70,9 @@ src/app/
   (lt)/
     layout.tsx           # Root layout of every Lithuanian page
     page.tsx             # / (the home page)
-    buhalterine-apskaita/, saskaitu-apdorojimas/, darbo-uzmokestis/,
-    uzsakymu-administravimas/, finansines-ataskaitos/, kyc-aml-patikros/
-                         # The six work pages
+    uzsakymai-ir-logistika/, klientu-uzklausos/, pardavimu-administravimas/,
+    finansai-ir-apskaita/, personalo-administravimas/, atitiktis-ir-patikros/
+                         # The six function pages
     apie/, kontaktai/    # About, contact
     privatumas/, salygos/, rekvizitai/
                          # Privacy, terms, imprint
@@ -106,13 +106,13 @@ src/content/             # Every fact and every shared word, in both languages
                          #   clients, references), the trial action, the price rule, and
                          #   the words of the header and the footer
   home.ts                # The home page's records and every word it prints, the FAQ included
-  work.ts                # The eleven kinds of work; the six with pages, each with its
+  work.ts                # The sectors, and the six functions, each with its page's
                          #   records and copy (`workPageList`)
-  work-documents.ts      # The made-up document each work page shows in its hero
+  work-documents.ts      # The made-up document each function page shows in its hero
   pages.ts               # The records of about, contact and the legal pages
 src/components/
   pages/                 # One component per kind of page, drawn in either language:
-                         #   home, work-page (all six), about, contact, privacy, terms,
+                         #   home, work-page (all six functions), about, contact, privacy, terms,
                          #   imprint, legal-document (what the legal pages share) and
                          #   document-page (the reading column and contents of contact,
                          #   privacy, terms and imprint)
@@ -126,8 +126,8 @@ src/components/
                          #   TrialBlock (the one action, the one colour block)
   document.tsx           # The parts of a document artefact: Artefact, ExampleLabel,
                          #   Paper, PaperHead, PaperLabel, Figure, PenTick, CheckedBy
-  hero-invoice.tsx       # The home hero's invoice and ledger entry, the page's one entrance
-  work-document.tsx      # A work page's hero document, set from `work-documents.ts`
+  hero-work-log.tsx      # The home hero's work log, the page's one entrance
+  work-document.tsx      # A function page's hero document, set from `work-documents.ts`
   clients-strip.tsx      # The companies the founder built software for (about page)
   analytics.tsx          # Vercel Web Analytics tags, and one event per mailto click
   ui/                    # shadcn/ui components (accordion, button, sheet)
@@ -166,8 +166,9 @@ tests/
                             #   no offer; the logo; the profiles
   page-graph.test.ts        # Each page's own node: date, language, breadcrumb, no price
   questions.test.ts         # The questions a page prints are its FAQ node, and only those
-  home.test.ts              # The home page's section order, its artefact, its work links
-  work-pages.test.ts        # The six work pages: numbered steps, a document in the hero,
+  home.test.ts              # The home page's section order, its artefact (no accounting word
+                            #   in the hero), its function links and their sectors
+  work-pages.test.ts        # The six function pages: numbered steps, a document in the hero,
                             #   the trial mail named for the work, the way back to the list
   about.test.ts, contact.test.ts, legal.test.ts
                             # Who answers, how to write, the legal pages and the register
@@ -232,19 +233,19 @@ A page is one pair of records and two route files, one per language.
 
 Nothing else moves: the canonical, the alternates, the language switch, the unfurl fields, the sitemap entry with its date, the `llms.txt` lines, the graph nodes and the suite's coverage all follow from the records. A record's title is the page's own and `pageMetadata` puts the brand after it, so keep the two under about 60 characters, and the description under 160. The date is the day the copy last changed (`git log -1 --date=short -- <file>`), so editing the words on a page means editing its date in the same commit.
 
-## Adding a kind of work
+## Adding a function
 
-`work` in `src/content/work.ts` lists every kind of work we take, in both languages, named the way a vacancy names it. Each one must pass the fit test in `CONTEXT.md`. A kind of work without a page is one entry there: the home page lists it.
+`workPageList` in `src/content/work.ts` lists the functions, in both languages, each with its page. A function groups kinds of work that each pass the fit test in `CONTEXT.md`; a new kind of work usually belongs inside an existing function as an example in its copy, not on a page of its own.
 
-A kind of work with a page is an entry in `workPageList` as well: the `work` it is about (found by its English name with `workNamed`), its record pair, and its copy in both languages (`WorkPageCopy`: heading, lede, what the client sends, the steps, what is checked, where it stops for a person, the signatory, an example hand-back). Then add the two route files:
+A new function is an entry in `workPageList`: the `workFunction` (name, one-line summary, and two or three `sectors` where the work is common), its record pair, and its copy in both languages (`WorkPageCopy`: heading, lede, what the client sends, the steps, what is checked, where it stops for a person, the signatory, an example hand-back from `work-documents.ts`). Then add the two route files:
 
 ```tsx
-// src/app/(en)/en/bookkeeping/page.tsx
+// src/app/(en)/en/hr-administration/page.tsx
 import { WorkPage } from "@/components/pages/work-page";
 import { workPageAt } from "@/content";
 import { pageMetadata } from "../../../head-directives";
 
-const entry = workPageAt("/en/bookkeeping");
+const entry = workPageAt("/en/hr-administration");
 
 export const metadata = pageMetadata(entry.record.en);
 
@@ -253,7 +254,7 @@ export default function Page() {
 }
 ```
 
-`workPages` is derived from `workPageList`, so the footer, the home page's link to it, the sitemap, `llms.txt`, the graph's `serviceType` and the suite pick it up. The trial mail from the page is titled with the work's name (`workTrialSubject`).
+`workPages` is derived from `workPageList`, so the footer, the home page's link to it, the sitemap, `llms.txt`, the graph's `serviceType` and the suite pick it up. The trial mail from the page is titled with the function's name (`workTrialSubject`).
 
 ## Claims
 
@@ -261,7 +262,7 @@ Every claim on the page is either verifiable or labelled as an example.
 
 Real, and may be stated as fact: the 17 companies the founder built software for and the 6 references about him, quoted as written in English in both languages; the register entry; the data residency facts (EU servers, Claude through the AWS Bedrock EU region, the agent on the client's own servers on request). The companies and references are evidence of who does the work, not clients of this offer, and every page that prints them heads them as his software career.
 
-Synthetic, and labelled wherever a reader could read it as fact: the hero's invoice and ledger entry on the home page (seller "UAB „Pavyzdys“", placeholder company codes) and the document in each work page's hero (`src/content/work-documents.ts`, whose company and VAT codes are one repeated digit so they can never match a register entry). Each is an `Artefact` from `src/components/document.tsx`, which prints a visible "Pavyzdys" / "Example" label (`ExampleLabel`, the word from `chrome.example`) and carries `data-example`, which `tests/examples.test.ts` holds to the label. A new synthetic part takes the same mark. There is no client, case study, metric or testimonial for this offer yet. Do not invent one, and do not put an invented figure in a slot that reads as a statistic.
+Synthetic, and labelled wherever a reader could read it as fact: the hero's work log on the home page and the document in each function page's hero (`src/content/work-documents.ts`, whose company and VAT codes are one repeated digit so they can never match a register entry). Each is an `Artefact` from `src/components/document.tsx`, which prints a visible "Pavyzdys" / "Example" label (`ExampleLabel`, the word from `chrome.example`) and carries `data-example`, which `tests/examples.test.ts` holds to the label. A new synthetic part takes the same mark. There is no client, case study, metric or testimonial for this offer yet. Do not invent one, and do not put an invented figure in a slot that reads as a statistic.
 
 The legal pages state nothing the company cannot back: no certification, no audited standard, no insurance, no "GDPR compliant". `tests/legal.test.ts` fails a page that claims one.
 
@@ -271,7 +272,7 @@ Other people's names belong to them. Claude and AWS are named in text where data
 
 The site is a static export (`output: "export"` in `next.config.ts`). Vercel hosts production and pull request previews from `./out`.
 
-`vercel.json` carries the permanent redirects for every URL the old site served (ADR-0008): the retired pages go to `/` (or, for `/failed-payment-recovery`, to the invoice processing page), the old English `/about`, `/contact`, `/privacy`, `/terms` and `/imprint` go to their `/en/...` twins, and the two old unfurl image URLs (`/og.png`, `/opengraph-image`) go to `/unfurl.png`. `tests/redirects.test.ts` lists the retired paths itself, so a redirect dropped from the file fails there.
+`vercel.json` carries the permanent redirects for every URL the old site served (ADR-0008): the retired pages go to `/`, the per-role work pages of ADR-0008 (and `/failed-payment-recovery`) go to the function page that now covers them (ADR-0012), the old English `/about`, `/contact`, `/privacy`, `/terms` and `/imprint` go to their `/en/...` twins, and the two old unfurl image URLs (`/og.png`, `/opengraph-image`) go to `/unfurl.png`. `tests/redirects.test.ts` lists the retired paths itself, so a redirect dropped from the file fails there.
 
 No `Content-Type` header is needed. `llms.txt` and the two `unfurl.png` cards are written under their own names, extension and all, so a static host reads the type off the extension. The cards are route handlers rather than the `opengraph-image` file convention, because inside a route group Next.js appends a hash to a metadata route's path; `src/app/unfurl-card.tsx` explains.
 
@@ -283,7 +284,7 @@ The site counts visits with Vercel Web Analytics (ADR-0002). The processor is Ve
 
 `src/components/analytics.tsx` writes two tags into every page the build emits: the queue stub Vercel documents for plain HTML, and a deferred `script` tag for `/_vercel/insights/script.js`. The deployment serves that path itself, so no third-party host is contacted, and the path exists only once Web Analytics is turned on for the project in the Vercel dashboard. An ad blocker that blocks `/_vercel/insights/*` drops the visit.
 
-Every call to action is a `mailto:` link (there is no booking tool and no form), so a click on one is the nearest thing to a conversion the site can observe. One delegated listener counts them all as a `mailto` event. Its `door` is the mail subject the link carries, which names the page's work ("Nemokamas bandymas: Buhalterinė apskaita") or the trial, and its `page` is the path the reader clicked from. Custom events need a Vercel Pro plan. Page views do not, so a project on the Hobby plan counts visits and drops events.
+Every call to action is a `mailto:` link (there is no booking tool and no form), so a click on one is the nearest thing to a conversion the site can observe. One delegated listener counts them all as a `mailto` event. Its `door` is the mail subject the link carries, which names the page's work ("Nemokamas bandymas: Klientų užklausos") or the trial, and its `page` is the path the reader clicked from. Custom events need a Vercel Pro plan. Page views do not, so a project on the Hobby plan counts visits and drops events.
 
 ## Environment Variables
 

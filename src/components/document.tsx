@@ -1,12 +1,12 @@
-import { createLucideIcon } from "lucide-react";
+import { CircleIcon, createLucideIcon } from "lucide-react";
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { chrome, type Locale } from "@/content";
 import { cn } from "@/lib/utils";
 
 /*
  * The parts a document artefact is set from (ADR-0011): every example the
- * site shows is a real-looking paper (an invoice, a ledger entry, a payslip,
- * a file note), set on `sheet` with hairlines between its rows and its
+ * site shows is a real-looking paper (a work log, an order confirmation, an
+ * invoice and its ledger entry, a file note), set on `sheet` with hairlines between its rows and its
  * figures in tabular numerals (`Figure`), and marked by the checker's red
  * pen.
  *
@@ -153,6 +153,29 @@ export function CheckedBy({
         {label}: <b className="font-semibold">{name}</b>
       </span>
       {date ? <span className="ml-auto whitespace-nowrap text-prose">{date}</span> : null}
+    </p>
+  );
+}
+
+/* The open ring beside a line that waits for the client's decision, and
+ * what it means, for a screen reader. */
+export function OpenMark({ label, className }: { label: string; className?: string }) {
+  return (
+    <>
+      <CircleIcon aria-hidden="true" className={cn("size-4 shrink-0 text-faint", className)} />
+      <span className="sr-only">{label}</span>
+    </>
+  );
+}
+
+/* The one question a hand-back leaves for the client, under its ring. */
+export function OpenQuestion({ label, question, className }: { label: string; question: string; className?: string }) {
+  return (
+    <p className={cn("flex gap-2.5", className)}>
+      <CircleIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-faint" />
+      <span>
+        <b className="font-semibold">{label}:</b> {question}
+      </span>
     </p>
   );
 }

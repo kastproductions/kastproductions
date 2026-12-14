@@ -1,6 +1,6 @@
 ---
 name: KastProductions
-description: Ledger. A Swiss twelve-column grid on white, full-width ink rules, Newsreader set large and flush left, a real Lithuanian invoice as the hero, and one red pen for the checker's tick, the primary action and the closing block.
+description: Ledger. A Swiss twelve-column grid on white, full-width ink rules, Newsreader set large and flush left, a paper work log as the hero, and one red pen for the checker's tick, the primary action and the closing block.
 colors:
   paper: "#ffffff"
   ink: "#121212"
@@ -107,9 +107,9 @@ components:
 
 **Creative North Star: "Ledger"**
 
-The site sells finished back-office work that a named person checks and answers for, to a finance or operations lead at a Lithuanian company. The design is built from the material of that work: paper documents, ledger rules and the checker's red pen. ADR-0011 records the choice and what it replaced (Checked, which the owner called generated-looking).
+The site sells finished repetitive work that a named person checks and answers for, to an operations, service, sales, HR or finance lead at a Lithuanian company in any sector (ADR-0012). The design is built from the material of that work: paper documents, ledger rules and the checker's red pen. ADR-0011 records the choice and what it replaced (Checked, which the owner called generated-looking).
 
-Its composition comes from Swiss editorial pages (the Gosteli-Archiv site was the reference): an oversized serif set flush left on a strict column grid, full-width ink rules between sections, an extreme jump in scale between display and body, and one full-bleed colour block. Its idea comes from the work: the home page's first screen shows a Lithuanian PVM invoice set as paper, the ledger entry it became, and the red ticks of the person who checked it, labelled "Pavyzdys" / "Example".
+Its composition comes from Swiss editorial pages (the Gosteli-Archiv site was the reference): an oversized serif set flush left on a strict column grid, full-width ink rules between sections, an extreme jump in scale between display and body, and one full-bleed colour block. Its idea comes from the work: the home page's first screen shows one day's work log set as paper, a line for each function with what came in and what was done, and the red ticks of the person who checked it, labelled "Pavyzdys" / "Example".
 
 The tone is calm, exact and plain. Nothing floats, glows or rounds off. There is one theme, and it is light.
 
@@ -181,9 +181,9 @@ Content sits in `wrap` (at most 85rem inside margins of 20–56px) on `grid-page
 
 A page is a stack of `Section`s, each under a full-width ink rule. The first screen is `PageHero`: the copy (h1, lede, action) in columns 1–7 and the page's document artefact in columns 8–12, after the action on a phone; a page with no artefact lets the copy run to column 10. The last is `TrialBlock`.
 
-### A work page's forms
+### A function page's forms
 
-1. Hero: the back link, heading, lede and trial; the work's own document right (an invoice and its entry, an invoice matched to its order, a payslip, an order confirmation, a variance table, a KYC file note), its ticks the page's one entrance.
+1. Hero: the back link, heading, lede and trial; the function's own document right (an emailed order entered as ERP lines, a morning's request queue, a tender requirements list, an invoice and its entry, a new employee's paperwork, a KYC file note), its ticks the page's one entrance.
 2. What you send: a list of enclosures across the page, the form each comes in as a plain tag.
 3. What the agent does: a numbered sequence under ink rules, five in a row or six in two rows of three.
 4. What I check: the checker's list on a sheet, a red tick beside each line.
@@ -196,9 +196,9 @@ Breakpoints: `sm` 35.0625rem, `md` 55.0625rem, `lg` 67.5625rem. Every page reads
 
 ### The home page's forms
 
-1. Hero: heading, lede, the pen button with "Kaip tai vyksta" / "How it works"; the invoice artefact right.
+1. Hero: heading, lede, the pen button with "Kaip tai vyksta" / "How it works"; the work log artefact right (a table of time and function, what came in, what was done; on a phone each line stacks under its time).
 2. Fit test: the label in columns 1–3, four cells across 4–12 between vertical rules, each a serif statement under a red tick.
-3. Work index: a table of contents; each kind with a page is a ruled row (serif name, one-line description, arrow) and the row is the link; the kinds without a page follow, quieter, in the sans.
+3. Work index: a table of contents; each function is a ruled row (serif name with its sectors under it in small sans, one-line description, arrow) and the row is the link; under it the six sectors as a grid of ruled cells, quieter, in the sans.
 4. How it works: a timeline, one ink line across the grid with a tick down at each stop; it runs down the left edge on a phone.
 5. Who checks and who signs: a signature row like the foot of a document (`Signatures`).
 6. Data: one full-width statement under a plain label.
@@ -212,7 +212,7 @@ Breakpoints: `sm` 35.0625rem, `md` 55.0625rem, `lg` 67.5625rem. Every page reads
 - **Buttons** (`src/components/ui/button.tsx`): square. `default` is the pen with white type (the trial, one per view); `outline` an ink edge on paper (the header's trial, the menu button); `paper` white with ink type, on the pen block.
 - **The trial action** (`TrialAction` in `src/components/section.tsx`): the pen button, the trial promise and the mailbox in plain text. `TrialBlock` closes a page with it on the pen.
 - **Links**: ink with an underline; a link that leads on (`PullLink`) turns to the pen on hover.
-- **Document parts** (`src/components/document.tsx`): `Artefact` (the figure, its `ExampleLabel` and caption, `data-example`, and `data-entrance` for the page's one entrance), `Paper` (the sheet), `PaperHead`, `PaperLabel`, `Figure`, `PenTick` (the checker's tick, an icon built with lucide-react's factory) and `CheckedBy` (the checker's line). The home page's invoice is `src/components/hero-invoice.tsx`. Each work page's document is `src/components/work-document.tsx`, set from its record in `src/content/work-documents.ts`: the parties, the tables, a tick beside each line the checker matched and an open ring beside the one that waits for the client, the question it leaves, and the checker's line. Every company or VAT code in an example is one repeated digit (111111111, LT222222222222), and a currency stands in a column or row heading, never beside a figure.
+- **Document parts** (`src/components/document.tsx`): `Artefact` (the figure, its `ExampleLabel` and caption, `data-example`, and `data-entrance` for the page's one entrance), `Paper` (the sheet), `PaperHead`, `PaperLabel`, `Figure`, `PenTick` (the checker's tick, an icon built with lucide-react's factory) and `CheckedBy` (the checker's line). The home page's work log is `src/components/hero-work-log.tsx`. Each function page's document is `src/components/work-document.tsx`, set from its record in `src/content/work-documents.ts`: the parties, the tables, a tick beside each line the checker matched and an open ring beside the one that waits for the client, the question it leaves, and the checker's line. Every company or VAT code in an example is one repeated digit (111111111, LT222222222222), and a currency stands in a column or row heading, never beside a figure.
 - **Document page** (`src/components/pages/document-page.tsx`): contact, privacy, terms and imprint. The text in one 65ch reading column, its contents listed on the left from md.
 - **Accordion** (`src/components/ui/accordion.tsx`): questions in the serif between ink rules, a plus that turns to a cross.
 - **Header**: the wordmark left; the page links, the language switch (printed in the language it leads to) and the outline trial right; a full-width ink rule under it. Below `md` the links fold into a sheet.
@@ -220,7 +220,7 @@ Breakpoints: `sm` 35.0625rem, `md` 55.0625rem, `lg` 67.5625rem. Every page reads
 
 ## Motion
 
-One entrance a page at most, on the home page and each work page: the checker's ticks draw themselves on the hero document (on the home page the invoice and the entry), one after another, ending on "Patikrino: Karolis Stulgys" (`animate-tick`, staggered through `--tick-delay`, inside the artefact's `data-entrance`). Each tick's path is measured as 1 and the dash runs from all gap to all line, so at rest, and with `prefers-reduced-motion: reduce` (which turns every animation off), the tick stands drawn. Nothing else moves unless a reader asks it to.
+One entrance a page at most, on the home page and each function page: the checker's ticks draw themselves on the hero document (on the home page the work log), one after another, ending on "Patikrino: Karolis Stulgys" (`animate-tick`, staggered through `--tick-delay`, inside the artefact's `data-entrance`). Each tick's path is measured as 1 and the dash runs from all gap to all line, so at rest, and with `prefers-reduced-motion: reduce` (which turns every animation off), the tick stands drawn. Nothing else moves unless a reader asks it to.
 
 ## Do's and don'ts
 

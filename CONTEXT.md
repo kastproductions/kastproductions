@@ -1,16 +1,24 @@
 # KastProductions
 
-KastProductions delivers finished back-office work to Lithuanian companies. An AI agent does most of the work, and the founder checks every result and answers for it. This glossary fixes the words the site, the code and the outreach use, so no sentence leaves a reader guessing what is sold.
+KastProductions delivers finished repetitive work to Lithuanian companies in any sector. An AI agent does most of the work, and the founder checks every result and answers for it. This glossary fixes the words the site, the code and the outreach use, so no sentence leaves a reader guessing what is sold.
 
 ## The offer
 
 **Finished work**:
-What a client buys: the output of one kind of back-office work, done, checked and handed back every month. It is never software, a licence or an agent the client runs.
+What a client buys: the output of one kind of repetitive work, done, checked and handed back every month. It is never software, a licence or an agent the client runs.
 _Avoid_: solution, automation, AI tool, software, platform, agent development
 
 **Work**:
-One kind of back-office work a company pays a person to do today, named the way that company names the role: bookkeeping, invoices, payroll, order administration, financial reporting, KYC/AML checks, and the rest. Each one passes the **fit test**.
+One kind of repetitive work a company pays a person to do today, in any sector, named the way that company names the role: order entry, the support inbox, quotes and tenders, invoices, payroll, onboarding paperwork, KYC checks, and the rest. Each one passes the **fit test** and belongs to one **function**.
 _Avoid_: job (the old site's word), use case, service, vertical, task
+
+**Function**:
+A group of **work** done by one kind of team, whatever the sector: orders and logistics, customer requests, sales administration, finance and accounting, HR administration, compliance and checks. The site names the work by function and gives each one page; the reader sees it as an area of work ("darbo sritis").
+_Avoid_: department, vertical, industry, solution area
+
+**Sector**:
+An industry where a **function**'s work is common: logistics and transport, wholesale and e-commerce, manufacturing, financial services and fintech, insurance, professional services. The site names sectors only as where the work exists, never as clients.
+_Avoid_: vertical, market, client list
 
 **Fit test**:
 The four conditions a piece of **work** must meet before we take it: a person is paid to do it today, it repeats every month, a mistake in it is expensive, and an agent can do most of it while a person checks and signs.

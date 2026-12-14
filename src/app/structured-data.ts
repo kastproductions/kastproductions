@@ -22,7 +22,7 @@ import {
   pageUrl,
   siteUrl,
   termsPage,
-  work,
+  workFunctions,
 } from "@/content";
 
 /* A question a page answers, in the words it prints. */
@@ -97,15 +97,7 @@ const organization = (locale: Locale): GraphNode => ({
    * entity exists off this website. The founder's personal profiles are his,
    * and stay on the Person node. */
   sameAs: companyProfiles,
-  knowsAbout: [
-    "Bookkeeping",
-    "Invoice processing",
-    "Payroll",
-    "Order administration",
-    "Financial reporting",
-    "KYC and AML checks",
-    "AI agents",
-  ],
+  knowsAbout: [...workFunctions.map((item) => item.name.en), "AI agents"],
   logo: {
     "@type": "ImageObject",
     url: `${siteUrl}${logo.path}`,
@@ -140,13 +132,13 @@ const website = (locale: Locale): GraphNode => ({
  * work"). A machine reads it and no page prints it, so it is written here
  * rather than in the content module. */
 const serviceName = localized({
-  lt: "Atliktas buhalterinis ir administracinis darbas",
-  en: "Finished back-office work",
+  lt: "Atliktas pasikartojantis darbas",
+  en: "Finished repetitive work",
 });
 
 /*
  * The one thing the company sells (ADR-0008): the finished work, in
- * Lithuania, for a monthly fee set after the trial. The kinds of work are
+ * Lithuania, for a monthly fee set after the trial. The six functions are
  * its types, in the reader's language. There is no `offers`: the fee is set
  * from the volume the trial shows, so any price here would be one no client
  * is quoted. The terms page states how the service is sold.
@@ -159,7 +151,7 @@ const service = (locale: Locale): GraphNode => ({
   url: pageUrl(homeOf(locale).path),
   provider: { "@id": organizationId },
   areaServed: lithuania,
-  serviceType: work.map((item) => item.name[locale]),
+  serviceType: workFunctions.map((item) => item.name[locale]),
   termsOfService: pageUrl(termsPage[locale].path),
 });
 

@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-The record of what the KastProductions site sells, to whom, and what it must never claim. Rewritten on 2026-12-13 from the outreach in `kstulgys/lt-ai-jobs-leads` (`scripts/emails.py`), after the owner chose the new offer, the languages, the price rule and the look (ADR-0008, ADR-0009, ADR-0010).
+The record of what the KastProductions site sells, to whom, and what it must never claim. Rewritten on 2026-12-13 from the outreach in `kstulgys/lt-ai-jobs-leads` (`scripts/emails.py`), after the owner chose the new offer, the languages, the price rule and the look (ADR-0008, ADR-0009, ADR-0010), and widened on 2026-12-14 from finance to any sector (ADR-0012).
 
 ## Platform
 
@@ -10,15 +10,15 @@ web
 
 ## Users
 
-The buyer is a person at a Lithuanian company who is about to hire, or has just failed to hire, someone for back-office work: a CEO or owner of a small or mid-size company, a finance director or chief accountant, an operations or HR lead, a compliance lead at a fintech. Most arrive from an outreach email that names their own open vacancy, so they already know the pitch in one paragraph; the site has to make it believable. Others come from a search in Lithuanian ("buhalterinės apskaitos paslaugos", "sąskaitų apdorojimas", "darbo užmokesčio skaičiavimas") or from a peer. They read on a laptop at work or on a phone between meetings. Their job on the site is to decide, in a few minutes, whether the work will be done right, who answers for it, where their documents go, and what it costs compared with the hire.
+The buyer is a person at a company who is about to hire, or has just failed to hire, someone for repetitive work, in any sector: a CEO or owner of a small or mid-size company, an operations or logistics lead, a head of customer service, a sales or HR lead, a finance director or chief accountant, a compliance lead at a fintech or an insurer. Most arrive from an outreach email that names their own open vacancy, so they already know the pitch in one paragraph; the site has to make it believable. Others come from a search in Lithuanian ("užsakymų administravimas", "klientų aptarnavimas", "buhalterinės apskaitos paslaugos") or from a peer. They read on a laptop at work or on a phone between meetings. Their job on the site is to decide, in a few minutes, whether the work will be done right, who answers for it, where their documents go, and what it costs compared with the hire.
 
-A second reader is the English-speaking finance team at a Vilnius fintech or shared-service centre. The `/en` twin serves them.
+A second reader is the English-speaking team at a Vilnius fintech, logistics company or shared-service centre. The `/en` twin serves them.
 
 Crawlers, unfurl scrapers and answer engines are readers too. What they read from the built export is tested (ADR-0001).
 
 ## Product Purpose
 
-KastProductions is run by one founder in Vilnius, Lithuania. It delivers finished back-office work: an AI agent does most of it, the founder checks every result and answers for it, and the client pays one fixed monthly fee lower than the cost of the role. The site exists to make a buyer start the free two-week trial. Success is an email in the mailbox from a company that wants the trial on its real documents.
+KastProductions is run by one founder in Vilnius, Lithuania. It delivers finished repetitive work in any sector: an AI agent does most of it, the founder checks every result and answers for it, and the client pays one fixed monthly fee lower than the cost of the role. The site exists to make a buyer start the free two-week trial. Success is an email in the mailbox from a company that wants the trial on its real documents.
 
 ## Positioning
 
@@ -26,7 +26,7 @@ The client buys the finished work, not software: nothing to install, learn or ru
 
 ## Operating Context
 
-The work the site names: bookkeeping (source documents, purchase and sales invoices, bank reconciliation, monthly VAT and i.SAF), invoices (accounts payable and receivable, matching to orders, chasing overdue payments), payroll (pay, timesheets, holiday pay, Sodra and VMI filings), order administration, financial reporting (month-end pack, variances, consolidation prep), KYC/AML first-pass checks, credit control and collections, insurance claims intake, HR administration, public procurement documents and customs declarations. Calls to action are mailto links. There is no booking tool and no form.
+The site names the work by function, each with examples from several sectors (ADR-0012): orders and logistics (order entry, confirmations, CMR and shipping documents, load tracking, customs declarations), customer requests (the shared inbox, replies from the client's knowledge base, returns and complaints, the CRM), sales administration (quotes, the CRM, tender documents and submissions), finance and accounting (bookkeeping, invoices, payroll, credit control, the VAT return, month-end reports), HR administration (contracts, orders, Sodra notifications, timesheets, leave, onboarding) and compliance and checks (KYC/AML first pass, sanctions and PEP screening, contract review against a playbook, insurance claim documents). The sectors it names are where that work exists (logistics and transport, wholesale and e-commerce, manufacturing, financial services and fintech, insurance, professional services), never clients. Calls to action are mailto links. There is no booking tool and no form.
 
 ## Capabilities and Constraints
 

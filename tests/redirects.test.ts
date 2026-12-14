@@ -21,7 +21,28 @@ const config = JSON.parse(readFileSync(join(import.meta.dir, "..", "vercel.json"
   redirects: Redirect[];
 };
 
-/* The old offer's pages, the old English pages, and the two addresses the
+/* The per-role work pages of ADR-0008, each folded into the function page
+ * that now covers it (ADR-0012, spec "Redirects"). A saved link to one of
+ * them has to land on the work it was about, not on the home page. */
+const folded: Record<string, string> = {
+  "/buhalterine-apskaita": "/finansai-ir-apskaita",
+  "/saskaitu-apdorojimas": "/finansai-ir-apskaita",
+  "/darbo-uzmokestis": "/finansai-ir-apskaita",
+  "/finansines-ataskaitos": "/finansai-ir-apskaita",
+  "/uzsakymu-administravimas": "/uzsakymai-ir-logistika",
+  "/kyc-aml-patikros": "/atitiktis-ir-patikros",
+  "/en/bookkeeping": "/en/finance-and-accounting",
+  "/en/invoice-processing": "/en/finance-and-accounting",
+  "/en/payroll": "/en/finance-and-accounting",
+  "/en/financial-reporting": "/en/finance-and-accounting",
+  "/en/order-administration": "/en/orders-and-logistics",
+  "/en/kyc-aml-checks": "/en/compliance-and-checks",
+  "/failed-payment-recovery": "/finansai-ir-apskaita",
+  "/support-ticket-triage": "/klientu-uzklausos",
+};
+
+/* The old offer's pages, the old English pages, the per-role work pages
+ * folded into a function page, and the two addresses the
  * unfurl image used to have, which scrapers keep in their caches. */
 const retired = [
   "/custom",
@@ -34,7 +55,6 @@ const retired = [
   "/failed-payment-recovery",
   "/content-publishing",
   "/social-scheduling",
-  "/support-ticket-triage",
   "/shopify-operations",
   "/about",
   "/contact",
@@ -43,7 +63,15 @@ const retired = [
   "/imprint",
   "/og.png",
   "/opengraph-image",
+  ...Object.keys(folded).filter((path) => path !== "/failed-payment-recovery" && path !== "/support-ticket-triage"),
 ];
+
+for (const [source, destination] of Object.entries(folded)) {
+  test(`${source} lands on the function page that covers its work`, () => {
+    const found = config.redirects.find((redirect) => redirect.source === source);
+    expect(found?.destination).toBe(destination);
+  });
+}
 
 /* The file the export serves for a path, or `undefined` where it has none.
  * A page is `<path>.html` (the root is `index.html`); a file with an

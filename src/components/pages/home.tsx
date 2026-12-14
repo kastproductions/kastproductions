@@ -1,7 +1,7 @@
 import { ArrowDownIcon, ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import { PenTick } from "@/components/document";
-import { HeroInvoice } from "@/components/hero-invoice";
+import { HeroWorkLog } from "@/components/hero-work-log";
 import { PageShell } from "@/components/page-shell";
 import {
   HeroTitle,
@@ -35,18 +35,18 @@ import {
   priceRule,
   privacyPage,
   references,
-  type Work,
-  work,
+  type Sector,
+  sectorList,
   workListId,
-  workPageOf,
+  workPageList,
 } from "@/content";
 import { cn } from "@/lib/utils";
 
 /*
  * The home page, in either language (ADR-0011, spec "Home page
  * composition"). It makes the outreach email's promise believable in the
- * order a finance lead doubts it, and each section takes its own form: the
- * hero with the invoice artefact; the fit test as four ruled cells; the
+ * order a buyer doubts it, and each section takes its own form: the hero
+ * with the work log artefact; the fit test as four ruled cells; the
  * work as an index; the trial and the month as a timeline; who checks and
  * who signs as the foot of a document; the data line as one statement; the
  * price as a ledger table; who is behind it; the questions; and the one
@@ -74,12 +74,12 @@ export function HomePage({ locale }: { locale: Locale }) {
 }
 
 /* The first screen: the heading flush left at display size, the lede, the
- * trial and the way down to how it works; the invoice artefact in the
+ * trial and the way down to how it works; the work log artefact in the
  * right columns (after the action on a phone). */
 function Hero({ locale }: { locale: Locale }) {
   const words = home[locale].hero;
   return (
-    <PageHero aria-labelledby="hero-title" aside={<HeroInvoice locale={locale} />} id="hero">
+    <PageHero aria-labelledby="hero-title" aside={<HeroWorkLog locale={locale} />} id="hero">
       <HeroTitle id="hero-title">{words.heading}</HeroTitle>
       <Lede>{words.lede}</Lede>
       <TrialAction className="mt-2" locale={locale}>
@@ -123,68 +123,57 @@ function sentence(text: string, locale: Locale): string {
   return `${text.charAt(0).toLocaleUpperCase(locale)}${text.slice(1)}.`;
 }
 
-/* The page of a kind of work, where it has one. */
-function pageOf(item: Work, locale: Locale): string | undefined {
-  return workPageOf(item)?.[locale].path;
+/* A function's sectors as one line: "Gamyba, logistika ir transportas". */
+function sectorLine(list: Sector[], locale: Locale): string {
+  const names = list.map((sector) => sector[locale]);
+  return [names[0], ...names.slice(1).map((name) => name.charAt(0).toLocaleLowerCase(locale) + name.slice(1))].join(
+    ", ",
+  );
 }
 
-/* The work as a table of contents: each kind with a page is a row and the
- * row is the link; the kinds without a page follow, quieter, in the sans. */
+/* The six functions as a table of contents: each is a row, and the row is
+ * the link to its page, naming the sectors where that work is most common.
+ * Under it, every sector the work exists in, as a grid of ruled cells, and
+ * the offer to check work that is not listed. */
 function WorkIndex({ locale }: { locale: Locale }) {
   const words = home[locale].work;
-  /* The content module lists the six kinds with a page first (`work.ts`). */
-  const main = work.slice(0, 6);
-  const also = work.slice(6);
   return (
     <Section aria-labelledby="work-title" id={workListId} inner="gap-y-0">
       <SectionTitle className="pb-10" id="work-title">
         {words.main}
       </SectionTitle>
       <ul className="border-t border-rule">
-        {main.map((item) => {
-          const path = pageOf(item, locale);
-          const inner = (
-            <>
-              <span className="font-heading text-index transition-colors group-hover:text-pen md:col-span-6">
-                {item.name[locale]}
+        {workPageList.map(({ workFunction, record }) => (
+          <li className="border-b border-rule" key={record.en.path}>
+            <Link
+              className="group grid items-baseline gap-x-(--gutter) gap-y-2 py-6 no-underline md:grid-cols-12 md:py-7"
+              href={record[locale].path}
+            >
+              <span className="flex flex-col gap-2 md:col-span-6">
+                <span className="font-heading text-index transition-colors group-hover:text-pen">
+                  {workFunction.name[locale]}
+                </span>
+                <span className="text-note text-faint">{sectorLine(workFunction.sectors, locale)}</span>
               </span>
               <span className="max-w-[46ch] text-body text-prose md:col-span-5">
-                {sentence(item.summary[locale], locale)}
+                {sentence(workFunction.summary[locale], locale)}
               </span>
-              {path ? (
-                <ArrowRightIcon
-                  aria-hidden="true"
-                  className="size-6 transition-transform group-hover:translate-x-1 group-hover:text-pen max-md:hidden md:col-span-1 md:justify-self-end"
-                  strokeWidth={1.5}
-                />
-              ) : null}
-            </>
-          );
-          const row = "group grid items-baseline gap-x-(--gutter) gap-y-2 py-6 md:grid-cols-12 md:py-7";
-          return (
-            <li className="border-b border-rule" key={item.name.en}>
-              {path ? (
-                <Link className={cn(row, "no-underline")} href={path}>
-                  {inner}
-                </Link>
-              ) : (
-                <div className={row}>{inner}</div>
-              )}
-            </li>
-          );
-        })}
+              <ArrowRightIcon
+                aria-hidden="true"
+                className="size-6 transition-transform group-hover:translate-x-1 group-hover:text-pen max-md:hidden md:col-span-1 md:justify-self-end"
+                strokeWidth={1.5}
+              />
+            </Link>
+          </li>
+        ))}
       </ul>
       <div className="grid gap-x-(--gutter) gap-y-6 pt-12 md:grid-cols-12">
-        <h3 className="text-body md:col-span-4">{words.also}</h3>
+        <h3 className="text-body md:col-span-4">{words.sectors}</h3>
         <div className="md:col-span-8">
-          <ul className="border-t border-rule">
-            {also.map((item) => (
-              <li
-                className="grid gap-x-(--gutter) gap-y-1 border-b border-rule py-3.5 md:grid-cols-8"
-                key={item.name.en}
-              >
-                <span className="text-body font-medium md:col-span-3">{item.name[locale]}</span>
-                <span className="text-body text-prose md:col-span-5">{sentence(item.summary[locale], locale)}</span>
+          <ul className="grid grid-cols-2 gap-x-(--gutter) lg:grid-cols-3">
+            {sectorList.map((sector) => (
+              <li className="border-t border-rule pt-3 pb-5 text-body text-ink" key={sector.en}>
+                {sector[locale]}
               </li>
             ))}
           </ul>

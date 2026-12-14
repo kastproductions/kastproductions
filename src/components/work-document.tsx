@@ -1,13 +1,22 @@
-import { CircleIcon } from "lucide-react";
-import { Artefact, CheckedBy, Figure, Paper, PaperHead, PaperLabel, PenTick } from "@/components/document";
+import {
+  Artefact,
+  CheckedBy,
+  Figure,
+  OpenMark,
+  OpenQuestion,
+  Paper,
+  PaperHead,
+  PaperLabel,
+  PenTick,
+} from "@/components/document";
 import { type DocumentMark, type DocumentTable, documentWords, founder, type Locale, type WorkDocument } from "@/content";
 import { cn } from "@/lib/utils";
 
 /*
- * A work page's artefact (ADR-0011, spec "Work pages"): the made-up paper of
+ * A function page's artefact (ADR-0011, ADR-0012): the made-up paper of
  * that work, set from its record in `src/content/work-documents.ts`. The
- * parties at the top, then its tables (the invoice lines and the entry, the
- * payslip's earnings and deductions, the checks on a KYC file), the facts it
+ * parties at the top, then its tables (the order's ERP lines, the request
+ * queue, the invoice lines and the entry, the checks on a KYC file), the facts it
  * states, the one question it leaves for the client, and the checker's line.
  *
  * The checker's red tick stands beside each line he matched, and an open
@@ -22,13 +31,7 @@ const cell = "py-1.5 align-baseline";
  * entrance; an open row says, to a screen reader, that it waits. */
 function Mark({ mark, order, words }: { mark?: DocumentMark; order: number; words: Words }) {
   if (mark === "checked") return <PenTick className="ml-auto" order={order} />;
-  if (mark === "open")
-    return (
-      <>
-        <CircleIcon aria-hidden="true" className="ml-auto size-4 shrink-0 text-faint" />
-        <span className="sr-only">{words.open}</span>
-      </>
-    );
+  if (mark === "open") return <OpenMark className="ml-auto" label={words.open} />;
   return null;
 }
 
@@ -149,12 +152,7 @@ export function WorkDocumentArtefact({ document, locale }: { document: WorkDocum
             ))}
           </dl>
         ) : null}
-        <p className="flex gap-2.5 border-t border-hairline pt-3">
-          <CircleIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-faint" />
-          <span>
-            <b className="font-semibold">{words.open}:</b> {document.open}
-          </span>
-        </p>
+        <OpenQuestion className="border-t border-hairline pt-3" label={words.open} question={document.open} />
         <CheckedBy date={document.checkedOn} label={words.checkedBy} name={founder} order={last} />
       </Paper>
     </Artefact>
