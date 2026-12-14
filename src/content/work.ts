@@ -1,6 +1,15 @@
 import { type Locale, type Localized, localized } from "./locale";
 import { type PageRecord, twinPages } from "./records";
 import { trial } from "./site";
+import {
+  bookkeepingDocument,
+  invoiceMatchDocument,
+  kycNoteDocument,
+  orderConfirmationDocument,
+  payslipDocument,
+  varianceDocument,
+  type WorkDocument,
+} from "./work-documents";
 
 /* ---------------------------------------------------------------------------
  * The work
@@ -112,15 +121,16 @@ export const work: Work[] = [
  * The facts are the outreach's (`scripts/emails.py` and the role notes in
  * `scripts/classify.py` of the lead pipeline): what the agent does, and who
  * keeps the sign-off. The agent works in the system the client already
- * uses, so no page names an accounting product. Every hand-back is made up,
+ * uses, so no page names an accounting product. Every document is made up,
  * and the page labels it as an example.
  * ------------------------------------------------------------------------- */
 export type WorkPageCopy = {
   /* The page's h1 and the paragraph under it. */
   heading: string;
   lede: string;
-  /* What the client sends, one item a line. */
-  send: string[];
+  /* What the client sends, one item a line, with the forms it usually
+   * comes in, printed as a plain tag beside it. */
+  send: { item: string; format: string }[];
   /* What the agent does, in the order it does it. */
   steps: { title: string; body: string }[];
   /* What the checker checks before anything goes back. */
@@ -128,10 +138,11 @@ export type WorkPageCopy = {
   /* Where the agent stops and waits for a person. */
   stops: string[];
   /* Who at the client keeps the sign-off the law or their own rules put on
-   * a person (CONTEXT.md, "Signatory"), or `null` where no one does. */
-  signatory: string | null;
-  /* A made-up hand-back: what was done, and what waits for the client. */
-  example: { title: string; done: string[]; waiting: string[] };
+   * a person (CONTEXT.md, "Signatory"): what they do, who they are, and one
+   * sentence; or `null` where no one does. */
+  signatory: { act: string; who: string; text: string } | null;
+  /* The page's made-up document of this work, from `work-documents.ts`. */
+  document: WorkDocument;
 };
 
 export type WorkPage = {
@@ -175,10 +186,10 @@ export const workPageList: WorkPage[] = [
         heading: "Buhalterinė apskaita, atlikta ir patikrinta kiekvieną mėnesį.",
         lede: "AI agentas suveda pirminius dokumentus, registruoja pirkimo ir pardavimo sąskaitas faktūras, suderina banko išrašus ir parengia PVM deklaraciją bei i.SAF rinkmeną. Kiekvieną rezultatą patikrinu aš, o deklaraciją pateikia jūsų atsakingas asmuo.",
         send: [
-          "Pirkimo ir pardavimo sąskaitas faktūras: PDF failus, nuotraukas ar e. sąskaitas, kaip jas gaunate dabar",
-          "Mėnesio banko išrašus",
-          "Kitus pirminius dokumentus: kasos čekius, avanso apyskaitas, sutartis, jei jos turi įtakos apskaitos įrašams",
-          "Prieigą prie apskaitos sistemos, kurią jau naudojate",
+          { item: "Pirkimo ir pardavimo sąskaitas faktūras: PDF failus, nuotraukas ar e. sąskaitas, kaip jas gaunate dabar", format: "PDF, JPG, e. sąskaita" },
+          { item: "Mėnesio banko išrašus", format: "PDF, CSV, XML" },
+          { item: "Kitus pirminius dokumentus: kasos čekius, avanso apyskaitas, sutartis, jei jos turi įtakos apskaitos įrašams", format: "PDF, JPG" },
+          { item: "Prieigą prie apskaitos sistemos, kurią jau naudojate", format: "Prieiga" },
         ],
         steps: [
           {
@@ -213,30 +224,21 @@ export const workPageList: WorkPage[] = [
           "Operacijai reikia sprendimo, kurio jūsų taisyklės nenumato, pavyzdžiui, kaip apskaityti naujos rūšies išlaidas",
           "Įrašas keistų jau uždarytą laikotarpį",
         ],
-        signatory:
-          "Jūsų vyriausiasis buhalteris arba mokesčių specialistas: jis patvirtina PVM deklaraciją bei i.SAF rinkmeną ir pateikia jas VMI.",
-        example: {
-          title: "Lapkričio apskaita",
-          done: [
-            "Pirkimo ir pardavimo sąskaitos užregistruotos",
-            "Banko išrašas suderintas su apskaita",
-            "PVM deklaracijos (FR0600) juodraštis parengtas",
-            "i.SAF rinkmena parengta ir sutikrinta su deklaracija",
-          ],
-          waiting: [
-            "Mokėjimas tiekėjui, kurio sąskaita dar negauta",
-            "Nauja programinės įrangos licencija: sąnaudos ar nematerialusis turtas?",
-          ],
+        signatory: {
+          act: "Tvirtina ir pateikia",
+          who: "Jūsų vyriausiasis buhalteris arba mokesčių specialistas",
+          text: "Patvirtina PVM deklaraciją bei i.SAF rinkmeną ir pateikia jas VMI.",
         },
+        document: bookkeepingDocument.lt,
       },
       en: {
         heading: "Bookkeeping, done and checked every month.",
         lede: "An AI agent enters your source documents, posts purchase and sales invoices, reconciles the bank and prepares the VAT return and the i.SAF file. I check every result, and the person responsible at your company submits the return.",
         send: [
-          "Purchase and sales invoices: PDFs, photos or e-invoices, however they reach you today",
-          "The month’s bank statements",
-          "Other source documents: till receipts, expense reports, and contracts where they change an entry",
-          "Access to the accounting system you already use",
+          { item: "Purchase and sales invoices: PDFs, photos or e-invoices, however they reach you today", format: "PDF, JPG, e-invoice" },
+          { item: "The month’s bank statements", format: "PDF, CSV, XML" },
+          { item: "Other source documents: till receipts, expense reports, and contracts where they change an entry", format: "PDF, JPG" },
+          { item: "Access to the accounting system you already use", format: "Access" },
         ],
         steps: [
           {
@@ -271,21 +273,12 @@ export const workPageList: WorkPage[] = [
           "A transaction needs a decision your rules do not cover, such as how to treat a new kind of expense",
           "An entry would change a period that is already closed",
         ],
-        signatory:
-          "Your chief accountant or tax specialist, who approves the VAT return and the i.SAF file and submits them to the VMI.",
-        example: {
-          title: "November bookkeeping",
-          done: [
-            "Purchase and sales invoices posted",
-            "Bank statement reconciled with the ledger",
-            "VAT return (FR0600) drafted",
-            "i.SAF file prepared and checked against the return",
-          ],
-          waiting: [
-            "A payment to a supplier whose invoice has not arrived",
-            "A new software licence: an expense or an intangible asset?",
-          ],
+        signatory: {
+          act: "Approves and submits",
+          who: "Your chief accountant or tax specialist",
+          text: "Approves the VAT return and the i.SAF file and submits them to the VMI.",
         },
+        document: bookkeepingDocument.en,
       },
     }),
   },
@@ -314,11 +307,11 @@ export const workPageList: WorkPage[] = [
         heading: "Sąskaitos nuskaitytos, sutikrintos ir užregistruotos.",
         lede: "AI agentas nuskaito gaunamas sąskaitas, sutikrina jas su užsakymais, užregistruoja jūsų sistemoje ir primena klientams apie pradelstus mokėjimus. Kiekvieną rezultatą patikrinu aš, o mokėjimus tvirtinate jūs.",
         send: [
-          "Gaunamas sąskaitas: el. pašto dėžutę ar aplanką, į kurį jos patenka",
-          "Užsakymus ir, jei juos turite, prekių gavimo dokumentus",
-          "Pardavimo sąskaitų ir apmokėjimų sąrašą, iš kurio matyti, kurios sąskaitos pradelstos",
-          "Priminimų tvarką: kada, kam ir kokiu tonu rašyti",
-          "Prieigą prie sistemos, kurią jau naudojate",
+          { item: "Gaunamas sąskaitas: el. pašto dėžutę ar aplanką, į kurį jos patenka", format: "El. paštas, aplankas" },
+          { item: "Užsakymus ir, jei juos turite, prekių gavimo dokumentus", format: "PDF, XLSX" },
+          { item: "Pardavimo sąskaitų ir apmokėjimų sąrašą, iš kurio matyti, kurios sąskaitos pradelstos", format: "XLSX, CSV" },
+          { item: "Priminimų tvarką: kada, kam ir kokiu tonu rašyti", format: "Laisva forma" },
+          { item: "Prieigą prie sistemos, kurią jau naudojate", format: "Prieiga" },
         ],
         steps: [
           {
@@ -357,31 +350,22 @@ export const workPageList: WorkPage[] = [
           "Tiekėjas naujas arba pasikeitė jo banko sąskaita",
           "Priminimo neužtenka: reikia sudaryti mokėjimo grafiką arba perduoti skolą išieškoti",
         ],
-        signatory:
-          "Jūsų įmonės darbuotojas, kuris tvirtina mokėjimus. Agentas pats jokių mokėjimų neatlieka.",
-        example: {
-          title: "Savaitės sąskaitos",
-          done: [
-            "Gautos sąskaitos nuskaitytos ir sutikrintos su užsakymais",
-            "Sutampančios sąskaitos užregistruotos su apmokėjimo terminais",
-            "Rastas vienas dublikatas; jis neužregistruotas",
-            "Priminimai parengti trims klientams, kurių mokėjimai vėluoja",
-          ],
-          waiting: [
-            "Sąskaitoje kaina didesnė nei užsakyme: patvirtinti ar grąžinti tiekėjui?",
-            "Tiekėjas nurodė naują banko sąskaitą: prieš mokėdami pasitikrinkite ją telefonu",
-          ],
+        signatory: {
+          act: "Tvirtina mokėjimus",
+          who: "Jūsų įmonės darbuotojas",
+          text: "Tvirtina kiekvieną mokėjimą. Agentas pats jokių mokėjimų neatlieka.",
         },
+        document: invoiceMatchDocument.lt,
       },
       en: {
         heading: "Invoices read, matched and posted.",
         lede: "An AI agent reads your incoming invoices, matches them to orders, posts them in your system and reminds customers about overdue payments. I check every result, and you approve the payments.",
         send: [
-          "Your incoming invoices: the mailbox or folder they arrive in",
-          "Your purchase orders and, where you keep them, goods received notes",
-          "The list of sales invoices and payments that shows what is overdue",
-          "Your reminder rules: when to write, to whom, and in what tone",
-          "Access to the system you already use",
+          { item: "Your incoming invoices: the mailbox or folder they arrive in", format: "Mailbox, folder" },
+          { item: "Your purchase orders and, where you keep them, goods received notes", format: "PDF, XLSX" },
+          { item: "The list of sales invoices and payments that shows what is overdue", format: "XLSX, CSV" },
+          { item: "Your reminder rules: when to write, to whom, and in what tone", format: "Any form" },
+          { item: "Access to the system you already use", format: "Access" },
         ],
         steps: [
           {
@@ -420,21 +404,12 @@ export const workPageList: WorkPage[] = [
           "A supplier is new, or their bank account has changed",
           "A late payment needs more than a reminder: a payment plan, or handing it to collection",
         ],
-        signatory:
-          "The person at your company who approves payments. The agent pays nothing itself.",
-        example: {
-          title: "This week’s invoices",
-          done: [
-            "Incoming invoices read and matched to orders",
-            "Matching invoices posted with their due dates",
-            "One duplicate found and not posted",
-            "Reminders drafted for three late customers",
-          ],
-          waiting: [
-            "An invoice price is higher than the order: approve it or send it back?",
-            "A supplier gave a new bank account: confirm it by phone before paying",
-          ],
+        signatory: {
+          act: "Approves payments",
+          who: "The person at your company",
+          text: "Approves every payment. The agent pays nothing itself.",
         },
+        document: invoiceMatchDocument.en,
       },
     }),
   },
@@ -463,10 +438,10 @@ export const workPageList: WorkPage[] = [
         heading: "Darbo užmokestis apskaičiuotas, deklaracijos parengtos.",
         lede: "AI agentas apskaičiuoja darbo užmokestį ir atostoginius pagal darbo laiko žiniaraščius ir parengia pranešimus „Sodrai“ bei deklaracijas VMI. Kiekvieną rezultatą patikrinu aš, o darbo užmokesčio žiniaraštį tvirtina ir pranešimus bei deklaracijas pateikia jūsų atsakingas asmuo.",
         send: [
-          "Darbo laiko apskaitos žiniaraščius arba duomenis, iš kurių jie sudaromi",
-          "Mėnesio pokyčius: priimtus ir atleistus darbuotojus, atostogas, ligos atvejus, priedus",
-          "Darbo sutarčių sąlygas: darbo užmokestį, darbo laiko režimą, priedų skyrimo tvarką",
-          "Prieigą prie darbo užmokesčio sistemos, kurią jau naudojate",
+          { item: "Darbo laiko apskaitos žiniaraščius arba duomenis, iš kurių jie sudaromi", format: "XLSX, CSV" },
+          { item: "Mėnesio pokyčius: priimtus ir atleistus darbuotojus, atostogas, ligos atvejus, priedus", format: "El. laiškas" },
+          { item: "Darbo sutarčių sąlygas: darbo užmokestį, darbo laiko režimą, priedų skyrimo tvarką", format: "PDF, DOCX" },
+          { item: "Prieigą prie darbo užmokesčio sistemos, kurią jau naudojate", format: "Prieiga" },
         ],
         steps: [
           {
@@ -501,30 +476,21 @@ export const workPageList: WorkPage[] = [
           "Pokytis, kurio jūsų taisyklės nenumato: naujas priedas, išskaita ar sutarties pakeitimas",
           "Išskaita pagal antstolio patvarkymą ar kitas neįprastas atvejis",
         ],
-        signatory:
-          "Jūsų įmonės vadovas ar kitas atsakingas asmuo: jis tvirtina darbo užmokesčio žiniaraštį ir pateikia pranešimus „Sodrai“ bei deklaracijas VMI.",
-        example: {
-          title: "Lapkričio darbo užmokestis",
-          done: [
-            "Žiniaraščiai sudaryti visiems darbuotojams",
-            "Darbo užmokestis, GPM ir „Sodros“ įmokos apskaičiuoti",
-            "Atostoginiai apskaičiuoti dviem darbuotojams",
-            "Pranešimai „Sodrai“ ir GPM deklaracija VMI parengti",
-          ],
-          waiting: [
-            "Žiniaraštyje yra viršvalandžių, kurių vadovas nepatvirtino: apmokėti?",
-            "Naujo darbuotojo sutartyje nenurodytas priedo dydis",
-          ],
+        signatory: {
+          act: "Tvirtina ir pateikia",
+          who: "Jūsų įmonės vadovas ar kitas atsakingas asmuo",
+          text: "Tvirtina darbo užmokesčio žiniaraštį ir pateikia pranešimus „Sodrai“ bei deklaracijas VMI.",
         },
+        document: payslipDocument.lt,
       },
       en: {
         heading: "Payroll calculated, filings prepared.",
         lede: "An AI agent calculates pay and holiday pay from the timesheets and prepares the Sodra and VMI filings. I check every result, and the person responsible at your company approves the payroll and submits the filings.",
         send: [
-          "Timesheets, or the data they are built from",
-          "The month’s changes: joiners and leavers, holidays, sick leave, bonuses",
-          "The terms of the employment contracts: pay, working time, bonus rules",
-          "Access to the payroll system you already use",
+          { item: "Timesheets, or the data they are built from", format: "XLSX, CSV" },
+          { item: "The month’s changes: joiners and leavers, holidays, sick leave, bonuses", format: "Email" },
+          { item: "The terms of the employment contracts: pay, working time, bonus rules", format: "PDF, DOCX" },
+          { item: "Access to the payroll system you already use", format: "Access" },
         ],
         steps: [
           {
@@ -559,21 +525,12 @@ export const workPageList: WorkPage[] = [
           "A change your rules do not cover: a new bonus, a deduction or a contract amendment",
           "A deduction ordered by a bailiff, or another unusual case",
         ],
-        signatory:
-          "Your manager or another person responsible, who approves the payroll and submits the filings to Sodra and the VMI.",
-        example: {
-          title: "November payroll",
-          done: [
-            "Timesheets built for every employee",
-            "Pay, income tax and Sodra contributions calculated",
-            "Holiday pay calculated for two employees",
-            "Sodra reports and the VMI income tax return prepared",
-          ],
-          waiting: [
-            "Overtime on a timesheet with no manager’s approval: pay it?",
-            "A new employee’s contract does not state the bonus",
-          ],
+        signatory: {
+          act: "Approves and submits",
+          who: "Your manager or another person responsible",
+          text: "Approves the payroll and submits the filings to Sodra and the VMI.",
         },
+        document: payslipDocument.en,
       },
     }),
   },
@@ -602,10 +559,10 @@ export const workPageList: WorkPage[] = [
         heading: "Užsakymai suvesti, patvirtinti ir sutvarkyti.",
         lede: "AI agentas suveda užsakymus į jūsų sistemą, patvirtina juos klientams ir sutvarko lydimuosius dokumentus. Kiekvieną rezultatą patikrinu aš, o dėl nestandartinių užsakymų sprendžia jūsų vadybininkai.",
         send: [
-          "Užsakymus taip, kaip juos gaunate: el. laiškais, PDF failais ar skaičiuoklėmis",
-          "Kainoraščius ir klientų sąlygas",
-          "Patvirtinimo laiško ir dokumentų šablonus, jei juos turite",
-          "Prieigą prie sistemos, kurią jau naudojate",
+          { item: "Užsakymus taip, kaip juos gaunate: el. laiškais, PDF failais ar skaičiuoklėmis", format: "El. laiškas, PDF, XLSX" },
+          { item: "Kainoraščius ir klientų sąlygas", format: "XLSX, PDF" },
+          { item: "Patvirtinimo laiško ir dokumentų šablonus, jei juos turite", format: "DOCX" },
+          { item: "Prieigą prie sistemos, kurią jau naudojate", format: "Prieiga" },
         ],
         steps: [
           {
@@ -644,27 +601,16 @@ export const workPageList: WorkPage[] = [
           "Naujas klientas arba neįprastas užsakymas",
         ],
         signatory: null,
-        example: {
-          title: "Dienos užsakymai",
-          done: [
-            "Gauti užsakymai suvesti į sistemą",
-            "Patvirtinimai klientams parengti",
-            "Sąskaitos ir važtaraščiai parengti ir susieti su užsakymais",
-          ],
-          waiting: [
-            "Klientas užsakė pagal praėjusių metų kainą: taikyti ją ar dabartinę?",
-            "Vienos prekės sandėlyje trūksta: pristatyti dalį ar nukelti datą?",
-          ],
-        },
+        document: orderConfirmationDocument.lt,
       },
       en: {
         heading: "Orders entered, confirmed and filed.",
         lede: "An AI agent enters orders into your system, confirms them to customers and handles the accompanying documents. I check every result, and your sales team decides on anything out of the ordinary.",
         send: [
-          "Orders as you receive them: emails, PDFs, spreadsheets",
-          "Your price lists and customer terms",
-          "Your confirmation and document templates, if you have them",
-          "Access to the system you already use",
+          { item: "Orders as you receive them: emails, PDFs, spreadsheets", format: "Email, PDF, XLSX" },
+          { item: "Your price lists and customer terms", format: "XLSX, PDF" },
+          { item: "Your confirmation and document templates, if you have them", format: "DOCX" },
+          { item: "Access to the system you already use", format: "Access" },
         ],
         steps: [
           {
@@ -703,18 +649,7 @@ export const workPageList: WorkPage[] = [
           "A new customer, or an unusual order",
         ],
         signatory: null,
-        example: {
-          title: "Today’s orders",
-          done: [
-            "Incoming orders entered in the system",
-            "Confirmations to customers drafted",
-            "Invoices and delivery notes prepared and linked to the orders",
-          ],
-          waiting: [
-            "A customer ordered at last year’s price: apply it, or today’s?",
-            "One item is short in stock: part delivery, or a later date?",
-          ],
-        },
+        document: orderConfirmationDocument.en,
       },
     }),
   },
@@ -743,10 +678,10 @@ export const workPageList: WorkPage[] = [
         heading: "Mėnesio ataskaitos parengtos ir paaiškintos.",
         lede: "AI agentas parengia mėnesio pabaigos ataskaitų rinkinį, nuokrypių analizę ir duomenis konsolidavimui. Kiekvieną rezultatą patikrinu aš, o ataskaitas pasirašo jūsų finansų vadovas.",
         send: [
-          "Prieigą prie apskaitos sistemos arba mėnesio didžiąją knygą ir bandomąjį balansą",
-          "Biudžetą ar prognozę, su kuria lyginama",
-          "Ataskaitų rinkinio formą, kurią naudojate dabar arba kurią nori matyti vadovybė",
-          "Grupės įmonių sąrašą ir jų tarpusavio sandorius, jei rengiate konsoliduotąsias ataskaitas",
+          { item: "Prieigą prie apskaitos sistemos arba mėnesio didžiąją knygą ir bandomąjį balansą", format: "Prieiga arba XLSX" },
+          { item: "Biudžetą ar prognozę, su kuria lyginama", format: "XLSX" },
+          { item: "Ataskaitų rinkinio formą, kurią naudojate dabar arba kurią nori matyti vadovybė", format: "XLSX, PPTX" },
+          { item: "Grupės įmonių sąrašą ir jų tarpusavio sandorius, jei rengiate konsoliduotąsias ataskaitas", format: "XLSX" },
         ],
         steps: [
           {
@@ -780,29 +715,21 @@ export const workPageList: WorkPage[] = [
           "Reikia profesinio vertinimo: atidėjinių, sukauptų sąnaudų ar vertės sumažėjimo",
           "Tarpusavio likučiai nesutampa ir neaišku, kuri pusė teisi",
         ],
-        signatory:
-          "Jūsų finansų vadovas ar kontrolierius: jis patvirtina ataskaitas, prieš jas pateikiant vadovybei ar akcininkams.",
-        example: {
-          title: "Lapkričio ataskaitų rinkinys",
-          done: [
-            "Pelno (nuostolių) ataskaita, balansas ir pinigų srautų ataskaita parengti",
-            "Nuokrypiai nuo biudžeto paaiškinti įrašais",
-            "Grupės tarpusavio likučiai suderinti",
-          ],
-          waiting: [
-            "Rinkodaros išlaidos gerokai viršija biudžetą: vienkartinė kampanija ar nauja kryptis?",
-            "Metinės premijos sąnaudas kaupti lapkritį ar gruodį?",
-          ],
+        signatory: {
+          act: "Pasirašo",
+          who: "Jūsų finansų vadovas ar kontrolierius",
+          text: "Patvirtina ataskaitas, prieš jas pateikiant vadovybei ar akcininkams.",
         },
+        document: varianceDocument.lt,
       },
       en: {
         heading: "The month-end pack, built and explained.",
         lede: "An AI agent builds the month-end reporting pack, the variance analysis and the consolidation prep. I check every result, and your finance lead signs off the reports.",
         send: [
-          "Access to the accounting system, or the month’s general ledger and trial balance",
-          "The budget or forecast it is compared with",
-          "The reporting pack you use today, or the one management wants to see",
-          "The list of group companies and their intercompany dealings, if you consolidate",
+          { item: "Access to the accounting system, or the month’s general ledger and trial balance", format: "Access or XLSX" },
+          { item: "The budget or forecast it is compared with", format: "XLSX" },
+          { item: "The reporting pack you use today, or the one management wants to see", format: "XLSX, PPTX" },
+          { item: "The list of group companies and their intercompany dealings, if you consolidate", format: "XLSX" },
         ],
         steps: [
           {
@@ -836,20 +763,12 @@ export const workPageList: WorkPage[] = [
           "A judgement is needed: provisions, accruals or impairment",
           "Intercompany balances disagree, and it is not clear which side is right",
         ],
-        signatory:
-          "Your finance lead or controller, who signs off the reports before they reach management or shareholders.",
-        example: {
-          title: "November reporting pack",
-          done: [
-            "Profit and loss, balance sheet and cash flow built",
-            "Variances against budget explained from the entries",
-            "Intercompany balances reconciled",
-          ],
-          waiting: [
-            "Marketing spend is well over budget: a one-off campaign, or a new direction?",
-            "Accrue the annual bonus in November, or in December?",
-          ],
+        signatory: {
+          act: "Signs off",
+          who: "Your finance lead or controller",
+          text: "Signs off the reports before they reach management or shareholders.",
         },
+        document: varianceDocument.en,
       },
     }),
   },
@@ -878,10 +797,10 @@ export const workPageList: WorkPage[] = [
         heading: "KYC bylos peržiūrėtos, galutinis sprendimas lieka jums.",
         lede: "AI agentas atlieka pirminę KYC bylų peržiūrą, tikrina klientus pagal sankcijų ir PEP sąrašus ir peržiūri operacijų stebėsenos įspėjimus. Kiekvieną rezultatą patikrinu aš, o galutinį sprendimą priima jūsų atitikties pareigūnas.",
         send: [
-          "Klientų bylas: dokumentus, anketas, registrų išrašus",
-          "Jūsų KYC ir AML politiką bei rizikos vertinimo taisykles",
-          "Operacijų stebėsenos įspėjimus",
-          "Prieigą prie sistemos, kurią jau naudojate",
+          { item: "Klientų bylas: dokumentus, anketas, registrų išrašus", format: "PDF, JPG" },
+          { item: "Jūsų KYC ir AML politiką bei rizikos vertinimo taisykles", format: "PDF, DOCX" },
+          { item: "Operacijų stebėsenos įspėjimus", format: "CSV, XLSX" },
+          { item: "Prieigą prie sistemos, kurią jau naudojate", format: "Prieiga" },
         ],
         steps: [
           {
@@ -919,29 +838,21 @@ export const workPageList: WorkPage[] = [
           "Tikras ar galimas sankcijų ar PEP sutapimas",
           "Įtartina operacija: ar pranešti FNTT, sprendžia jūsų atitikties pareigūnas",
         ],
-        signatory:
-          "Jūsų atitikties pareigūnas. Galutinis sprendimas dėl kiekvieno kliento ir kiekvieno įspėjimo lieka jam.",
-        example: {
-          title: "Savaitės KYC peržiūra",
-          done: [
-            "Naujų klientų bylos patikrintos pagal jūsų politiką",
-            "Klientai ir naudos gavėjai patikrinti pagal sankcijų ir PEP sąrašus",
-            "Operacijų įspėjimai peržiūrėti, kiekvienam parengta išvada",
-          ],
-          waiting: [
-            "Naudos gavėjo vardas panašus į PEP sąraše esančio asmens vardą: reikia jūsų sprendimo",
-            "Byloje trūksta adresą patvirtinančio dokumento: paprašyti kliento ar atsisakyti?",
-          ],
+        signatory: {
+          act: "Sprendžia",
+          who: "Jūsų atitikties pareigūnas",
+          text: "Galutinis sprendimas dėl kiekvieno kliento ir kiekvieno įspėjimo lieka jam.",
         },
+        document: kycNoteDocument.lt,
       },
       en: {
         heading: "KYC files reviewed first; the final call is yours.",
         lede: "An AI agent does the first review of KYC files, screens customers against sanctions and PEP lists, and reviews transaction alerts. I check every result, and your compliance officer makes the final decision.",
         send: [
-          "The customer files: documents, questionnaires, register extracts",
-          "Your KYC and AML policy and risk-scoring rules",
-          "The transaction monitoring alerts",
-          "Access to the system you already use",
+          { item: "The customer files: documents, questionnaires, register extracts", format: "PDF, JPG" },
+          { item: "Your KYC and AML policy and risk-scoring rules", format: "PDF, DOCX" },
+          { item: "The transaction monitoring alerts", format: "CSV, XLSX" },
+          { item: "Access to the system you already use", format: "Access" },
         ],
         steps: [
           {
@@ -979,20 +890,12 @@ export const workPageList: WorkPage[] = [
           "A real or possible sanctions or PEP match",
           "A suspicious transaction: whether to report it to the FNTT is your compliance officer’s call",
         ],
-        signatory:
-          "Your compliance officer. The final decision on every customer and every alert stays with them.",
-        example: {
-          title: "This week’s KYC review",
-          done: [
-            "New customer files checked against your policy",
-            "Customers and beneficial owners screened against sanctions and PEP lists",
-            "Transaction alerts reviewed, with a finding drafted for each",
-          ],
-          waiting: [
-            "A beneficial owner’s name resembles a person on a PEP list: needs your decision",
-            "A file lacks proof of address: ask the customer, or decline?",
-          ],
+        signatory: {
+          act: "Decides",
+          who: "Your compliance officer",
+          text: "The final decision on every customer and every alert stays with them.",
         },
+        document: kycNoteDocument.en,
       },
     }),
   },

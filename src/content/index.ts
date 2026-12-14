@@ -11,6 +11,7 @@
  *   records.ts  the page record, `twinPages` and `pageUrl`
  *   home.ts     the home page's record and words
  *   work.ts     the kinds of work, and the work pages' records
+ *   work-documents.ts  the made-up document each work page shows
  *   pages.ts    the records of the about, contact and legal pages
  *
  * What a page tells a machine rather than a reader is not here: that is
@@ -28,6 +29,7 @@ export * from "./pages";
 export * from "./records";
 export * from "./site";
 export * from "./work";
+export * from "./work-documents";
 
 /*
  * Every page a crawler should index, in both languages: the home page, the

@@ -69,3 +69,15 @@ for (const locale of locales) {
     }
   });
 }
+
+for (const locale of locales) {
+  test(`the ${locale} contact page lists every section in its contents`, () => {
+    /* The contact page is set as a document, like the legal pages: a
+     * contents list beside a reading column. */
+    const main = mainOf(fileFor(contactPage[locale].path));
+    const contents = /<nav\b[^>]*>([\s\S]*?)<\/nav>/.exec(main)?.[1] ?? "";
+    const ids = [...main.matchAll(/<h2\b[^>]*\sid="([^"]*)"/g)].map(([, id]) => id);
+    expect(ids.length).toBeGreaterThan(1);
+    for (const id of ids) expect(contents).toContain(`href="#${id}"`);
+  });
+}

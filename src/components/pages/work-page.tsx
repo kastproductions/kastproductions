@@ -1,63 +1,60 @@
-import { ArrowLeftIcon, CheckIcon, CircleIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import { ArrowLeftIcon } from "lucide-react";
 import { PageShell } from "@/components/page-shell";
+import { Paper, PaperHead, PenTick } from "@/components/document";
 import {
-  Band,
-  HeadNote,
-  HeroFrame,
   HeroTitle,
   Lede,
-  Prose,
+  PageHero,
   PullLink,
-  Row,
-  RowLabel,
-  Rows,
-  RowText,
+  Section,
+  SectionTitle,
+  Signatures,
+  Statement,
   TrialAction,
-  TrialBand,
-  Unit,
-  UnitBody,
-  UnitHead,
+  TrialBlock,
 } from "@/components/section";
-import { Badge } from "@/components/ui/badge";
+import { WorkDocumentArtefact } from "@/components/work-document";
 import {
-  chrome,
   founder,
+  home,
   homeOf,
   type Locale,
   localized,
   priceRule,
   type WorkPage as WorkPageEntry,
-  type WorkPageCopy,
   workListId,
   workTrialSubject,
 } from "@/content";
 import { cn } from "@/lib/utils";
 
 /*
- * One kind of work, in either language: what the client sends, what the
- * agent does in order, what is checked, where it stops for a person, an
- * example hand-back, the price rule and the trial. The six work pages share
- * this markup, so their words are on the work records in `work.ts` and only
- * the section names, which every work page prints, are here (ADR-0004).
+ * One kind of work, in either language (ADR-0011, spec "Work pages"). The
+ * first screen holds the heading, the lede and the trial beside a made-up
+ * document of that work. Then each section takes its own form: what the
+ * client sends as a list of enclosures with the forms they come in; the
+ * agent's steps as a ruled, numbered sequence; what is checked as the
+ * checker's list on a sheet; where the work stops for a person, and who
+ * prepares, checks and signs, as the foot of a document; the price rule as
+ * one statement; and the trial on the closing block.
+ *
+ * The six work pages share this markup, so their words are on the work
+ * records in `work.ts` and their documents in `work-documents.ts`; only the
+ * section names, which every work page prints, are here (ADR-0004).
  */
 const words = localized({
   lt: {
     back: "Visi darbai",
     send: "Ką atsiunčiate",
     sendNote: "Bandymui užtenka vieno mėnesio dokumentų. Agentas dirba toje sistemoje, kurią jau naudojate, ir nieko naujo diegti nereikia.",
+    format: "Forma",
     steps: "Ką daro agentas",
     stepsNote: "Agentas kaskart atlieka tuos pačius žingsnius ta pačia tvarka.",
     checks: "Ką patikrinu",
     checksNote: `Kiekvieną rezultatą, prieš grąžindamas jums, patikrinu aš, ${founder}, ir už jį atsakau.`,
+    checklist: "Tikrinimo lapas",
+    checker: "Tikrina",
     stops: "Kada darbas sustoja ir laukia žmogaus",
     stopsNote: "Tokiais atvejais agentas nespėlioja, o klausia jūsų, ir kol neatsakysite, darbas toliau nejuda.",
-    signatory: "Kas pasirašo",
-    example: "Ką jums grąžinu",
-    exampleNote: "Grąžindamas darbą nurodau, kas atlikta, kas patikrinta ir kas laukia jūsų sprendimo.",
-    done: "Atlikta",
-    waiting: "Laukia jūsų sprendimo",
-    checkedBy: "Patikrino",
     price: "Kaina",
     closing: "Išbandykite su savo dokumentais",
     closingNote: "Laiško juodraštis jau parengtas: parašykite, maždaug kiek dokumentų susidaro per mėnesį ir kokią sistemą naudojate.",
@@ -66,197 +63,142 @@ const words = localized({
     back: "All the work we take on",
     send: "What you send",
     sendNote: "One month’s documents are enough for the trial. The agent works in the system you already use, and there is nothing new to install.",
+    format: "Form",
     steps: "What the agent does",
     stepsNote: "The agent follows the same steps in the same order every time.",
     checks: "What I check",
     checksNote: `I, ${founder}, check every result before it goes back to you, and I answer for it.`,
+    checklist: "Checklist",
+    checker: "Checked by",
     stops: "Where it stops for a person",
     stopsNote: "In these cases the agent asks you instead of guessing, and the work waits for your answer.",
-    signatory: "Who signs",
-    example: "What comes back",
-    exampleNote: "When I hand the work back, I list what was done, what was checked and what waits for your decision.",
-    done: "Done",
-    waiting: "Waiting for your decision",
-    checkedBy: "Checked by",
     price: "The price",
     closing: "Try it on your own documents",
     closingNote: "The email is already drafted: add roughly how many documents you handle a month and which system you use.",
   },
 });
 
-/* A plain list on hairlines, one short item a line. */
-function Lines({ items, marker }: { items: string[]; marker?: ReactNode }) {
-  return (
-    <Rows>
-      {items.map((item) => (
-        <li
-          className={cn(
-            "max-w-(--measure) py-4 text-body leading-relaxed text-prose first:pt-0",
-            marker && "flex gap-3",
-          )}
-          key={item}
-        >
-          {marker}
-          <span>{item}</span>
-        </li>
-      ))}
-    </Rows>
-  );
-}
-
-const checkMark = <CheckIcon aria-hidden className="mt-1.5 size-4 shrink-0 text-signal-foreground" />;
-
-/* One list in the hand-back: what was done, ticked, or what waits for the
- * client, open. */
-function HandBackList({ items, marker }: { items: string[]; marker: ReactNode }) {
-  return (
-    <ul className="mt-3 flex flex-col gap-2.5">
-      {items.map((item) => (
-        <li className="flex gap-2.5 text-note leading-snug text-prose" key={item}>
-          {marker}
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/* The made-up hand-back, set as a document and labelled as an example in
- * the page's language. */
-function HandBack({ locale, example }: { locale: Locale; example: WorkPageCopy["example"] }) {
-  const labels = words[locale];
-  return (
-    <div
-      className="max-w-xl rounded-lg border border-border bg-card p-5 text-card-foreground shadow-xs sm:p-7"
-      data-example
-    >
-      <div className="flex items-start justify-between gap-4 border-b border-hairline pb-4">
-        <h3 className="font-heading text-title font-medium">{example.title}</h3>
-        <Badge variant="signal">{chrome[locale].example}</Badge>
-      </div>
-      <p className="meta mt-5 text-muted-foreground">{labels.done}</p>
-      <HandBackList
-        items={example.done}
-        marker={<CheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-signal-foreground" />}
-      />
-      <p className="meta mt-6 text-muted-foreground">{labels.waiting}</p>
-      <HandBackList
-        items={example.waiting}
-        marker={<CircleIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-faint" />}
-      />
-      <p className="mt-6 flex items-center gap-2 border-t border-hairline pt-4 text-note text-prose">
-        <CheckIcon aria-hidden className="size-4 shrink-0 text-signal-foreground" />
-        <span>
-          {labels.checkedBy}: <strong className="font-semibold text-foreground">{founder}</strong>
-        </span>
-      </p>
-    </div>
-  );
-}
-
 export function WorkPage({ entry, locale }: { entry: WorkPageEntry; locale: Locale }) {
   const labels = words[locale];
   const copy = entry.copy[locale];
   const subject = workTrialSubject(locale, entry.work);
+  /* Who prepares and who checks are the same on every page, so they are
+   * the home page's words; who signs is this work's own, or, where no law
+   * or rule puts a sign-off on a person, the home page's general line. */
+  const [prepares, checks, signs] = home[locale].checks.roles;
+  const signatures = [prepares, checks, copy.signatory ?? signs];
   return (
     <PageShell page={entry.record[locale]}>
-      <Band flush aria-labelledby="work-title">
-        <HeroFrame>
-          <PullLink
-            className="inline-flex items-center gap-1.5 self-start"
-            href={`${homeOf(locale).path}#${workListId}`}
-          >
-            <ArrowLeftIcon aria-hidden className="size-4" />
-            {labels.back}
-          </PullLink>
-          <HeroTitle id="work-title">{copy.heading}</HeroTitle>
-          <Lede wide>{copy.lede}</Lede>
-          <TrialAction locale={locale} subject={subject} />
-        </HeroFrame>
-      </Band>
+      <PageHero aria-labelledby="work-title" aside={<WorkDocumentArtefact document={copy.document} locale={locale} />}>
+        <PullLink
+          className="inline-flex items-center gap-1.5 self-start"
+          href={`${homeOf(locale).path}#${workListId}`}
+        >
+          <ArrowLeftIcon aria-hidden className="size-4" />
+          {labels.back}
+        </PullLink>
+        <HeroTitle id="work-title">{copy.heading}</HeroTitle>
+        <Lede>{copy.lede}</Lede>
+        <TrialAction locale={locale} subject={subject} />
+      </PageHero>
 
-      <Band aria-labelledby="send-title">
-        <Unit>
-          <UnitHead title={labels.send} titleId="send-title">
-            <HeadNote>{labels.sendNote}</HeadNote>
-          </UnitHead>
-          <UnitBody>
-            <Lines items={copy.send} />
-          </UnitBody>
-        </Unit>
-      </Band>
+      {/* What the client sends: a list of enclosures across the page, the
+       * form each comes in set as a plain tag on its left. */}
+      <Section aria-labelledby="send-title" id="send" inner="gap-y-10">
+        <SectionTitle className="md:col-span-6" id="send-title">
+          {labels.send}
+        </SectionTitle>
+        <p className="max-w-[46ch] text-body text-ink md:col-span-6 md:pt-3">{labels.sendNote}</p>
+        <ul className="border-t border-rule md:col-span-12">
+          {copy.send.map((line) => (
+            <li
+              className="grid gap-x-(--gutter) gap-y-1 border-b border-rule py-4 md:grid-cols-12 md:items-baseline"
+              key={line.item}
+            >
+              <span className="text-note text-faint md:col-span-3">
+                <span className="sr-only">{labels.format}: </span>
+                {line.format}
+              </span>
+              <span className="max-w-[56ch] text-lede text-ink md:col-span-9">{line.item}</span>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-      <Band aria-labelledby="steps-title">
-        <Unit>
-          <UnitHead title={labels.steps} titleId="steps-title">
-            <HeadNote>{labels.stepsNote}</HeadNote>
-          </UnitHead>
-          <UnitBody>
-            <Rows sequence>
-              {copy.steps.map((step) => (
-                <li className="first:*:pt-0" key={step.title}>
-                  <Row>
-                    <RowLabel>{step.title}</RowLabel>
-                    <RowText>{step.body}</RowText>
-                  </Row>
-                </li>
-              ))}
-            </Rows>
-          </UnitBody>
-        </Unit>
-      </Band>
+      {/* The steps: a real sequence, so numbered, under ink rules: five in
+       * one row, six in two rows of three, so no row ends on a gap. */}
+      <Section aria-labelledby="steps-title" id="steps" inner="gap-y-12">
+        <div className="flex flex-col gap-5 md:col-span-10 lg:col-span-7">
+          <SectionTitle id="steps-title">{labels.steps}</SectionTitle>
+          <Lede>{labels.stepsNote}</Lede>
+        </div>
+        <ol
+          className={cn(
+            "grid gap-x-(--gutter) gap-y-10 md:col-span-12",
+            copy.steps.length % 3 === 0 ? "md:grid-cols-2 lg:grid-cols-3" : "lg:grid-cols-5",
+          )}
+        >
+          {copy.steps.map((step, index) => (
+            <li className="flex flex-col gap-3 border-t border-rule pt-5" key={step.title}>
+              <span aria-hidden="true" className="font-heading text-index tabular-nums">
+                {index + 1}
+              </span>
+              <h3 className="font-heading text-title font-normal">{step.title}</h3>
+              <p className="max-w-[38ch] text-body text-prose">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
 
-      <Band aria-labelledby="checks-title">
-        <Unit>
-          <UnitHead title={labels.checks} titleId="checks-title">
-            <HeadNote>{labels.checksNote}</HeadNote>
-          </UnitHead>
-          <UnitBody>
-            <Lines items={copy.checks} marker={checkMark} />
-          </UnitBody>
-        </Unit>
-      </Band>
+      {/* What is checked: the checker's own list on a sheet, a tick beside
+       * each line. */}
+      <Section aria-labelledby="checks-title" id="checks" inner="gap-y-10 items-start">
+        <div className="flex flex-col gap-6 md:col-span-6 lg:col-span-5">
+          <SectionTitle id="checks-title">{labels.checks}</SectionTitle>
+          <Statement>{labels.checksNote}</Statement>
+        </div>
+        <Paper className="flex flex-col gap-1 md:col-span-6 lg:col-span-6 lg:col-start-7">
+          <PaperHead meta={`${labels.checker}: ${founder}`} title={labels.checklist} />
+          <ul>
+            {copy.checks.map((item) => (
+              <li className="flex gap-3 border-b border-hairline py-3 text-body last:border-b-0" key={item}>
+                <PenTick className="mt-0.5" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </Paper>
+      </Section>
 
-      <Band aria-labelledby="stops-title">
-        <Unit>
-          <UnitHead title={labels.stops} titleId="stops-title">
-            <HeadNote>{labels.stopsNote}</HeadNote>
-          </UnitHead>
-          <UnitBody>
-            <Lines items={copy.stops} />
-            {copy.signatory ? (
-              <div className="mt-6 max-w-(--measure) rounded-lg bg-secondary p-5">
-                <p className="text-body font-semibold text-foreground">{labels.signatory}</p>
-                <p className="mt-1.5 text-body leading-relaxed text-prose">{copy.signatory}</p>
-              </div>
-            ) : null}
-          </UnitBody>
-        </Unit>
-      </Band>
+      {/* Where it stops: the cases on rules beside the heading, then who
+       * prepares, who checks and who signs, as the foot of a document. */}
+      <Section aria-labelledby="stops-title" id="stops" inner="gap-y-14">
+        <SectionTitle className="md:col-span-6 lg:col-span-5" id="stops-title">
+          {labels.stops}
+        </SectionTitle>
+        <div className="flex flex-col gap-6 md:col-span-6 md:pt-3 lg:col-start-7">
+          <Lede>{labels.stopsNote}</Lede>
+          <ul className="border-t border-rule">
+            {copy.stops.map((stop) => (
+              <li className="border-b border-rule py-3.5 text-body text-ink" key={stop}>
+                {stop}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Signatures className="md:col-span-12" entries={signatures} />
+      </Section>
 
-      <Band aria-labelledby="example-title">
-        <Unit>
-          <UnitHead title={labels.example} titleId="example-title">
-            <HeadNote>{labels.exampleNote}</HeadNote>
-          </UnitHead>
-          <UnitBody>
-            <HandBack example={copy.example} locale={locale} />
-          </UnitBody>
-        </Unit>
-      </Band>
+      <Section aria-labelledby="price-title" id="price" inner="gap-y-6">
+        <h2 className="font-heading text-title" id="price-title">
+          {labels.price}
+        </h2>
+        <Statement className="max-w-[52ch] lg:col-span-11">{priceRule[locale]}</Statement>
+      </Section>
 
-      <Band aria-labelledby="price-title">
-        <Unit>
-          <UnitHead title={labels.price} titleId="price-title" />
-          <UnitBody>
-            <Prose>{priceRule[locale]}</Prose>
-          </UnitBody>
-        </Unit>
-      </Band>
-
-      <TrialBand heading={labels.closing} locale={locale} subject={subject}>
+      <TrialBlock heading={labels.closing} locale={locale} subject={subject}>
         {labels.closingNote}
-      </TrialBand>
+      </TrialBlock>
     </PageShell>
   );
 }

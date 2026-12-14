@@ -1,13 +1,13 @@
 /*
- * Whether the site moves only as ADR-0010 allows.
+ * Whether the site moves only as ADR-0011 allows.
  *
  * A page carries at most one entrance on load, and it moves one thing: on
- * the home page, the hero's hand-back rises part by part. The container of
- * an entrance marks itself `data-entrance`, and every part that rises sits
- * inside it. A reader who asks for reduced motion gets the end state at
- * once, so the stylesheet turns every animation off for them, and no part
- * that rises is hidden at rest: with its animation gone, it stands where it
- * ends.
+ * the home page and each work page, the checker's red ticks draw themselves
+ * on the hero's document, one after another. The container of an entrance marks itself
+ * `data-entrance`, and every tick that draws sits inside it. A reader who
+ * asks for reduced motion gets the end state at once, so the stylesheet
+ * turns every animation off for them, and no tick that draws is hidden at
+ * rest: with its animation gone, it stands drawn.
  *
  * Every assertion reads the emitted export: the HTML of every page and the
  * stylesheets it links.
@@ -18,7 +18,7 @@ import { everyPage, fileFor, linkHrefs, readExport } from "./export";
 
 type Motion = { entrances: number; risers: { inside: boolean; classes: string; style: string }[] };
 
-/* The entrances a page marks, and every element that rises, with whether it
+/* The entrances a page marks, and every element that draws, with whether it
  * sits inside an entrance. */
 function readMotion(html: string): Motion {
   const motion: Motion = { entrances: 0, risers: [] };
@@ -33,7 +33,7 @@ function readMotion(html: string): Motion {
         });
       },
     })
-    .on("[class*='animate-rise']", {
+    .on("[class*='animate-tick']", {
       element(element) {
         motion.risers.push({
           inside: depth > 0,
@@ -51,15 +51,17 @@ const stylesheets = [
 ].map((href) => readExport(href.replace(/^\//, "")));
 
 for (const file of everyPage) {
-  test(`${file} carries at most one entrance, and nothing rises outside it`, () => {
+  test(`${file} carries at most one entrance, and nothing draws outside it`, () => {
     const motion = readMotion(readExport(file));
     expect(motion.entrances).toBeLessThanOrEqual(1);
     expect(motion.risers.filter((riser) => !riser.inside)).toEqual([]);
   });
 
-  test(`${file} hides nothing that rises, so reduced motion sees its end state`, () => {
+  test(`${file} hides nothing that draws, so reduced motion sees its end state`, () => {
     for (const riser of readMotion(readExport(file)).risers) {
       expect(riser.classes.split(/\s+/)).not.toContain("opacity-0");
+      /* A tick hidden by its dash would stay hidden with the animation off. */
+      expect(riser.style).not.toMatch(/stroke-dashoffset/);
       expect(riser.style).not.toMatch(/opacity:\s*0(?![.\d])/);
     }
   });

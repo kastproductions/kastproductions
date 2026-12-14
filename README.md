@@ -18,19 +18,18 @@ Read `PRODUCT.md` (what is sold, to whom, what the site must never claim), `CONT
 
 ## The design
 
-The design is called Checked (ADR-0010): a white page, near-black ink, headings in a transitional serif (Newsreader) in sentence case, body and controls in one sans (Schibsted Grotesk), and one muted olive (`#55600f`) for the places a person acts and for the mark that says a result was checked. There is one light theme and no drawn picture. `DESIGN.md` is the full system and `PRODUCT.md` the brief; read both before a design change. Every page follows the same rules, and breaking one is a bug.
+The design is called Ledger (ADR-0011): a white page and near-black ink on a twelve-column grid, sections divided by full-width ink rules, headings in Newsreader set large and flush left at a regular weight, body and controls in Schibsted Grotesk, and one red-pen vermilion (`pen`, `#b8380e`). The home page's first screen shows the work itself: a Lithuanian PVM invoice set as paper, the ledger entry it became and the checker's red ticks, labelled as an example. `DESIGN.md` is the full system and `PRODUCT.md` the brief; read both before a design change. Every page follows the same rules, and breaking one is a bug (`tests/anti-slop.test.ts` holds the ones the built HTML can show).
 
-1. **A band, a unit and a rule are the structure.** A `Band` is one course of the page. A `Unit` splits it into a head column and a body column under one rule that runs the width of the content. Rows and lists sit on hairlines with no box around them. The only things lifted off the page are the example documents (`shadow-sheet`): what a client sends and what comes back.
-2. **The olive (`signal`) means someone acts, or something was checked.** It fills the primary button (the trial), sets a link that leads on, colours the check mark and the "Pavyzdys" / "Example" label. A rule, a number or a table cell is never olive.
-3. **The serif is for headings only.** The h1 (`text-display`) and a section's h2 (`text-headline`) are Newsreader at a book weight. Everything else, buttons and labels included, is Schibsted Grotesk in sentence case. There are no mono strings.
+1. **Rules and the grid are the structure.** A `Section` is one course of the page under a full-width ink rule, holding the twelve-column grid (`grid-page`). Nothing is boxed, tinted, rounded or lifted on a shadow; corners are square everywhere. The only surfaces are the document artefacts (`sheet`) and the one closing block.
+2. **Each section has its own form.** A four-cell grid, an index, a timeline, a signature row, a ledger table: no two sections of a page share one, and no list is set as check-mark bullets.
+3. **The red pen means checked, act, or close.** It draws the checker's tick on an example, fills the primary button (the trial) and the one full-bleed block a page closes on. A heading, a rule, a number or a table cell is never red.
+4. **The serif is large.** The h1 (`text-display`, 6–7rem on a desktop), a section's h2 (`text-headline`), the work index (`text-index`) and statements (`text-statement`) are Newsreader at 400. Everything else, buttons and labels included, is Schibsted Grotesk in sentence case. There are no mono strings, no capitals and no italics.
 
-A heading carries no emphasis of its own: no italic word, no coloured word, and no label above it.
-
-Motion is one entrance, on the home page only: the hero's hand-back panel rises part by part and ends on the founder's check (`data-entrance` in `src/components/hand-back.tsx`). Nothing else moves unless a reader asks it to, and `prefers-reduced-motion` gets the end state at once.
+Motion is one entrance a page at most, on the home page and the work pages: the checker's ticks draw themselves on the hero document one after another (`data-entrance` and `PenTick` in `src/components/document.tsx`). Nothing else moves unless a reader asks it to, and `prefers-reduced-motion` gets the ticks drawn at once.
 
 A number in front of a row means the rows are a sequence. Only the steps an agent takes in order earn `<Rows sequence>`.
 
-Every style is a utility in the component that draws it. A font size is a step on the type ramp in `globals.css` (`text-display`, `text-headline`, `text-lede`, `text-body`, `text-note`, `text-label` and the rest, listed in `DESIGN.md`), never an arbitrary value. Colours are the semantic tokens in `globals.css` (`text-prose`, `text-faint`, `border-hairline`, `bg-signal`, and shadcn's own), never a raw value. A shape that recurs across pages is a component in `src/components/section.tsx`, and a control is a shadcn/ui component in `src/components/ui`, themed in its own source. Add or update one with `bunx --bun shadcn@latest add <name>`; check `--diff` first, because every file in `src/components/ui` carries local changes.
+Every style is a utility in the component that draws it. A font size is a step on the type ramp in `globals.css` (`text-display`, `text-headline`, `text-index`, `text-statement`, `text-title`, `text-lede`, `text-body`, `text-note`, `text-small`, `text-label`, listed in `DESIGN.md`), never an arbitrary value. Colours are the tokens in `globals.css` (`text-ink`, `text-prose`, `text-faint`, `border-rule`, `bg-sheet`, `border-hairline`, `bg-pen`, and shadcn's own), never a raw value. A shape that recurs across pages is a component in `src/components/section.tsx` (page shapes) or `src/components/document.tsx` (document artefacts), and a control is a shadcn/ui component in `src/components/ui`, themed in its own source. Add or update one with `bunx --bun shadcn@latest add <name>`; check `--diff` first, because every file in `src/components/ui` carries local changes.
 
 ## Getting Started
 
@@ -94,8 +93,8 @@ src/app/
   sitemap.ts             # sitemap.xml: both languages, each page's date and alternates
   llms.txt/route.ts      # llms.txt: every page in both languages with its description
   robots.ts, manifest.ts # robots.txt and the web app manifest
-  globals.css            # The Checked theme: tokens, type ramp, breakpoints, the inverse
-                         #   surface, the entrance keyframes, the few base rules
+  globals.css            # The Ledger theme: tokens, type ramp, the twelve-column grid,
+                         #   breakpoints, the tick keyframes, the few base rules
   theme.ts               # The page colour as hex, for the viewport and the manifest
   icon.svg, favicon.ico  # The brand mark
 src/content/             # Every fact and every shared word, in both languages
@@ -109,22 +108,29 @@ src/content/             # Every fact and every shared word, in both languages
   home.ts                # The home page's records and every word it prints, the FAQ included
   work.ts                # The eleven kinds of work; the six with pages, each with its
                          #   records and copy (`workPageList`)
+  work-documents.ts      # The made-up document each work page shows in its hero
   pages.ts               # The records of about, contact and the legal pages
 src/components/
   pages/                 # One component per kind of page, drawn in either language:
                          #   home, work-page (all six), about, contact, privacy, terms,
-                         #   imprint, and legal-document (what the legal pages share)
+                         #   imprint, legal-document (what the legal pages share) and
+                         #   document-page (the reading column and contents of contact,
+                         #   privacy, terms and imprint)
   page-shell.tsx         # Header, main, footer and the page's own graph nodes
   site-chrome.tsx        # The header (links, language switch, trial) and the footer
   mobile-nav.tsx         # The header's menu button on a narrow screen; loads the sheet
   menu-sheet.tsx         #   on first press, so no page ships it up front
-  section.tsx            # The shapes every page is built from: Band, Unit, UnitHead,
-                         #   HeroFrame, HeroTitle, Lede, Prose, Rows, FactRows, PullLink,
-                         #   TrialAction and TrialBand (the one action)
-  hand-back.tsx          # The hero's two example documents and the page's one entrance
-  clients-strip.tsx      # The companies the founder built software for
+  section.tsx            # The shapes every page is built from: Section, SectionTitle,
+                         #   SplitHead, SplitBody, PageHero, HeroTitle, Lede, Statement,
+                         #   Prose, Signatures, FactRows, PullLink, TrialAction and
+                         #   TrialBlock (the one action, the one colour block)
+  document.tsx           # The parts of a document artefact: Artefact, ExampleLabel,
+                         #   Paper, PaperHead, PaperLabel, Figure, PenTick, CheckedBy
+  hero-invoice.tsx       # The home hero's invoice and ledger entry, the page's one entrance
+  work-document.tsx      # A work page's hero document, set from `work-documents.ts`
+  clients-strip.tsx      # The companies the founder built software for (about page)
   analytics.tsx          # Vercel Web Analytics tags, and one event per mailto click
-  ui/                    # shadcn/ui components (accordion, badge, button, sheet)
+  ui/                    # shadcn/ui components (accordion, button, sheet)
 src/lib/utils.ts         # `cn`, which knows every step of the type ramp
 public/
   reviewers/             # Portraits for the references on the about page
@@ -160,12 +166,15 @@ tests/
                             #   no offer; the logo; the profiles
   page-graph.test.ts        # Each page's own node: date, language, breadcrumb, no price
   questions.test.ts         # The questions a page prints are its FAQ node, and only those
-  home.test.ts              # The home page's section order, its examples, its work links
-  work-pages.test.ts        # The six work pages: numbered steps, an example hand-back,
+  home.test.ts              # The home page's section order, its artefact, its work links
+  work-pages.test.ts        # The six work pages: numbered steps, a document in the hero,
                             #   the trial mail named for the work, the way back to the list
   about.test.ts, contact.test.ts, legal.test.ts
                             # Who answers, how to write, the legal pages and the register
   examples.test.ts          # Every synthetic part carries the Example label in its language
+  anti-slop.test.ts         # No rounded corner or shadow on any page; the home hero flush
+                            #   left, one colour block, an artefact checked by the founder;
+                            #   the pen and the secondary copy at AA
   motion.test.ts            # One entrance at most; reduced motion gets the end state
   theme.test.ts             # One light theme, the fonts, every colour through a token
   accessibility.test.ts, definition-lists.test.ts, images.test.ts
@@ -252,7 +261,7 @@ Every claim on the page is either verifiable or labelled as an example.
 
 Real, and may be stated as fact: the 17 companies the founder built software for and the 6 references about him, quoted as written in English in both languages; the register entry; the data residency facts (EU servers, Claude through the AWS Bedrock EU region, the agent on the client's own servers on request). The companies and references are evidence of who does the work, not clients of this offer, and every page that prints them heads them as his software career.
 
-Synthetic, and labelled wherever a reader could read it as fact: the hero's two documents on the home page and the example hand-back on each work page. Each carries a visible "Pavyzdys" / "Example" label (a `Badge` with `variant="signal"`, the word from `chrome.example`), and the element that holds it carries `data-example`, which `tests/examples.test.ts` holds to the label. A new synthetic part takes the same mark. There is no client, case study, metric or testimonial for this offer yet. Do not invent one, and do not put an invented figure in a slot that reads as a statistic.
+Synthetic, and labelled wherever a reader could read it as fact: the hero's invoice and ledger entry on the home page (seller "UAB „Pavyzdys“", placeholder company codes) and the document in each work page's hero (`src/content/work-documents.ts`, whose company and VAT codes are one repeated digit so they can never match a register entry). Each is an `Artefact` from `src/components/document.tsx`, which prints a visible "Pavyzdys" / "Example" label (`ExampleLabel`, the word from `chrome.example`) and carries `data-example`, which `tests/examples.test.ts` holds to the label. A new synthetic part takes the same mark. There is no client, case study, metric or testimonial for this offer yet. Do not invent one, and do not put an invented figure in a slot that reads as a statistic.
 
 The legal pages state nothing the company cannot back: no certification, no audited standard, no insurance, no "GDPR compliant". `tests/legal.test.ts` fails a page that claims one.
 

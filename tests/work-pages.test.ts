@@ -48,10 +48,12 @@ for (const { work, record } of workPageList) {
       expect(longest).toBeGreaterThanOrEqual(3);
     });
 
-    test(`${page.path}: shows an example hand-back`, () => {
-      /* The label itself is held to the page's language by examples.test.ts;
-       * here the page has to have one at all. */
-      expect(mainOf(fileFor(page.path))).toMatch(/\sdata-example(=|\s|>)/);
+    test(`${page.path}: shows a document of that work in its hero`, () => {
+      /* The first screen shows the work itself, as the home page shows an
+       * invoice: one made-up document beside the heading. Its label and its
+       * checker are held by examples.test.ts; here the hero has to hold it. */
+      const hero = /<section\b[^>]*\sid="hero"[^>]*>([\s\S]*?)<\/section>/.exec(mainOf(fileFor(page.path)));
+      expect(hero?.[1].match(/<figure\b[^>]*\sdata-example(=|\s|>)/g)?.length).toBe(1);
     });
 
     test(`${page.path}: every trial mail names the work`, () => {

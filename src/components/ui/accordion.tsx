@@ -1,17 +1,17 @@
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion"
 import { cn } from "@/lib/utils"
-import { ChevronDownIcon } from "lucide-react"
+import { PlusIcon } from "lucide-react"
 
 /*
- * Questions and answers on rules. The chevron is the olive, because
- * opening a question is the one action in the list, and it turns over when
- * the answer opens.
+ * Questions and answers between ink rules, square-edged. The question is
+ * set in the serif at title size; the plus turns into a cross when the
+ * answer opens.
  */
 function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
   return (
     <AccordionPrimitive.Root
       data-slot="accordion"
-      className={cn("flex w-full flex-col border-t", className)}
+      className={cn("flex w-full flex-col border-t border-rule", className)}
       {...props}
     />
   )
@@ -21,7 +21,7 @@ function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn("border-b", className)}
+      className={cn("border-b border-rule", className)}
       {...props}
     />
   )
@@ -37,15 +37,17 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/accordion-trigger relative flex flex-1 items-center justify-between gap-6 border border-transparent py-4.5 text-left text-body font-semibold text-pretty text-foreground transition-colors outline-none hover:text-signal-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:size-4.5 **:data-[slot=accordion-trigger-icon]:text-signal",
+          "group/accordion-trigger relative flex flex-1 items-start justify-between gap-6 py-5 text-left font-heading text-title font-normal text-pretty text-foreground transition-colors hover:text-pen aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:mt-1 **:data-[slot=accordion-trigger-icon]:size-5",
           className
         )}
         {...props}
       >
         {children}
-        <ChevronDownIcon
+        <PlusIcon
+          aria-hidden="true"
           data-slot="accordion-trigger-icon"
-          className="pointer-events-none shrink-0 transition-transform duration-300 ease-settle group-aria-expanded/accordion-trigger:rotate-180"
+          strokeWidth={1.5}
+          className="pointer-events-none shrink-0 transition-transform duration-300 ease-settle group-aria-expanded/accordion-trigger:rotate-45"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
@@ -65,7 +67,7 @@ function AccordionContent({
     >
       <div
         className={cn(
-          "h-(--accordion-panel-height) max-w-(--measure) pt-0 pb-5 text-body leading-relaxed text-prose data-ending-style:h-0 data-starting-style:h-0 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
+          "h-(--accordion-panel-height) max-w-(--measure) pt-0 pb-6 text-body text-prose data-ending-style:h-0 data-starting-style:h-0 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-pen [&_p:not(:last-child)]:mb-4",
           className
         )}
       >

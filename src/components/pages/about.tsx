@@ -1,21 +1,15 @@
 import { ClientsStrip } from "@/components/clients-strip";
 import { PageShell } from "@/components/page-shell";
 import {
-  Band,
-  FactRows,
-  FactTerm,
-  FactValue,
-  HeadNote,
-  HeroFrame,
   HeroTitle,
   Lede,
+  PageHero,
   Prose,
   PullLink,
-  Row,
-  TrialBand,
-  Unit,
-  UnitBody,
-  UnitHead,
+  Section,
+  SectionTitle,
+  Statement,
+  TrialBlock,
 } from "@/components/section";
 import {
   aboutPage,
@@ -109,99 +103,100 @@ export function AboutPage({ locale }: { locale: Locale }) {
   const page = aboutPage[locale];
   return (
     <PageShell page={page}>
-      <Band flush>
-        <HeroFrame>
-          <HeroTitle>{words.heading}</HeroTitle>
-          <Lede>{words.lede}</Lede>
-        </HeroFrame>
-      </Band>
+      <PageHero>
+        <HeroTitle>{words.heading}</HeroTitle>
+        <Lede>{words.lede}</Lede>
+      </PageHero>
 
-      <Band id="founder" aria-labelledby="founder-title">
-        <Unit>
-          <UnitHead title={words.founderTitle} titleId="founder-title">
-            <HeadNote>{words.founderNote}</HeadNote>
-          </UnitHead>
-          <UnitBody>
-            <FactRows>
-              <Row stack>
-                <FactTerm>{words.worksFrom}</FactTerm>
-                <FactValue>{words.worksFromValue}</FactValue>
-              </Row>
-              <Row stack>
-                <FactTerm>{words.register}</FactTerm>
-                <FactValue>{words.registerValue}</FactValue>
-                <dd className="mt-0.5">
-                  <PullLink href={imprintPage[locale].path}>{words.registerLink}</PullLink>
-                </dd>
-              </Row>
-              <Row stack>
-                <FactTerm>{words.profilesTerm}</FactTerm>
-                <FactValue>{words.profilesValue}</FactValue>
-                {profiles.map((profile) => (
-                  <dd className="mt-0.5" key={profile.href}>
-                    <PullLink href={profile.href} rel="me noreferrer" translate="no">
-                      {profile.label}
-                    </PullLink>
-                  </dd>
-                ))}
-              </Row>
-            </FactRows>
-          </UnitBody>
-        </Unit>
-      </Band>
-
-      <Band id="why" aria-labelledby="why-title">
-        <Unit>
-          <UnitHead title={words.whyTitle} titleId="why-title" />
-          <UnitBody>
-            {words.why.map((paragraph) => (
-              <Prose key={paragraph}>{paragraph}</Prose>
+      {/* Who answers for the work: what the register says, as a statement,
+       * then the facts in three ruled cells, like the head of a file. */}
+      <Section aria-labelledby="founder-title" id="founder" inner="gap-y-10">
+        <SectionTitle className="md:col-span-5" id="founder-title">
+          {words.founderTitle}
+        </SectionTitle>
+        <Statement className="md:col-span-7 md:pt-2">{words.founderNote}</Statement>
+        <dl className="grid gap-y-6 border-t border-rule pt-6 md:col-span-12 md:grid-cols-3 md:gap-x-(--gutter)">
+          <div className="flex flex-col gap-1.5 md:border-l md:border-rule md:pl-5 md:first:border-l-0 md:first:pl-0">
+            <dt className="text-note font-medium text-faint">{words.worksFrom}</dt>
+            <dd className="font-heading text-title">{words.worksFromValue}</dd>
+          </div>
+          <div className="flex flex-col gap-1.5 md:border-l md:border-rule md:pl-5">
+            <dt className="text-note font-medium text-faint">{words.register}</dt>
+            <dd className="font-heading text-title">{words.registerValue}</dd>
+            <dd className="mt-1 text-body">
+              <PullLink href={imprintPage[locale].path}>{words.registerLink}</PullLink>
+            </dd>
+          </div>
+          <div className="flex flex-col gap-1.5 md:border-l md:border-rule md:pl-5">
+            <dt className="text-note font-medium text-faint">{words.profilesTerm}</dt>
+            <dd className="text-body text-prose">{words.profilesValue}</dd>
+            {profiles.map((profile) => (
+              <dd className="text-body" key={profile.href}>
+                <PullLink href={profile.href} rel="me noreferrer" translate="no">
+                  {profile.label}
+                </PullLink>
+              </dd>
             ))}
-          </UnitBody>
-        </Unit>
-      </Band>
+          </div>
+        </dl>
+      </Section>
 
-      <ClientsStrip linked heading={words.clientsHeading} />
+      {/* Why: the heading over the text set in two editorial columns. */}
+      <Section aria-labelledby="why-title" id="why" inner="gap-y-10">
+        <SectionTitle className="md:col-span-10 lg:col-span-8" id="why-title">
+          {words.whyTitle}
+        </SectionTitle>
+        <div className="gap-x-(--gutter) md:col-span-12 lg:columns-2 [&>p]:break-inside-avoid">
+          {words.why.map((paragraph) => (
+            <Prose className="mt-0 mb-5 max-w-none text-ink" key={paragraph}>
+              {paragraph}
+            </Prose>
+          ))}
+        </div>
+      </Section>
 
-      <Band id="references" aria-labelledby="references-title">
-        <Unit>
-          <UnitHead title={words.referencesTitle} titleId="references-title">
-            <HeadNote>{words.referencesNote}</HeadNote>
-          </UnitHead>
-          <ul className="grid min-w-0 divide-y divide-hairline">
-            {references.map((reference) => (
-              <li className="py-8 first:pt-0" key={reference.name}>
-                <figure>
-                  <blockquote lang="en">
-                    <p className="max-w-[60ch] text-title leading-[1.55] text-foreground">
-                      {reference.quote}
-                    </p>
-                  </blockquote>
-                  <figcaption className="mt-4 flex items-center gap-3.5">
-                    <img
-                      className="size-11 rounded-full object-cover"
-                      src={reference.portrait}
-                      alt={`${reference.name}, ${reference.position}`}
-                      width={176}
-                      height={176}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span className="flex flex-col text-note leading-[1.35]">
-                      <b className="font-semibold text-foreground">{reference.name}</b>
-                      <span className="text-small text-faint">{reference.position}</span>
-                    </span>
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        </Unit>
-      </Band>
+      <ClientsStrip heading={words.clientsHeading} />
 
-      <TrialBand heading={words.trialHeading} locale={locale}>
+      {/* The references: pull quotes, two to a row, each under an ink rule
+       * with its square portrait. */}
+      <Section aria-labelledby="references-title" id="references" inner="gap-y-12">
+        <SectionTitle className="md:col-span-6" id="references-title">
+          {words.referencesTitle}
+        </SectionTitle>
+        <p className="max-w-[46ch] text-body text-ink md:col-span-6 md:pt-3">{words.referencesNote}</p>
+        <ul className="grid gap-x-(--gutter) gap-y-14 md:col-span-12 md:grid-cols-2">
+          {references.map((reference) => (
+            <li className="border-t border-rule pt-6" key={reference.name}>
+              <figure className="flex h-full flex-col">
+                <blockquote lang="en">
+                  <p className="max-w-[48ch] font-heading text-title text-pretty">
+                    &ldquo;{reference.quote}&rdquo;
+                  </p>
+                </blockquote>
+                <figcaption className="mt-6 flex items-center gap-4">
+                  <img
+                    alt={`${reference.name}, ${reference.position}`}
+                    className="size-16 object-cover"
+                    decoding="async"
+                    height={176}
+                    loading="lazy"
+                    src={reference.portrait}
+                    width={176}
+                  />
+                  <span className="flex flex-col text-body leading-snug">
+                    <b className="font-semibold">{reference.name}</b>
+                    <span className="text-faint">{reference.position}</span>
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <TrialBlock heading={words.trialHeading} locale={locale}>
         {words.trialNote}
-      </TrialBand>
+      </TrialBlock>
     </PageShell>
   );
 }

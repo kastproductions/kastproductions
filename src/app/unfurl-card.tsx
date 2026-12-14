@@ -46,14 +46,14 @@ function token(name: string): string {
 const PAPER = token("paper");
 const INK = token("ink");
 const FAINT = token("faint");
-const LINE_COLOUR = token("line");
-const SIGNAL = token("signal-foreground");
+const RULE = token("rule");
+const PEN = token("pen");
 
 /*
  * Satori reads TTF only. Google Fonts serves a static, subset TTF when the
  * request comes from a non-browser client, so each face is fetched at build
  * time with just the glyphs the card of one language uses. The faces and
- * weights are the page's own: Newsreader 500 for the headline, Schibsted
+ * weights are the page's own: Newsreader 400 for the headline, Schibsted
  * Grotesk 700 for the name and 500 for the line under them.
  */
 async function loadFont(family: string, weight: number, text: string): Promise<ArrayBuffer> {
@@ -78,7 +78,7 @@ export async function unfurlCard(locale: Locale): Promise<ImageResponse> {
   const line = `${location.city}, ${location.country[locale]}`;
 
   const [display, nameplate, label] = await Promise.all([
-    loadFont("Newsreader", 500, headline),
+    loadFont("Newsreader", 400, headline),
     loadFont("Schibsted Grotesk", 700, brand),
     loadFont("Schibsted Grotesk", 500, `${line}${contactEmail}`),
   ]);
@@ -105,10 +105,10 @@ export async function unfurlCard(locale: Locale): Promise<ImageResponse> {
           style={{
             display: "flex",
             fontFamily: "Newsreader",
-            fontSize: 88,
-            fontWeight: 500,
-            lineHeight: 1.06,
-            letterSpacing: "-0.018em",
+            fontSize: 96,
+            fontWeight: 400,
+            lineHeight: 1,
+            letterSpacing: "-0.03em",
             maxWidth: 960,
           }}
         >
@@ -119,21 +119,21 @@ export async function unfurlCard(locale: Locale): Promise<ImageResponse> {
             display: "flex",
             justifyContent: "space-between",
             paddingTop: 24,
-            borderTop: `2px solid ${LINE_COLOUR}`,
+            borderTop: `2px solid ${RULE}`,
             fontSize: 24,
             fontWeight: 500,
             color: FAINT,
           }}
         >
           <span>{line}</span>
-          <span style={{ color: SIGNAL }}>{contactEmail}</span>
+          <span style={{ color: PEN }}>{contactEmail}</span>
         </div>
       </div>
     ),
     {
       ...unfurlSize,
       fonts: [
-        { name: "Newsreader", data: display, weight: 500, style: "normal" },
+        { name: "Newsreader", data: display, weight: 400, style: "normal" },
         { name: "Schibsted Grotesk", data: nameplate, weight: 700, style: "normal" },
         { name: "Schibsted Grotesk", data: label, weight: 500, style: "normal" },
       ],

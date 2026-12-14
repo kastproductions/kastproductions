@@ -1,16 +1,5 @@
-import { PageShell } from "@/components/page-shell";
-import {
-  Band,
-  FactRows,
-  FactTerm,
-  FactValue,
-  HeroFrame,
-  HeroTitle,
-  Row,
-  Unit,
-  UnitBody,
-  UnitHead,
-} from "@/components/section";
+import { DocumentPage } from "@/components/pages/document-page";
+import { FactRows, FactTerm, FactValue, Row } from "@/components/section";
 import {
   company,
   contactEmail,
@@ -28,7 +17,7 @@ import {
  * reader is here to check the company against the register, so a line the
  * register does not hold is worse than a line missing: nothing is added to
  * these six but the mailbox, so a reader who has finished checking can
- * write.
+ * write. It is set as a document (`DocumentPage`), in one reading column.
  */
 const copy = localized({
   lt: {
@@ -53,17 +42,14 @@ export function ImprintPage({ locale }: { locale: Locale }) {
     { label: labels.director, value: company.director },
   ];
   return (
-    <PageShell page={imprintPage[locale]}>
-      <Band flush>
-        <HeroFrame>
-          <HeroTitle>{words.heading}</HeroTitle>
-        </HeroFrame>
-      </Band>
-
-      <Band aria-labelledby="entry-title">
-        <Unit>
-          <UnitHead title={words.entryTitle} titleId="entry-title" />
-          <UnitBody>
+    <DocumentPage
+      heading={words.heading}
+      page={imprintPage[locale]}
+      sections={[
+        {
+          id: "entry",
+          title: words.entryTitle,
+          body: (
             <FactRows>
               {entry.map((line) => (
                 <Row stack key={line.label}>
@@ -78,9 +64,9 @@ export function ImprintPage({ locale }: { locale: Locale }) {
                 </FactValue>
               </Row>
             </FactRows>
-          </UnitBody>
-        </Unit>
-      </Band>
-    </PageShell>
+          ),
+        },
+      ]}
+    />
   );
 }

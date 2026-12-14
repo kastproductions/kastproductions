@@ -1,23 +1,23 @@
-import { ArrowDownIcon, ArrowUpRightIcon, CheckIcon } from "lucide-react";
+import { ArrowDownIcon, ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
-import { BackSheet, SentSheet } from "@/components/hand-back";
+import { PenTick } from "@/components/document";
+import { HeroInvoice } from "@/components/hero-invoice";
 import { PageShell } from "@/components/page-shell";
 import {
-  Band,
-  HeadNote,
   HeroTitle,
   Lede,
   Note,
-  Prose,
+  PageHero,
   PullLink,
-  Row,
-  RowLabel,
-  Rows,
-  RowText,
-  TrialBand,
-  Unit,
-  UnitBody,
-  UnitHead,
+  Section,
+  SectionTitle,
+  Signatures,
+  SplitBody,
+  SplitHead,
+  SplitNote,
+  Statement,
+  TrialAction,
+  TrialBlock,
 } from "@/components/section";
 import {
   Accordion,
@@ -25,7 +25,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { buttonVariants } from "@/components/ui/button";
 import {
   aboutPage,
   clients,
@@ -36,8 +35,6 @@ import {
   priceRule,
   privacyPage,
   references,
-  trial,
-  trialHref,
   type Work,
   work,
   workListId,
@@ -46,67 +43,77 @@ import {
 import { cn } from "@/lib/utils";
 
 /*
- * The home page, in either language. It makes the outreach email's promise
- * believable in the order a finance lead doubts it (spec, "Home page
- * order"): the hero with what you send and what comes back; the fit test
- * and the work; how the trial and the month run; who checks and who signs;
- * where the data stays; the price rule against the role cost; who is behind
- * it; the questions; and the trial. Every word is `home` in the content
- * module; `tests/home.test.ts` holds the order by the sections' ids.
+ * The home page, in either language (ADR-0011, spec "Home page
+ * composition"). It makes the outreach email's promise believable in the
+ * order a finance lead doubts it, and each section takes its own form: the
+ * hero with the invoice artefact; the fit test as four ruled cells; the
+ * work as an index; the trial and the month as a timeline; who checks and
+ * who signs as the foot of a document; the data line as one statement; the
+ * price as a ledger table; who is behind it; the questions; and the one
+ * colour block, the trial. Every word is `home` in the content module;
+ * `tests/home.test.ts` holds the order by the sections' ids.
  */
 export function HomePage({ locale }: { locale: Locale }) {
   const words = home[locale];
   return (
     <PageShell page={homePage[locale]} questions={words.questions.items}>
       <Hero locale={locale} />
-      <WorkBand locale={locale} />
-      <HowBand locale={locale} />
-      <ChecksBand locale={locale} />
-      <DataBand locale={locale} />
-      <PriceBand locale={locale} />
-      <FounderBand locale={locale} />
-      <QuestionsBand locale={locale} />
-      <TrialBand heading={words.closing.heading} locale={locale}>
+      <FitSection locale={locale} />
+      <WorkIndex locale={locale} />
+      <HowSection locale={locale} />
+      <ChecksSection locale={locale} />
+      <DataSection locale={locale} />
+      <PriceSection locale={locale} />
+      <FounderSection locale={locale} />
+      <QuestionsSection locale={locale} />
+      <TrialBlock heading={words.closing.heading} locale={locale}>
         {words.closing.body}
-      </TrialBand>
+      </TrialBlock>
     </PageShell>
   );
 }
 
-/* The first screen: the offer on one centred axis, the one action and the
- * way down to how it works, then the two documents side by side (stacked on
- * a phone), all inside the first viewport of a laptop. */
+/* The first screen: the heading flush left at display size, the lede, the
+ * trial and the way down to how it works; the invoice artefact in the
+ * right columns (after the action on a phone). */
 function Hero({ locale }: { locale: Locale }) {
   const words = home[locale].hero;
   return (
-    <Band
-      flush
-      aria-labelledby="hero-title"
-      className="pt-[clamp(1.5rem,2vw,2rem)] pb-[clamp(3rem,6vw,5rem)]"
-      id="hero"
-    >
-      <div className="wrap flex flex-col items-center text-center">
-        <HeroTitle id="hero-title">{words.heading}</HeroTitle>
-        <Lede className="mt-4 max-w-[62ch]">{words.lede}</Lede>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 max-sm:w-full max-sm:flex-col">
-          <a className={cn(buttonVariants({ size: "lg" }), "max-sm:w-full")} href={trialHref(locale)}>
-            {trial[locale].cta}
-            <ArrowUpRightIcon data-icon="inline-end" />
-          </a>
-          <PullLink className="inline-flex min-h-11 items-center gap-1.5" href="#how">
-            {words.how}
-            <ArrowDownIcon aria-hidden="true" className="size-4" />
-          </PullLink>
-        </div>
-        <p className="mt-3 text-small leading-relaxed text-pretty text-muted-foreground">
-          {trial[locale].promise}
-        </p>
-        <div className="mt-7 grid w-full max-w-[54rem] items-stretch gap-5 md:grid-cols-2 md:gap-6">
-          <SentSheet locale={locale} words={words.sent} />
-          <BackSheet locale={locale} words={words.back} />
-        </div>
+    <PageHero aria-labelledby="hero-title" aside={<HeroInvoice locale={locale} />} id="hero">
+      <HeroTitle id="hero-title">{words.heading}</HeroTitle>
+      <Lede>{words.lede}</Lede>
+      <TrialAction className="mt-2" locale={locale}>
+        <PullLink className="inline-flex min-h-11 items-center gap-2 text-body" href="#how">
+          {words.how}
+          <ArrowDownIcon aria-hidden="true" className="size-4" />
+        </PullLink>
+      </TrialAction>
+    </PageHero>
+  );
+}
+
+/* The fit test: its label in columns 1–3, then the four conditions across
+ * columns 4–12 between vertical rules, each under a red tick. */
+function FitSection({ locale }: { locale: Locale }) {
+  const words = home[locale].work;
+  return (
+    <Section aria-labelledby="fit-title" id="fit" inner="gap-y-10">
+      <div className="flex flex-col gap-5 md:col-span-12 lg:col-span-3">
+        <SectionTitle id="fit-title">{words.heading}</SectionTitle>
+        <SplitNote>{words.fit}</SplitNote>
       </div>
-    </Band>
+      <ul className="grid border-rule max-md:border-t md:grid-cols-2 md:col-span-12 lg:col-span-9 lg:col-start-4 lg:grid-cols-4">
+        {words.conditions.map((condition) => (
+          <li
+            className="flex flex-col gap-5 border-rule py-6 max-md:border-b md:border-l md:px-6 md:py-1 max-lg:md:pb-8"
+            key={condition}
+          >
+            <PenTick className="size-7" />
+            <p className="font-heading text-title text-pretty">{condition}</p>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
 
@@ -116,271 +123,288 @@ function sentence(text: string, locale: Locale): string {
   return `${text.charAt(0).toLocaleUpperCase(locale)}${text.slice(1)}.`;
 }
 
-/* The page of a kind of work, where it has one: the work page record that
- * goes by the same name in this language. Ticket 03's records light the
- * links up with no edit here. */
+/* The page of a kind of work, where it has one. */
 function pageOf(item: Work, locale: Locale): string | undefined {
   return workPageOf(item)?.[locale].path;
 }
 
-function WorkRows({ items, locale }: { items: Work[]; locale: Locale }) {
-  return (
-    <Rows>
-      {items.map((item) => {
-        const path = pageOf(item, locale);
-        return (
-          <li key={item.name.en}>
-            <Row>
-              <RowLabel>
-                {path ? (
-                  <Link
-                    className="text-signal-foreground decoration-signal/35 hover:decoration-signal"
-                    href={path}
-                  >
-                    {item.name[locale]}
-                  </Link>
-                ) : (
-                  item.name[locale]
-                )}
-              </RowLabel>
-              <RowText>{sentence(item.summary[locale], locale)}</RowText>
-            </Row>
-          </li>
-        );
-      })}
-    </Rows>
-  );
-}
-
-/* The fit test beside the list of work: the four conditions a piece of work
- * must meet, then the six kinds with a page and the five without. */
-function WorkBand({ locale }: { locale: Locale }) {
+/* The work as a table of contents: each kind with a page is a row and the
+ * row is the link; the kinds without a page follow, quieter, in the sans. */
+function WorkIndex({ locale }: { locale: Locale }) {
   const words = home[locale].work;
   /* The content module lists the six kinds with a page first (`work.ts`). */
   const main = work.slice(0, 6);
   const also = work.slice(6);
   return (
-    <Band aria-labelledby="work-title" id={workListId}>
-      <Unit>
-        <UnitHead title={words.heading} titleId="work-title">
-          <HeadNote>{words.fit}</HeadNote>
-          <ul className="mt-4 flex max-w-[36ch] flex-col gap-2.5">
-            {words.conditions.map((condition) => (
-              <li className="flex gap-2.5 text-note leading-snug text-prose" key={condition}>
-                <CheckIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-faint" />
-                {condition}
+    <Section aria-labelledby="work-title" id={workListId} inner="gap-y-0">
+      <SectionTitle className="pb-10" id="work-title">
+        {words.main}
+      </SectionTitle>
+      <ul className="border-t border-rule">
+        {main.map((item) => {
+          const path = pageOf(item, locale);
+          const inner = (
+            <>
+              <span className="font-heading text-index transition-colors group-hover:text-pen md:col-span-6">
+                {item.name[locale]}
+              </span>
+              <span className="max-w-[46ch] text-body text-prose md:col-span-5">
+                {sentence(item.summary[locale], locale)}
+              </span>
+              {path ? (
+                <ArrowRightIcon
+                  aria-hidden="true"
+                  className="size-6 transition-transform group-hover:translate-x-1 group-hover:text-pen max-md:hidden md:col-span-1 md:justify-self-end"
+                  strokeWidth={1.5}
+                />
+              ) : null}
+            </>
+          );
+          const row = "group grid items-baseline gap-x-(--gutter) gap-y-2 py-6 md:grid-cols-12 md:py-7";
+          return (
+            <li className="border-b border-rule" key={item.name.en}>
+              {path ? (
+                <Link className={cn(row, "no-underline")} href={path}>
+                  {inner}
+                </Link>
+              ) : (
+                <div className={row}>{inner}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <div className="grid gap-x-(--gutter) gap-y-6 pt-12 md:grid-cols-12">
+        <h3 className="text-body md:col-span-4">{words.also}</h3>
+        <div className="md:col-span-8">
+          <ul className="border-t border-rule">
+            {also.map((item) => (
+              <li
+                className="grid gap-x-(--gutter) gap-y-1 border-b border-rule py-3.5 md:grid-cols-8"
+                key={item.name.en}
+              >
+                <span className="text-body font-medium md:col-span-3">{item.name[locale]}</span>
+                <span className="text-body text-prose md:col-span-5">{sentence(item.summary[locale], locale)}</span>
               </li>
             ))}
           </ul>
-        </UnitHead>
-        <UnitBody>
-          <h3 className="text-title text-foreground">{words.main}</h3>
-          <WorkRows items={main} locale={locale} />
-          <h3 className="mt-10 text-title text-foreground">{words.also}</h3>
-          <WorkRows items={also} locale={locale} />
-          <Note className="mt-6">{words.missing}</Note>
-        </UnitBody>
-      </Unit>
-    </Band>
+          <Note>{words.missing}</Note>
+        </div>
+      </div>
+    </Section>
   );
 }
 
-/* The trial, then the month: steps in order, so they are numbered. */
-function HowBand({ locale }: { locale: Locale }) {
+/* Schibsted Grotesk sets its en dash short and tight against the figures,
+ * so "1–14 diena" reads as a hyphen; the dash gets a little air of its own. */
+function withAiredDash(text: string) {
+  return text.split("–").flatMap((part, index) =>
+    index === 0
+      ? [part]
+      : [
+          <span className="mx-[0.12em]" key={index}>
+            –
+          </span>,
+          part,
+        ],
+  );
+}
+
+/* The trial, then the month, as a timeline across the twelve columns: one
+ * ink line, a tick down from it at each stop. On a phone it runs down the
+ * left edge instead. */
+function HowSection({ locale }: { locale: Locale }) {
   const words = home[locale].how;
   return (
-    <Band aria-labelledby="how-title" id="how" tone="panel">
-      <Unit>
-        <UnitHead title={words.heading} titleId="how-title">
-          <HeadNote>{words.note}</HeadNote>
-        </UnitHead>
-        <UnitBody>
-          <Rows sequence>
-            {words.steps.map((step) => (
-              <li key={step.label}>
-                <Row>
-                  <RowLabel>{step.label}</RowLabel>
-                  <RowText>{step.text}</RowText>
-                </Row>
-              </li>
-            ))}
-          </Rows>
-        </UnitBody>
-      </Unit>
-    </Band>
+    <Section aria-labelledby="how-title" id="how" inner="gap-y-12">
+      <div className="flex flex-col gap-5 md:col-span-10 lg:col-span-7">
+        <SectionTitle id="how-title">{words.heading}</SectionTitle>
+        <Lede>{words.note}</Lede>
+      </div>
+      <ol className="grid border-rule max-md:ml-1.5 max-md:gap-y-10 max-md:border-l md:grid-cols-4 md:gap-x-(--gutter) md:border-t">
+        {words.steps.map((step) => (
+          <li
+            className="relative flex flex-col gap-3 before:absolute before:bg-ink max-md:pl-7 max-md:before:top-3 max-md:before:left-0 max-md:before:h-px max-md:before:w-4 md:pt-8 md:before:top-0 md:before:left-0 md:before:h-5 md:before:w-px"
+            key={step.label}
+          >
+            <span className="text-note font-medium text-faint">{withAiredDash(step.when)}</span>
+            <h3 className="font-heading text-title font-normal">{step.label}</h3>
+            <p className="max-w-[34ch] text-body text-prose">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </Section>
   );
 }
 
-/* The agent prepares, the founder checks, the client's own person signs. */
-function ChecksBand({ locale }: { locale: Locale }) {
+/* Who prepares, who checks, who signs: the foot of a document, three
+ * signature lines in a row. */
+function ChecksSection({ locale }: { locale: Locale }) {
   const words = home[locale].checks;
   return (
-    <Band aria-labelledby="checks-title" id="checks">
-      <Unit>
-        <UnitHead title={words.heading} titleId="checks-title">
-          <HeadNote>{words.note}</HeadNote>
-        </UnitHead>
-        <UnitBody>
-          <Rows>
-            {words.roles.map((role) => (
-              <li key={role.label}>
-                <Row>
-                  <RowLabel>{role.label}</RowLabel>
-                  <RowText>{role.text}</RowText>
-                </Row>
-              </li>
-            ))}
-          </Rows>
-          <Note>{words.outside}</Note>
-        </UnitBody>
-      </Unit>
-    </Band>
+    <Section aria-labelledby="checks-title" id="checks" inner="gap-y-14">
+      <div className="flex flex-col gap-6 md:col-span-11 lg:col-span-8">
+        <SectionTitle id="checks-title">{words.heading}</SectionTitle>
+        <Statement>{words.note}</Statement>
+      </div>
+      <Signatures entries={words.roles} />
+      <p className="text-body text-ink">{words.outside}</p>
+    </Section>
   );
 }
 
-/* Where the documents are processed, which model reads them, and the
- * client's own servers for a company that allows no outside processor. */
-function DataBand({ locale }: { locale: Locale }) {
+/* Where the documents are processed: one full-width statement in the
+ * serif under a small heading, and the way to the privacy page. */
+function DataSection({ locale }: { locale: Locale }) {
   const words = home[locale].data;
   return (
-    <Band aria-labelledby="data-title" id="data">
-      <Unit>
-        <UnitHead title={words.heading} titleId="data-title" />
-        <UnitBody>
-          {/* The fixed line leads at lede size; a paragraph set straight in
-              the body column would read as body copy. */}
-          <div>
-            <Lede wide>{words.body}</Lede>
-          </div>
-          <Prose>{words.training}</Prose>
-          <PullLink className="mt-5 inline-block" href={privacyPage[locale].path}>
-            {words.privacy}
-          </PullLink>
-        </UnitBody>
-      </Unit>
-    </Band>
+    <Section aria-labelledby="data-title" id="data" inner="gap-y-6">
+      <h2 className="font-heading text-title" id="data-title">
+        {words.heading}
+      </h2>
+      <Statement className="max-w-[52ch] lg:col-span-11">{words.body}</Statement>
+      <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3 pt-2">
+        <p className="text-body text-ink">{words.training}</p>
+        <PullLink className="text-body" href={privacyPage[locale].path}>
+          {words.privacy}
+        </PullLink>
+      </div>
+    </Section>
   );
 }
 
-/* The price rule, set against what the role costs, with no number. */
-function PriceBand({ locale }: { locale: Locale }) {
+/* The price rule, then a ledger table: what a hire costs against the
+ * finished work, closed by a double rule and a total in words. No number. */
+function PriceSection({ locale }: { locale: Locale }) {
   const words = home[locale].price;
+  const columns = [words.hire, words.fee];
+  const head = "w-1/2 pb-3 text-left align-bottom font-heading text-title font-normal";
+  const body = "w-1/2 border-b border-rule py-3.5 align-top text-body";
   return (
-    <Band aria-labelledby="price-title" id="price">
-      <Unit>
-        <UnitHead title={words.heading} titleId="price-title" />
-        <UnitBody>
-          <Prose>{priceRule[locale]}</Prose>
-          <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-10">
-            {[words.hire, words.fee].map((column, index) => (
-              <div key={column.title}>
-                <h3 className="border-b border-line pb-3 text-title text-foreground">
+    <Section aria-labelledby="price-title" id="price" inner="gap-y-12">
+      <SectionTitle className="md:col-span-6 lg:col-span-5" id="price-title">
+        {words.heading}
+      </SectionTitle>
+      <p className="max-w-[48ch] text-lede text-ink md:col-span-6 md:col-start-7">{priceRule[locale]}</p>
+      <div className="min-w-0">
+        <table className="w-full table-fixed border-collapse">
+          <thead>
+            <tr className="border-b border-rule">
+              {columns.map((column, index) => (
+                <th
+                  className={cn(head, index === 1 ? "border-l border-rule pl-4 md:pl-6" : "pr-4")}
+                  key={column.title}
+                  scope="col"
+                >
                   {column.title}
-                </h3>
-                <ul className="flex flex-col divide-y divide-hairline">
-                  {column.items.map((item) => (
-                    <li
-                      className={cn(
-                        "flex items-baseline gap-2.5 py-3 text-body text-prose",
-                        index === 1 && "text-foreground",
-                      )}
-                      key={item}
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {words.rows.map((row) => (
+              <tr key={row.hire}>
+                <td className={cn(body, "pr-4 text-prose")}>{row.hire}</td>
+                <td className={cn(body, "border-l border-rule pl-4 text-ink md:pl-6")}>{row.fee}</td>
+              </tr>
             ))}
-          </div>
-          <Note>{words.note}</Note>
-        </UnitBody>
-      </Unit>
-    </Band>
+          </tbody>
+          <tfoot>
+            <tr className="border-t-[3px] border-double border-rule">
+              <td className="pt-4 pr-4 align-top font-heading text-title">{words.hire.total}</td>
+              <td className="border-l border-rule pt-4 pl-4 align-top font-heading text-title md:pl-6">
+                {words.fee.total}
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+        <Note>{words.note}</Note>
+      </div>
+    </Section>
   );
 }
 
-/* Who answers for the work, and the companies and the reference from his
- * software career, headed so that nobody reads them as clients of this
- * offer. The reference is quoted in English, as written. */
-function FounderBand({ locale }: { locale: Locale }) {
+/* Who answers for the work, in his own words at statement size; the
+ * companies from his software career as a run-in list; one reference as a
+ * pull quote, headed so nobody reads it as a client of this offer. */
+function FounderSection({ locale }: { locale: Locale }) {
   const words = home[locale].founder;
   const reference = references.find((entry) => entry.name === "Orla Lewis") ?? references[0];
   return (
-    <Band aria-labelledby="founder-title" id="founder" tone="panel">
-      <Unit>
-        <UnitHead title={words.heading} titleId="founder-title">
-          <div className="mt-6 flex flex-col items-start">
-            <p className="font-heading text-quote font-medium">{founder}</p>
-            <p className="text-small text-faint">{words.role}</p>
-            <p className="mt-4 max-w-[36ch] text-note leading-relaxed text-prose">{words.bio}</p>
-            <PullLink className="mt-5" href={aboutPage[locale].path}>
-              {words.about}
-            </PullLink>
-          </div>
-        </UnitHead>
-        <UnitBody>
-          <h3 className="text-title text-foreground">{words.clients}</h3>
-          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-            {clients.map((client) => (
-              <li className="text-body font-semibold whitespace-nowrap text-muted-foreground" key={client.name}>
-                {client.name}
-              </li>
-            ))}
-          </ul>
-          <figure className="mt-10 border-t border-line pt-8">
-            <blockquote lang="en">
-              <p className="max-w-[52ch] text-lede leading-[1.5] text-pretty text-prose">
-                &ldquo;{reference.quote}&rdquo;
-              </p>
-            </blockquote>
-            <figcaption className="mt-5 flex items-center gap-3.5">
-              <img
-                alt={`${reference.name}, ${reference.position}`}
-                className="size-11 rounded-full object-cover"
-                decoding="async"
-                height={176}
-                loading="lazy"
-                src={reference.portrait}
-                width={176}
-              />
-              <span className="flex flex-col text-note leading-[1.35]">
-                <b className="font-semibold">{reference.name}</b>
-                <span className="text-small text-faint">{reference.position}</span>
-              </span>
-            </figcaption>
-          </figure>
-          <Note>{words.referenceNote}</Note>
-        </UnitBody>
-      </Unit>
-    </Band>
+    <Section aria-labelledby="founder-title" id="founder" inner="gap-y-12">
+      <SplitHead title={words.heading} titleId="founder-title" />
+      <SplitBody>
+        <Statement>{words.bio}</Statement>
+        <p className="mt-6 text-body">
+          <b className="font-semibold">{founder}</b>
+          <span className="text-faint">, {words.role}</span>
+        </p>
+        <PullLink className="mt-3 inline-block text-body" href={aboutPage[locale].path}>
+          {words.about}
+        </PullLink>
+
+        <h3 className="mt-14 border-t border-rule pt-5 text-body font-normal text-faint">{words.clients}</h3>
+        <ul className="mt-4 text-lede text-ink">
+          {clients.map((client, index) => (
+            <li className="inline" key={client.name}>
+              {client.name}
+              {index < clients.length - 1 ? (
+                <span aria-hidden="true" className="px-2 text-faint">
+                  /
+                </span>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+
+        <figure className="mt-14 border-t border-rule pt-8">
+          <blockquote lang="en">
+            <p className="max-w-[40ch] font-heading text-statement text-pretty">&ldquo;{reference.quote}&rdquo;</p>
+          </blockquote>
+          <figcaption className="mt-6 flex items-center gap-4">
+            <img
+              alt={`${reference.name}, ${reference.position}`}
+              className="size-14 object-cover"
+              decoding="async"
+              height={176}
+              loading="lazy"
+              src={reference.portrait}
+              width={176}
+            />
+            <span className="flex flex-col text-body leading-snug">
+              <b className="font-semibold">{reference.name}</b>
+              <span className="text-faint">{reference.position}</span>
+            </span>
+          </figcaption>
+        </figure>
+        <Note>{words.referenceNote}</Note>
+      </SplitBody>
+    </Section>
   );
 }
 
 /* The questions a buyer asks on a first call. Every answer is in the HTML,
  * hidden until opened or found by the browser's find-in-page, and the same
  * list goes to the page's FAQ node. */
-function QuestionsBand({ locale }: { locale: Locale }) {
+function QuestionsSection({ locale }: { locale: Locale }) {
   const words = home[locale].questions;
   return (
-    <Band aria-labelledby="questions-title" id="questions">
-      <Unit>
-        <UnitHead title={words.heading} titleId="questions-title">
-          <HeadNote>{words.note}</HeadNote>
-        </UnitHead>
-        <UnitBody>
-          <Accordion hiddenUntilFound multiple>
-            {words.items.map((item) => (
-              <AccordionItem key={item.q} value={item.q}>
-                <AccordionTrigger>{item.q}</AccordionTrigger>
-                <AccordionContent>
-                  <p>{item.a}</p>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </UnitBody>
-      </Unit>
-    </Band>
+    <Section aria-labelledby="questions-title" id="questions">
+      <SplitHead title={words.heading} titleId="questions-title">
+        <SplitNote>{words.note}</SplitNote>
+      </SplitHead>
+      <SplitBody>
+        <Accordion hiddenUntilFound multiple>
+          {words.items.map((item) => (
+            <AccordionItem key={item.q} value={item.q}>
+              <AccordionTrigger>{item.q}</AccordionTrigger>
+              <AccordionContent>
+                <p>{item.a}</p>
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </SplitBody>
+    </Section>
   );
 }
