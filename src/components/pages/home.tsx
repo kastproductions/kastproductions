@@ -1,13 +1,12 @@
-import { ArrowDownIcon, ArrowRightIcon } from "lucide-react";
-import Link from "next/link";
-import { PenTick } from "@/components/document";
-import { HeroWorkLog } from "@/components/hero-work-log";
+import { ArrowDownIcon } from "lucide-react";
+import { ShelfBinder } from "@/components/binder";
+import { CheckTick } from "@/components/document";
+import { WorkLog } from "@/components/hero-work-log";
 import { PageShell } from "@/components/page-shell";
 import {
   HeroTitle,
   Lede,
   Note,
-  PageHero,
   PullLink,
   Section,
   SectionTitle,
@@ -36,21 +35,20 @@ import {
   privacyPage,
   references,
   type Sector,
-  sectorList,
   workListId,
   workPageList,
 } from "@/content";
 import { cn } from "@/lib/utils";
 
 /*
- * The home page, in either language (ADR-0011, spec "Home page
- * composition"). It makes the outreach email's promise believable in the
- * order a buyer doubts it, and each section takes its own form: the hero
- * with the work log artefact; the fit test as four ruled cells; the
- * work as an index; the trial and the month as a timeline; who checks and
- * who signs as the foot of a document; the data line as one statement; the
- * price as a ledger table; who is behind it; the questions; and the one
- * colour block, the trial. Every word is `home` in the content module;
+ * The home page, in either language (ADR-0013). It makes the outreach
+ * email's promise believable in the order a buyer doubts it, and each
+ * section takes its own form: the hero and its one action; the work as the
+ * shelf of six binders; the fit test as a form's four tick boxes; the trial
+ * and the month as a timeline; who checks and who signs as a day's work log
+ * beside the foot of a document; the data line as one statement; the price
+ * as a ledger table; who is behind it; the questions; and the trial on the
+ * shelf's grey. Every word is `home` in the content module;
  * `tests/home.test.ts` holds the order by the sections' ids.
  */
 export function HomePage({ locale }: { locale: Locale }) {
@@ -58,8 +56,8 @@ export function HomePage({ locale }: { locale: Locale }) {
   return (
     <PageShell page={homePage[locale]} questions={words.questions.items}>
       <Hero locale={locale} />
+      <Shelf locale={locale} />
       <FitSection locale={locale} />
-      <WorkIndex locale={locale} />
       <HowSection locale={locale} />
       <ChecksSection locale={locale} />
       <DataSection locale={locale} />
@@ -73,54 +71,57 @@ export function HomePage({ locale }: { locale: Locale }) {
   );
 }
 
-/* The first screen: the heading flush left at display size, the lede, the
- * trial and the way down to how it works; the work log artefact in the
- * right columns (after the action on a phone). */
+/* The first screen: the heading in the wide cut on the left, the lede and
+ * the trial with the way down to how it works on the right, kept short so
+ * the shelf stands in the first view under them. */
 function Hero({ locale }: { locale: Locale }) {
   const words = home[locale].hero;
   return (
-    <PageHero aria-labelledby="hero-title" aside={<HeroWorkLog locale={locale} />} id="hero">
-      <HeroTitle id="hero-title">{words.heading}</HeroTitle>
-      <Lede>{words.lede}</Lede>
-      <TrialAction className="mt-2" locale={locale}>
-        <PullLink className="inline-flex min-h-11 items-center gap-2 text-body" href="#how">
-          {words.how}
-          <ArrowDownIcon aria-hidden="true" className="size-4" />
-        </PullLink>
-      </TrialAction>
-    </PageHero>
+    <Section
+      aria-labelledby="hero-title"
+      className="pt-[clamp(2rem,4vw,3.5rem)] pb-[clamp(2.5rem,4vw,3.5rem)]"
+      id="hero"
+      inner="gap-y-8 items-start"
+      rule={false}
+    >
+      <HeroTitle className="md:col-span-12 lg:col-span-7" id="hero-title">
+        {words.heading}
+      </HeroTitle>
+      <div className="flex flex-col gap-7 md:col-span-10 lg:col-span-5 lg:col-start-8 lg:pt-2">
+        <Lede>{words.lede}</Lede>
+        <TrialAction locale={locale}>
+          <PullLink className="inline-flex min-h-11 items-center gap-2 text-body" href="#how">
+            {words.how}
+            <ArrowDownIcon aria-hidden="true" className="size-4" />
+          </PullLink>
+        </TrialAction>
+      </div>
+    </Section>
   );
 }
 
-/* The fit test: its label in columns 1–3, then the four conditions across
- * columns 4–12 between vertical rules, each under a red tick. */
+/* The fit test, as the four tick boxes of a form: a piece of work is taken
+ * only when every box is ticked, so each stands ticked in ballpoint. */
 function FitSection({ locale }: { locale: Locale }) {
   const words = home[locale].work;
   return (
     <Section aria-labelledby="fit-title" id="fit" inner="gap-y-10">
-      <div className="flex flex-col gap-5 md:col-span-12 lg:col-span-3">
+      <div className="flex flex-col gap-4 md:col-span-12 lg:col-span-4">
         <SectionTitle id="fit-title">{words.heading}</SectionTitle>
         <SplitNote>{words.fit}</SplitNote>
       </div>
-      <ul className="grid border-rule max-md:border-t md:grid-cols-2 md:col-span-12 lg:col-span-9 lg:col-start-4 lg:grid-cols-4">
+      <ul className="grid gap-x-(--gutter) gap-y-7 sm:grid-cols-2 md:col-span-12 lg:col-span-8 lg:col-start-5 lg:pt-2">
         {words.conditions.map((condition) => (
-          <li
-            className="flex flex-col gap-5 border-rule py-6 max-md:border-b md:border-l md:px-6 md:py-1 max-lg:md:pb-8"
-            key={condition}
-          >
-            <PenTick className="size-7" />
-            <p className="font-heading text-title text-pretty">{condition}</p>
+          <li className="flex items-start gap-4" key={condition}>
+            <span aria-hidden="true" className="mt-0.5 grid size-8 shrink-0 place-items-center border-2 border-ink">
+              <CheckTick className="size-6" />
+            </span>
+            <p className="max-w-[30ch] text-title font-medium text-pretty">{condition}</p>
           </li>
         ))}
       </ul>
     </Section>
   );
-}
-
-/* A one-line summary, which the content module writes to follow the name,
- * set as a sentence of its own. */
-function sentence(text: string, locale: Locale): string {
-  return `${text.charAt(0).toLocaleUpperCase(locale)}${text.slice(1)}.`;
 }
 
 /* A function's sectors as one line: "Gamyba, logistika ir transportas". */
@@ -131,61 +132,43 @@ function sectorLine(list: Sector[], locale: Locale): string {
   );
 }
 
-/* The six functions as a table of contents: each is a row, and the row is
- * the link to its page, naming the sectors where that work is most common.
- * Under it, every sector the work exists in, as a grid of ruled cells, and
- * the offer to check work that is not listed. */
-function WorkIndex({ locale }: { locale: Locale }) {
+/* The six functions as six binders on a shelf, each the link to its page,
+ * with the sectors where its work repeats on the shelf-edge label under
+ * it. Beside the binders, the section's heading and the offer to check work
+ * that is not on the shelf against the four conditions that follow. The
+ * binders coming down onto the shelf are the page's one entrance. */
+function Shelf({ locale }: { locale: Locale }) {
   const words = home[locale].work;
   return (
-    <Section aria-labelledby="work-title" id={workListId} inner="gap-y-0">
-      <SectionTitle className="pb-10" id="work-title">
-        {words.main}
-      </SectionTitle>
-      <ul className="border-t border-rule">
-        {workPageList.map(({ workFunction, record }) => (
-          <li className="border-b border-rule" key={record.en.path}>
-            <Link
-              className="group grid items-baseline gap-x-(--gutter) gap-y-2 py-6 no-underline md:grid-cols-12 md:py-7"
-              href={record[locale].path}
-            >
-              <span className="flex flex-col gap-2 md:col-span-6">
-                <span className="font-heading text-index transition-colors group-hover:text-pen">
-                  {workFunction.name[locale]}
-                </span>
-                <span className="text-note text-faint">{sectorLine(workFunction.sectors, locale)}</span>
-              </span>
-              <span className="max-w-[46ch] text-body text-prose md:col-span-5">
-                {sentence(workFunction.summary[locale], locale)}
-              </span>
-              <ArrowRightIcon
-                aria-hidden="true"
-                className="size-6 transition-transform group-hover:translate-x-1 group-hover:text-pen max-md:hidden md:col-span-1 md:justify-self-end"
-                strokeWidth={1.5}
-              />
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <div className="grid gap-x-(--gutter) gap-y-6 pt-12 md:grid-cols-12">
-        <h3 className="text-body md:col-span-4">{words.sectors}</h3>
-        <div className="md:col-span-8">
-          <ul className="grid grid-cols-2 gap-x-(--gutter) lg:grid-cols-3">
-            {sectorList.map((sector) => (
-              <li className="border-t border-rule pt-3 pb-5 text-body text-ink" key={sector.en}>
-                {sector[locale]}
-              </li>
-            ))}
-          </ul>
-          <Note>{words.missing}</Note>
+    <section aria-labelledby="work-title" className="bg-shelf pt-[clamp(2.5rem,5vw,4rem)] pb-[clamp(2rem,4vw,3rem)]" id={workListId}>
+      <div className="wrap grid-page gap-y-10">
+        <div className="flex flex-col gap-5 md:col-span-12 lg:order-last lg:col-span-3 lg:col-start-10 lg:pt-6">
+          <SectionTitle id="work-title">{words.main}</SectionTitle>
+          <p className="max-w-[40ch] text-body text-ink">{words.missing}</p>
         </div>
+        <ul
+          className="flex flex-col gap-3 md:col-span-12 md:flex-row md:gap-0 lg:col-span-9"
+          data-entrance
+        >
+          {workPageList.map(({ workFunction, record }, index) => (
+            <ShelfBinder
+              binder={workFunction.binder}
+              caption={sectorLine(workFunction.sectors, locale)}
+              href={record[locale].path}
+              key={record.en.path}
+              order={index}
+            >
+              {workFunction.name[locale]}
+            </ShelfBinder>
+          ))}
+        </ul>
       </div>
-    </Section>
+    </section>
   );
 }
 
-/* Schibsted Grotesk sets its en dash short and tight against the figures,
- * so "1–14 diena" reads as a hyphen; the dash gets a little air of its own. */
+/* Archivo sets its en dash short and tight against the figures, so
+ * "1–14 diena" reads as a hyphen; the dash gets a little air of its own. */
 function withAiredDash(text: string) {
   return text.split("–").flatMap((part, index) =>
     index === 0
@@ -217,7 +200,7 @@ function HowSection({ locale }: { locale: Locale }) {
             key={step.label}
           >
             <span className="text-note font-medium text-faint">{withAiredDash(step.when)}</span>
-            <h3 className="font-heading text-title font-normal">{step.label}</h3>
+            <h3 className="text-title">{step.label}</h3>
             <p className="max-w-[34ch] text-body text-prose">{step.text}</p>
           </li>
         ))}
@@ -226,24 +209,26 @@ function HowSection({ locale }: { locale: Locale }) {
   );
 }
 
-/* Who prepares, who checks, who signs: the foot of a document, three
- * signature lines in a row. */
+/* Who prepares, who checks, who signs: a day's work log beside the
+ * heading, the agent's lines in print and the checker's ticks in
+ * ballpoint, then the foot of a document, three signature lines in a row. */
 function ChecksSection({ locale }: { locale: Locale }) {
   const words = home[locale].checks;
   return (
-    <Section aria-labelledby="checks-title" id="checks" inner="gap-y-14">
-      <div className="flex flex-col gap-6 md:col-span-11 lg:col-span-8">
+    <Section aria-labelledby="checks-title" id="checks" inner="gap-y-14 items-start">
+      <div className="flex flex-col gap-6 md:col-span-12 lg:col-span-5">
         <SectionTitle id="checks-title">{words.heading}</SectionTitle>
         <Statement>{words.note}</Statement>
       </div>
+      <WorkLog className="md:col-span-12 lg:col-span-7" locale={locale} />
       <Signatures entries={words.roles} />
       <p className="text-body text-ink">{words.outside}</p>
     </Section>
   );
 }
 
-/* Where the documents are processed: one full-width statement in the
- * serif under a small heading, and the way to the privacy page. */
+/* Where the documents are processed: one full-width statement under a
+ * small heading, and the way to the privacy page. */
 function DataSection({ locale }: { locale: Locale }) {
   const words = home[locale].data;
   return (
@@ -267,7 +252,7 @@ function DataSection({ locale }: { locale: Locale }) {
 function PriceSection({ locale }: { locale: Locale }) {
   const words = home[locale].price;
   const columns = [words.hire, words.fee];
-  const head = "w-1/2 pb-3 text-left align-bottom font-heading text-title font-normal";
+  const head = "w-1/2 pb-3 text-left align-bottom text-title font-semibold";
   const body = "w-1/2 border-b border-rule py-3.5 align-top text-body";
   return (
     <Section aria-labelledby="price-title" id="price" inner="gap-y-12">
@@ -300,8 +285,8 @@ function PriceSection({ locale }: { locale: Locale }) {
           </tbody>
           <tfoot>
             <tr className="border-t-[3px] border-double border-rule">
-              <td className="pt-4 pr-4 align-top font-heading text-title">{words.hire.total}</td>
-              <td className="border-l border-rule pt-4 pl-4 align-top font-heading text-title md:pl-6">
+              <td className="pt-4 pr-4 align-top text-title font-semibold">{words.hire.total}</td>
+              <td className="border-l border-rule pt-4 pl-4 align-top text-title font-semibold md:pl-6">
                 {words.fee.total}
               </td>
             </tr>
@@ -348,7 +333,7 @@ function FounderSection({ locale }: { locale: Locale }) {
 
         <figure className="mt-14 border-t border-rule pt-8">
           <blockquote lang="en">
-            <p className="max-w-[40ch] font-heading text-statement text-pretty">&ldquo;{reference.quote}&rdquo;</p>
+            <p className="max-w-[46ch] text-statement text-pretty">&ldquo;{reference.quote}&rdquo;</p>
           </blockquote>
           <figcaption className="mt-6 flex items-center gap-4">
             <img

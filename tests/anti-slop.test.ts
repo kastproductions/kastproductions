@@ -1,16 +1,18 @@
 /*
- * The Ledger's anti-slop rules (ADR-0011, spec "Rules"), where the built
- * HTML can show them.
+ * The Shelf's anti-slop rules (ADR-0013), where the built HTML can show
+ * them.
  *
- * The owner called the last design generated-looking, and the audit named
- * the tells: rounded cards on soft shadows, pill badges and buttons, a
- * centred hero, tinted bands. Breaking one of these rules is a bug, so the
- * rules a page's markup can carry are held here, on every page: no rounded
- * corner and no shadow, the hero heading set flush left, at most one
- * full-bleed colour block (the closing trial), and a range of numbers set
- * with an en dash. The home page closes on that block, and its hero
- * artefact says it is an example and names the person who checked it;
- * `tests/examples.test.ts` holds every other artefact to the same.
+ * The owner called the last three designs generated-looking. The audits
+ * named the tells: rounded cards on soft shadows, pill badges and buttons,
+ * a centred hero, tinted bands, a big serif over cream paper with a
+ * terracotta accent. Breaking one of these rules is a bug, so the rules a
+ * page's markup can carry are held here, on every page: no rounded corner
+ * but a binder's finger hole and no shadow, the hero heading set flush
+ * left, no full-bleed band but the shelf and the closing trial, no colour
+ * but black, the shelf's grey, the ballpoint and the binder colours, and a
+ * range of numbers set with an en dash. The home page closes on the trial,
+ * and its work log says it is an example and names the person who checked
+ * it; `tests/examples.test.ts` holds every other artefact to the same.
  *
  * Every assertion reads the emitted export, never a component.
  */
@@ -18,9 +20,11 @@ import { expect, test } from "bun:test";
 import { chrome, founder, homeOf } from "../src/content";
 import { decodeEntities, everyPage, fileFor, linkHrefs, mainOf, readExport } from "./export";
 
-/* Every class name a document sets, scripts left out. */
+/* Every class name a document sets, scripts left out, and the binders'
+ * finger holes (`data-hole`), the one round thing the site draws. */
 function classesOf(html: string): string[] {
-  return [...html.replace(/<script\b[\s\S]*?<\/script>/g, "").matchAll(/\bclass="([^"]*)"/g)].flatMap(
+  const markup = html.replace(/<script\b[\s\S]*?<\/script>/g, "").replace(/<span\b[^>]*\sdata-hole\b[^>]*>/g, "");
+  return [...markup.matchAll(/\bclass="([^"]*)"/g)].flatMap(
     ([, value]) => value.split(/\s+/).filter(Boolean),
   );
 }
@@ -60,12 +64,13 @@ for (const file of everyPage) {
     expect(own).not.toContain("self-center");
   });
 
-  test(`${file} carries at most one full-bleed colour block, and only the closing trial`, () => {
-    const blocks = [...mainOf(file).matchAll(/<(\w+)\b[^>]*\bclass="([^"]*)"[^>]*>/g)].filter(([, , value]) =>
-      value.split(/\s+/).map(utility).includes("bg-pen"),
+  test(`${file} sets a full-bleed band only for the shelf and the closing trial`, () => {
+    /* A section on the shelf's grey is a band across the page; inside a
+     * section the grey is the desk a document lies on, which is not. */
+    const bands = [...mainOf(file).matchAll(/<section\b[^>]*\bclass="([^"]*)"[^>]*>/g)].filter(([, value]) =>
+      value.split(/\s+/).map(utility).includes("bg-shelf"),
     );
-    expect(blocks.length).toBeLessThanOrEqual(1);
-    for (const [tag] of blocks) expect(tag).toMatch(/\sid="trial"/);
+    for (const [tag] of bands) expect(tag).toMatch(/\sid="(work|trial)"/);
   });
 
   test(`${file} writes a range of numbers with an en dash, never a hyphen`, () => {
@@ -79,14 +84,14 @@ for (const file of everyPage) {
 for (const locale of ["lt", "en"] as const) {
   const home = homeOf(locale);
 
-  test(`${home.path} closes on the full-bleed trial block`, () => {
+  test(`${home.path} closes on the trial, full width on the shelf's grey`, () => {
     const trial = /<section\b[^>]*\sid="trial"[^>]*>/.exec(mainOf(fileFor(home.path)))?.[0] ?? "";
-    expect(classesOf(trial).map(utility)).toContain("bg-pen");
+    expect(classesOf(trial).map(utility)).toContain("bg-shelf");
   });
 
-  test(`${home.path} shows its hero artefact as an example, checked by the founder`, () => {
-    const hero = sectionOf(mainOf(fileFor(home.path)), "hero");
-    const artefact = /<figure\b[^>]*\sdata-example\b[^>]*>([\s\S]*?)<\/figure>/.exec(hero);
+  test(`${home.path} shows its work log as an example, checked by the founder`, () => {
+    const checks = sectionOf(mainOf(fileFor(home.path)), "checks");
+    const artefact = /<figure\b[^>]*\sdata-example\b[^>]*>([\s\S]*?)<\/figure>/.exec(checks);
     expect(artefact).not.toBeNull();
     const text = textOf(artefact?.[1] ?? "");
     expect(text).toContain(chrome[locale].example);
@@ -121,13 +126,14 @@ function contrast(a: string, b: string): number {
   return (light + 0.05) / (dark + 0.05);
 }
 
-test("the red pen reads at AA as type on the paper, and the paper reads on it", () => {
-  expect(contrast(colour("pen"), colour("paper"))).toBeGreaterThanOrEqual(4.5);
-  expect(contrast(colour("pen-foreground"), colour("pen"))).toBeGreaterThanOrEqual(4.5);
+test("the ballpoint reads at AA as type on the paper and on the shelf", () => {
+  for (const surface of ["paper", "shelf"]) {
+    expect(contrast(colour("ballpoint"), colour(surface))).toBeGreaterThanOrEqual(4.5);
+  }
 });
 
-test("secondary copy is never lighter than 4.5:1, on the paper or on a document's sheet", () => {
-  for (const surface of ["paper", "sheet"]) {
+test("secondary copy is never lighter than 4.5:1, on the paper, the shelf or a document's sheet", () => {
+  for (const surface of ["paper", "shelf", "sheet"]) {
     expect(contrast(colour("faint"), colour(surface))).toBeGreaterThanOrEqual(4.5);
     expect(contrast(colour("prose"), colour(surface))).toBeGreaterThanOrEqual(4.5);
   }

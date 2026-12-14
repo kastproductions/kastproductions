@@ -11,7 +11,7 @@
  * A drawing a page marks as an image (`role="img"`) has to carry a name, or a
  * screen reader says "image" and nothing more. It also has to set a
  * `viewBox`, because a drawing with no viewBox cannot scale to its column.
- * The site draws no pictures today (ADR-0011), so this holds a drawing that
+ * The site draws no pictures today (ADR-0013), so this holds a drawing that
  * comes back to the same rule.
  */
 import { readdirSync, statSync } from "node:fs";

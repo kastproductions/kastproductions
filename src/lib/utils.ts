@@ -12,7 +12,7 @@ export const cn = createCn({
           text: [
             "display",
             "headline",
-            "index",
+            "spine",
             "statement",
             "lede",
             "title",

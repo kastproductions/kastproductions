@@ -2,8 +2,8 @@
  * The home page, in each language, as a reader receives it.
  *
  * The home page makes the outreach email's promise believable in the order a
- * buyer doubts it (the Ledger spec, "Home page composition"): what
- * you get, the fit test, which work, how the trial and the month run, who checks and who signs, where the data
+ * buyer doubts it (ADR-0013, DESIGN.md "The home page's forms"): what
+ * you get, which work (the shelf), the fit test, how the trial and the month run, who checks and who signs, where the data
  * stays, what it costs against the hire, who is behind it, the questions,
  * and one action. A section out of order answers a doubt before it is
  * raised, or after the reader has left, so the order is held here by the
@@ -35,8 +35,8 @@ function sectionOf(main: string, id: string): string {
 
 const order = [
   "hero",
-  "fit",
   "work",
+  "fit",
   "how",
   "checks",
   "data",
@@ -53,15 +53,25 @@ for (const locale of ["lt", "en"] as const) {
     expect(sectionIds(mainOf(fileFor(home.path)))).toEqual(order);
   });
 
-  test(`${home.path} shows one example document in its hero: a day's work log`, () => {
-    /* `tests/examples.test.ts` holds every example to its label, and
-     * `tests/anti-slop.test.ts` to naming its checker; this holds the hero
-     * to one artefact, a log of one table with a line for each piece of
-     * work that day, from more than one function (ADR-0012). */
-    const hero = sectionOf(mainOf(fileFor(home.path)), "hero");
-    expect(hero.match(/\sdata-example\b/g)?.length).toBe(1);
-    expect(hero.match(/<table\b/g)?.length).toBe(1);
-    expect(hero.match(/<tr\b/g)?.length ?? 0).toBeGreaterThanOrEqual(6);
+  test(`${home.path} files the six functions as binders on the shelf under the hero`, () => {
+    /* ADR-0013: the work stands on the shelf straight after the first
+     * screen, one binder for each function, each the link to its page. */
+    const shelf = sectionOf(mainOf(fileFor(home.path)), "work");
+    expect(shelf.match(/\sdata-entrance\b/g)?.length).toBe(1);
+    for (const { record } of workPageList) {
+      expect(decodeEntities(shelf)).toContain(`href="${record[locale].path}"`);
+    }
+  });
+
+  test(`${home.path} shows one example document beside who checks: a day's work log`, () => {
+    /* `tests/examples.test.ts` holds every example to its label and to
+     * naming its checker; this holds the checks section to one artefact, a
+     * log of one table with a line for each piece of work that day, from
+     * more than one function (ADR-0012). */
+    const checks = sectionOf(mainOf(fileFor(home.path)), "checks");
+    expect(checks.match(/\sdata-example\b/g)?.length).toBe(1);
+    expect(checks.match(/<table\b/g)?.length).toBe(1);
+    expect(checks.match(/<tr\b/g)?.length ?? 0).toBeGreaterThanOrEqual(6);
   });
 
   test(`${home.path} opens on no accounting-specific word`, () => {

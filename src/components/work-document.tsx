@@ -7,19 +7,19 @@ import {
   Paper,
   PaperHead,
   PaperLabel,
-  PenTick,
+  CheckTick,
 } from "@/components/document";
 import { type DocumentMark, type DocumentTable, documentWords, founder, type Locale, type WorkDocument } from "@/content";
 import { cn } from "@/lib/utils";
 
 /*
- * A function page's artefact (ADR-0011, ADR-0012): the made-up paper of
+ * A function page's artefact (ADR-0013, ADR-0012): the made-up paper of
  * that work, set from its record in `src/content/work-documents.ts`. The
  * parties at the top, then its tables (the order's ERP lines, the request
  * queue, the invoice lines and the entry, the checks on a KYC file), the facts it
  * states, the one question it leaves for the client, and the checker's line.
  *
- * The checker's red tick stands beside each line he matched, and an open
+ * The checker's ballpoint tick stands beside each line he matched, and an open
  * ring beside the line that waits for the client. The ticks are the page's
  * one entrance: they draw in turn on load, ending on the checker's line.
  */
@@ -30,7 +30,7 @@ const cell = "py-1.5 align-baseline";
 /* The mark in a row's last cell. A checked row takes the next turn in the
  * entrance; an open row says, to a screen reader, that it waits. */
 function Mark({ mark, order, words }: { mark?: DocumentMark; order: number; words: Words }) {
-  if (mark === "checked") return <PenTick className="ml-auto" order={order} />;
+  if (mark === "checked") return <CheckTick className="ml-auto" order={order} />;
   if (mark === "open") return <OpenMark className="ml-auto" label={words.open} />;
   return null;
 }

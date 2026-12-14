@@ -1,19 +1,24 @@
 /*
- * KastProductions theme: Ledger (ADR-0011).
+ * KastProductions theme: Shelf (ADR-0013).
  *
- * A white page and near-black ink on a twelve-column grid, sections divided
- * by full-width ink rules, never by tinted bands or cards. Headings are
- * Newsreader at a large size, set flush left at a regular weight. The one
- * accent is a red-pen vermilion (`pen`): it marks the tick of a checked
- * result, the primary action and one full-bleed block per page (the closing
- * trial). Corners are square everywhere; the focus ring is the one outline
- * that is not a rule. There is one theme, and a system that asks for dark
- * mode gets the same page.
+ * Every office keeps its repetitive work in labelled binders on a shelf, one
+ * binder for each kind of work. The site is that shelf: the six functions
+ * stand on the home page as six lever-arch binder spines, each in its own
+ * binder colour, and the colour follows the reader onto that function's
+ * page as the binder lying open at the top of it. The binder colours are a
+ * code, never decoration: a binder colour marks one function and nothing
+ * else.
  *
- * Schibsted Grotesk sets the body, labels, controls and the figures inside a
- * document (in tabular numerals). There are no mono strings. Both families
- * load through next/font in root-document.tsx, with Latin Extended for the
- * Lithuanian letters, and set the two --font-* variables on <html>.
+ * Two inks say who did what. Black is print: everything the agent prepares,
+ * every heading, rule and button. Ballpoint blue is the person: the
+ * checker's tick, the line he signs and the signature row. Nothing else is
+ * blue.
+ *
+ * One family, Archivo, in three widths: wide (wdth 116) for headings, as an
+ * official form sets them; condensed (wdth 68) for a binder's spine label,
+ * as a label printer sets it; normal for everything a reader reads. Both
+ * widths come from one variable file, loaded through next/font in
+ * root-document.tsx with Latin Extended for the Lithuanian letters.
  *
  * Every style is a Tailwind utility in the component that draws it, and every
  * control is a shadcn/ui component in src/components/ui. This file holds only
@@ -26,8 +31,14 @@
 @import "shadcn/tailwind.css";
 
 @theme inline {
-  --font-sans: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
-  --font-heading: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  /* One family in three widths. `font-sans` reads at its normal width;
+   * `font-heading` sets the wide cut a form's headings take; `font-label`
+   * the condensed cut a label printer puts on a binder's spine. */
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-heading--font-variation-settings: "wdth" 116;
+  --font-label: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
+  --font-label--font-variation-settings: "wdth" 68;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -47,32 +58,42 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* The site's own tokens. Prose is body copy where ink would be too loud,
-   * faint a label or a caption (AA on paper and on sheet). Rule is the ink
-   * line between sections and rows. Hairline and sheet live only inside a
-   * document artefact: sheet is its paper, hairline the soft line between
-   * its rows. Pen is the red pen: the checker's tick, the primary action and
-   * the one colour block; pen-foreground is the colour set on it. */
+  /* The site's own tokens. Ink is print, prose body copy where ink would be
+   * too loud, faint a label or a caption (AA on paper and on the shelf).
+   * Rule is the black line between sections and rows; hairline the soft line
+   * between a document's rows. Shelf is the grey the binders stand against
+   * and the desk a document lies on; sheet is a document's paper. Ballpoint
+   * is the person: the checker's tick, his line and his signature. */
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-prose: var(--prose);
   --color-faint: var(--faint);
   --color-rule: var(--rule);
   --color-hairline: var(--hairline);
+  --color-shelf: var(--shelf);
   --color-sheet: var(--sheet);
-  --color-pen: var(--pen);
-  --color-pen-hover: var(--pen-hover);
-  --color-pen-foreground: var(--pen-foreground);
+  --color-ballpoint: var(--ballpoint);
 
-  /* The one entrance a page may carry, on load: the checker's ticks draw
-   * themselves on the hero's document, one after another. A tick staggers
-   * through --tick-delay, inline so the var() resolves on the element. */
+  /* The binder colours: one for each function, and only for it. */
+  --color-binder-orders: var(--binder-orders);
+  --color-binder-requests: var(--binder-requests);
+  --color-binder-sales: var(--binder-sales);
+  --color-binder-finance: var(--binder-finance);
+  --color-binder-people: var(--binder-people);
+  --color-binder-compliance: var(--binder-compliance);
+
+  /* The one entrance the home page carries, on load: the six binders slide
+   * down onto the shelf, one after another, staggered through
+   * --shelve-delay. A function page's entrance is the checker's ticks,
+   * drawing themselves on its document through --tick-delay. */
+  --animate-shelve: shelve 0.7s var(--ease-settle) var(--shelve-delay, 0s) both;
   --animate-tick: tick 0.5s var(--ease-pen) var(--tick-delay, 0s) both;
 }
 
 @theme {
   /* Square corners: the radius scale is removed, so `rounded-*` draws
-   * nothing and the export suite fails a page that sets one. */
+   * nothing. The one round thing on the site is a binder's finger hole,
+   * which states its own radius. */
   --radius-*: initial;
   /* Nothing is lifted off the page. */
   --shadow-*: initial;
@@ -82,42 +103,59 @@
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-pen: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* The type ramp. A size not on it is drift: pick the nearest step.
-   * Display is the h1 (6–7rem on a desktop), headline a section's h2, index
-   * a row of the work index, statement a paragraph set in the serif, all
-   * four in Newsreader at 400. Lede is the paragraph under the h1, title a
-   * small serif heading (a question, a stop on the timeline), body reading
-   * text at 17px. Note, small and label are for the chrome and the inside
-   * of a document. src/lib/utils.ts names every step for `cn`. */
-  --text-display: clamp(2.75rem, 0.6rem + 6.6vw, 7rem);
-  --text-display--line-height: 0.98;
-  --text-display--letter-spacing: -0.032em;
-  --text-headline: clamp(2rem, 1.3rem + 2.2vw, 3.25rem);
-  --text-headline--line-height: 1.04;
-  --text-headline--letter-spacing: -0.022em;
-  --text-index: clamp(1.75rem, 1.25rem + 1.5vw, 2.625rem);
-  --text-index--line-height: 1.08;
-  --text-index--letter-spacing: -0.018em;
-  --text-statement: clamp(1.5rem, 1.15rem + 1.1vw, 2.125rem);
-  --text-statement--line-height: 1.24;
-  --text-statement--letter-spacing: -0.012em;
-  --text-lede: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
-  --text-lede--line-height: 1.45;
+  /* The type ramp, on the classical scale (13, 14, 15, 17, 21, 24, 36, 60).
+   * A size not on it is drift: pick the nearest step. Display is the h1,
+   * headline a section's h2, both in the wide cut; spine a binder's label in
+   * the condensed cut; statement a paragraph a section says loudest; title a
+   * small heading (a question, a stop on the timeline); lede the paragraph
+   * under the h1; body reading text at 17px. Note, small and label are for
+   * the chrome and the inside of a document. src/lib/utils.ts names every
+   * step for `cn`. */
+  --text-display: clamp(2.25rem, 1.1rem + 3.9vw, 4.25rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-headline: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem);
+  --text-headline--line-height: 1.1;
+  --text-headline--letter-spacing: -0.02em;
+  --text-spine: clamp(1.375rem, 1.1rem + 0.7vw, 1.75rem);
+  --text-spine--line-height: 1;
+  --text-spine--letter-spacing: -0.005em;
+  --text-statement: clamp(1.3125rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-statement--line-height: 1.38;
+  --text-statement--letter-spacing: -0.01em;
+  --text-lede: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  --text-lede--line-height: 1.48;
   --text-title: 1.3125rem;
-  --text-title--line-height: 1.25;
+  --text-title--line-height: 1.3;
+  --text-title--letter-spacing: -0.01em;
   --text-body: 1.0625rem;
-  --text-body--line-height: 1.6;
+  --text-body--line-height: 1.58;
   --text-note: 0.9375rem;
+  --text-note--line-height: 1.5;
   --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
   --text-label: 0.8125rem;
   --text-label--line-height: 1.35;
 
   /* The site's breakpoints, replacing Tailwind's: at sm a button shares its
-   * row, at md the header shows its links and the grid opens to columns, at
-   * lg every section takes the full twelve. */
+   * row, at md the header shows its links, the grid opens to columns and
+   * the binders stand up, at lg every section takes the full twelve. */
   --breakpoint-sm: 35.0625rem;
   --breakpoint-md: 55.0625rem;
   --breakpoint-lg: 67.5625rem;
+
+  /* A binder comes down onto the shelf from just above it. At rest (and
+   * with the animation off) it stands in place. */
+  @keyframes shelve {
+    from {
+      transform: translateY(-2.5rem);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
 
   /* A tick is drawn with pathLength="1", so the dash runs from all gap to
    * all line. At rest (and with the animation off) the line is whole. */
@@ -133,17 +171,24 @@
 
 :root {
   --paper: #ffffff;
-  --ink: #121212;
-  --prose: #2a2a2a;
-  --faint: #5c5c5c;
+  --ink: #000000;
+  --prose: #303030;
+  --faint: #5d6066;
   --rule: var(--ink);
-  --hairline: #d9d6cf;
-  --sheet: #f6f3ec;
-  /* 5.8:1 for pen on paper and for paper on pen; 3.2:1 for ink on pen, so
-   * the ink focus ring still reads on the closing block. */
-  --pen: #b8380e;
-  --pen-hover: #9a2d0a;
-  --pen-foreground: #ffffff;
+  --hairline: #cfd1cc;
+  --shelf: #e2e3de;
+  --sheet: #ffffff;
+  /* 9.0:1 on paper, 7.0:1 on the shelf. */
+  --ballpoint: #1b3bb3;
+
+  /* Binder colours. Each carries a white label window with black type, so
+   * none of them sets text of its own. */
+  --binder-orders: #f2c230;
+  --binder-requests: #6e56b8;
+  --binder-sales: #2f8a57;
+  --binder-finance: #cc3527;
+  --binder-people: #a2713f;
+  --binder-compliance: #000000;
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -151,17 +196,17 @@
   --card-foreground: var(--ink);
   --popover: var(--paper);
   --popover-foreground: var(--ink);
-  --primary: var(--pen);
-  --primary-foreground: var(--pen-foreground);
-  --primary-hover: var(--pen-hover);
-  --muted: var(--sheet);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --primary-hover: var(--ballpoint);
+  --muted: var(--shelf);
   --muted-foreground: var(--faint);
-  --accent: var(--sheet);
+  --accent: var(--shelf);
   --accent-foreground: var(--ink);
   --destructive: #b42318;
   --border: var(--rule);
   --input: var(--ink);
-  --ring: var(--ink);
+  --ring: var(--ballpoint);
   --radius: 0;
 
   /* The grid: twelve columns with a 24px gutter, at most 85rem wide, inside
@@ -169,7 +214,7 @@
   --margin: clamp(1.25rem, 4vw, 3.5rem);
   --gutter: 1.5rem;
   --page: 85rem;
-  --section: clamp(3.5rem, 7vw, 6.5rem);
+  --section: clamp(4rem, 8vw, 7rem);
   --measure: 66ch;
 }
 
@@ -200,8 +245,8 @@
     font-size: 1.0625rem;
     text-size-adjust: 100%;
     scrollbar-color: var(--ink) transparent;
-    accent-color: var(--pen);
-    caret-color: var(--pen);
+    accent-color: var(--ink);
+    caret-color: var(--ballpoint);
     color-scheme: light;
     -webkit-tap-highlight-color: transparent;
   }
@@ -227,11 +272,11 @@
     }
   }
   ::selection {
-    background: var(--pen);
-    color: var(--pen-foreground);
+    background: var(--ballpoint);
+    color: var(--paper);
   }
-  /* The focus ring in ink, clear of the edge it rings, on every surface:
-   * ink reads on paper and on the pen block alike. */
+  /* The focus ring in ballpoint, clear of the edge it rings: it reads on
+   * paper, on the shelf and on every binder. */
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
@@ -259,12 +304,10 @@
   strong {
     font-weight: 600;
   }
-  /* The serif carries its emphasis in its size, at a regular weight; an h3
-   * in the sans takes the semibold. */
+  /* The wide cut carries a heading at the semibold; an h3 in the normal
+   * width takes the same weight. */
   h1,
-  h2 {
-    font-weight: 400;
-  }
+  h2,
   h3 {
     font-weight: 600;
   }

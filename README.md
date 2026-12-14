@@ -12,24 +12,24 @@ Read `PRODUCT.md` (what is sold, to whom, what the site must never claim), `CONT
 
 - **Framework**: Next.js 16 (App Router, static export, two root layouts in route groups)
 - **Styling**: Tailwind CSS v4 utilities, and shadcn/ui components on Base UI (`components.json`, style `base-nova`). The theme lives in `src/app/globals.css`
-- **Fonts**: Newsreader for headings and Schibsted Grotesk for every other word, both through `next/font` with Latin Extended for the Lithuanian letters
+- **Fonts**: Archivo, one variable family at three widths (wide headings, condensed spine labels, normal text), through `next/font` with its width axis and Latin Extended for the Lithuanian letters
 - **Language**: TypeScript (strict)
 - **Runtime**: Bun
 
 ## The design
 
-The design is called Ledger (ADR-0011): a white page and near-black ink on a twelve-column grid, sections divided by full-width ink rules, headings in Newsreader set large and flush left at a regular weight, body and controls in Schibsted Grotesk, and one red-pen vermilion (`pen`, `#b8380e`). The home page's first screen shows the work itself: one day's work log across the six functions set as paper, what came in and what was done, with the checker's red ticks, labelled as an example. `DESIGN.md` is the full system and `PRODUCT.md` the brief; read both before a design change. Every page follows the same rules, and breaking one is a bug (`tests/anti-slop.test.ts` holds the ones the built HTML can show).
+The design is called Shelf (ADR-0013). Every office files its repetitive work in labelled lever-arch binders, so the home page stands the six functions on a shelf straight under the first screen: six binder spines, one colour each, the function's name printed up the spine, the sectors on the shelf edge under it. A spine is the link to its function's page, which opens on the same binder lying flat. `DESIGN.md` is the full system and `PRODUCT.md` the brief; read both before a design change. Every page follows the same rules, and breaking one is a bug (`tests/anti-slop.test.ts` holds the ones the built HTML can show).
 
-1. **Rules and the grid are the structure.** A `Section` is one course of the page under a full-width ink rule, holding the twelve-column grid (`grid-page`). Nothing is boxed, tinted, rounded or lifted on a shadow; corners are square everywhere. The only surfaces are the document artefacts (`sheet`) and the one closing block.
-2. **Each section has its own form.** A four-cell grid, an index, a timeline, a signature row, a ledger table: no two sections of a page share one, and no list is set as check-mark bullets.
-3. **The red pen means checked, act, or close.** It draws the checker's tick on an example, fills the primary button (the trial) and the one full-bleed block a page closes on. A heading, a rule, a number or a table cell is never red.
-4. **The serif is large.** The h1 (`text-display`, 6–7rem on a desktop), a section's h2 (`text-headline`), the work index (`text-index`) and statements (`text-statement`) are Newsreader at 400. Everything else, buttons and labels included, is Schibsted Grotesk in sentence case. There are no mono strings, no capitals and no italics.
+1. **The shelf is the one loud thing.** Everything around it is white paper, black print, black rules and one grey (the shelf, the desk under a document, the closing block). Nothing is rounded but a binder's finger hole, and nothing is lifted on a shadow.
+2. **Two inks.** Black is what the agent prepares and every heading, rule and button. Ballpoint blue (`ballpoint`) is what the person checked: the ticks, his line, his signature. Binder colours (`binder-*`) mark one function each and nothing else.
+3. **One family, three widths.** Archivo wide (`font-heading`) for headings, condensed (`font-label`) for spine labels, normal (`font-sans`) for reading. No serif, no capitals, no italics, no mono strings.
+4. **Each section has its own form.** A shelf, a form's tick boxes, a timeline, a work log with a signature row, a ledger table: no two sections of a page share one.
 
-Motion is one entrance a page at most, on the home page and the work pages: the checker's ticks draw themselves on the hero document one after another (`data-entrance` and `PenTick` in `src/components/document.tsx`). Nothing else moves unless a reader asks it to, and `prefers-reduced-motion` gets the ticks drawn at once.
+Motion is one entrance a page at most: on the home page the binders come down onto the shelf (`animate-shelve`), on a work page the checker's ticks draw on the hero document (`animate-tick`, `CheckTick` in `src/components/document.tsx`). Nothing else moves unless a reader asks it to, and `prefers-reduced-motion` gets the end state at once.
 
 A number in front of a row means the rows are a sequence. Only the steps an agent takes in order earn `<Rows sequence>`.
 
-Every style is a utility in the component that draws it. A font size is a step on the type ramp in `globals.css` (`text-display`, `text-headline`, `text-index`, `text-statement`, `text-title`, `text-lede`, `text-body`, `text-note`, `text-small`, `text-label`, listed in `DESIGN.md`), never an arbitrary value. Colours are the tokens in `globals.css` (`text-ink`, `text-prose`, `text-faint`, `border-rule`, `bg-sheet`, `border-hairline`, `bg-pen`, and shadcn's own), never a raw value. A shape that recurs across pages is a component in `src/components/section.tsx` (page shapes) or `src/components/document.tsx` (document artefacts), and a control is a shadcn/ui component in `src/components/ui`, themed in its own source. Add or update one with `bunx --bun shadcn@latest add <name>`; check `--diff` first, because every file in `src/components/ui` carries local changes.
+Every style is a utility in the component that draws it. A font size is a step on the type ramp in `globals.css` (`text-display`, `text-headline`, `text-spine`, `text-statement`, `text-title`, `text-lede`, `text-body`, `text-note`, `text-small`, `text-label`, listed in `DESIGN.md`), never an arbitrary value. Colours are the tokens in `globals.css` (`text-ink`, `text-prose`, `text-faint`, `border-rule`, `bg-shelf`, `bg-sheet`, `border-hairline`, `text-ballpoint`, `bg-binder-*`, and shadcn's own), never a raw value. A shape that recurs across pages is a component in `src/components/section.tsx` (page shapes) or `src/components/document.tsx` (document artefacts), and a control is a shadcn/ui component in `src/components/ui`, themed in its own source. Add or update one with `bunx --bun shadcn@latest add <name>`; check `--diff` first, because every file in `src/components/ui` carries local changes.
 
 ## Getting Started
 
@@ -93,7 +93,7 @@ src/app/
   sitemap.ts             # sitemap.xml: both languages, each page's date and alternates
   llms.txt/route.ts      # llms.txt: every page in both languages with its description
   robots.ts, manifest.ts # robots.txt and the web app manifest
-  globals.css            # The Ledger theme: tokens, type ramp, the twelve-column grid,
+  globals.css            # The Shelf theme: tokens, type ramp, the twelve-column grid,
                          #   breakpoints, the tick keyframes, the few base rules
   theme.ts               # The page colour as hex, for the viewport and the manifest
   icon.svg, favicon.ico  # The brand mark
@@ -123,10 +123,12 @@ src/components/
   section.tsx            # The shapes every page is built from: Section, SectionTitle,
                          #   SplitHead, SplitBody, PageHero, HeroTitle, Lede, Statement,
                          #   Prose, Signatures, FactRows, PullLink, TrialAction and
-                         #   TrialBlock (the one action, the one colour block)
+                         #   TrialBlock (the one action, closing on the shelf's grey)
+  binder.tsx             # The binders: ShelfBinder (a spine on the home shelf),
+                         #   BinderBand (lying flat on its page), BinderTab
   document.tsx           # The parts of a document artefact: Artefact, ExampleLabel,
-                         #   Paper, PaperHead, PaperLabel, Figure, PenTick, CheckedBy
-  hero-work-log.tsx      # The home hero's work log, the page's one entrance
+                         #   Paper, PaperHead, PaperLabel, Figure, CheckTick, CheckedBy
+  hero-work-log.tsx      # WorkLog: the home page's day of work, beside who checks
   work-document.tsx      # A function page's hero document, set from `work-documents.ts`
   clients-strip.tsx      # The companies the founder built software for (about page)
   analytics.tsx          # Vercel Web Analytics tags, and one event per mailto click
@@ -175,7 +177,7 @@ tests/
   examples.test.ts          # Every synthetic part carries the Example label in its language
   anti-slop.test.ts         # No rounded corner or shadow on any page; the home hero flush
                             #   left, one colour block, an artefact checked by the founder;
-                            #   the pen and the secondary copy at AA
+                            #   the ballpoint and the secondary copy at AA
   motion.test.ts            # One entrance at most; reduced motion gets the end state
   theme.test.ts             # One light theme, the fonts, every colour through a token
   accessibility.test.ts, definition-lists.test.ts, images.test.ts
@@ -276,7 +278,7 @@ The site is a static export (`output: "export"` in `next.config.ts`). Vercel hos
 
 No `Content-Type` header is needed. `llms.txt` and the two `unfurl.png` cards are written under their own names, extension and all, so a static host reads the type off the extension. The cards are route handlers rather than the `opengraph-image` file convention, because inside a route group Next.js appends a hash to a metadata route's path; `src/app/unfurl-card.tsx` explains.
 
-The unfurl cards fetch Newsreader and Schibsted Grotesk from Google Fonts during `bun run build`, so the build machine needs network access. They read their colours from the tokens in `src/app/globals.css`. Their URL in `src/app/head-directives.ts` carries a version query: a scraper caches an unfurl on the image URL for months, so redrawing the card means bumping `unfurlVersion` in the same commit.
+The unfurl cards fetch Archivo from Google Fonts during `bun run build`, so the build machine needs network access. They read their colours from the tokens in `src/app/globals.css`. Their URL in `src/app/head-directives.ts` carries a version query: a scraper caches an unfurl on the image URL for months, so redrawing the card means bumping `unfurlVersion` in the same commit.
 
 ## Analytics
 

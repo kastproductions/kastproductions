@@ -1,6 +1,7 @@
 import { ArrowLeftIcon } from "lucide-react";
+import { BinderBand } from "@/components/binder";
 import { PageShell } from "@/components/page-shell";
-import { Paper, PaperHead, PenTick } from "@/components/document";
+import { Paper, PaperHead, CheckTick } from "@/components/document";
 import {
   HeroTitle,
   Lede,
@@ -28,9 +29,10 @@ import {
 import { cn } from "@/lib/utils";
 
 /*
- * One function, in either language (ADR-0011, ADR-0012). The first screen
- * holds the heading, the lede and the trial beside a made-up document of
- * that work. Then each section takes its own form: what the
+ * One function, in either language (ADR-0012, ADR-0013). The page opens on
+ * the function's binder, lying flat in its colour across the top, as the
+ * reader pulled it off the home page's shelf. The first screen holds the
+ * heading, the lede and the trial beside a made-up document of that work. Then each section takes its own form: what the
  * client sends as a list of enclosures with the forms they come in; the
  * agent's steps as a ruled, numbered sequence; what is checked as the
  * checker's list on a sheet; where the work stops for a person, and who
@@ -88,6 +90,7 @@ export function WorkPage({ entry, locale }: { entry: WorkPageEntry; locale: Loca
   const signatures = [prepares, checks, copy.signatory];
   return (
     <PageShell page={entry.record[locale]}>
+      <BinderBand binder={entry.workFunction.binder}>{entry.workFunction.name[locale]}</BinderBand>
       <PageHero aria-labelledby="work-title" aside={<WorkDocumentArtefact document={copy.document} locale={locale} />}>
         <PullLink
           className="inline-flex items-center gap-1.5 self-start"
@@ -139,10 +142,10 @@ export function WorkPage({ entry, locale }: { entry: WorkPageEntry; locale: Loca
         >
           {copy.steps.map((step, index) => (
             <li className="flex flex-col gap-3 border-t border-rule pt-5" key={step.title}>
-              <span aria-hidden="true" className="font-heading text-index tabular-nums">
+              <span aria-hidden="true" className="font-heading text-headline tabular-nums">
                 {index + 1}
               </span>
-              <h3 className="font-heading text-title font-normal">{step.title}</h3>
+              <h3 className="text-title">{step.title}</h3>
               <p className="max-w-[38ch] text-body text-prose">{step.body}</p>
             </li>
           ))}
@@ -156,17 +159,19 @@ export function WorkPage({ entry, locale }: { entry: WorkPageEntry; locale: Loca
           <SectionTitle id="checks-title">{labels.checks}</SectionTitle>
           <Statement>{labels.checksNote}</Statement>
         </div>
-        <Paper className="flex flex-col gap-1 md:col-span-6 lg:col-span-6 lg:col-start-7">
-          <PaperHead meta={`${labels.checker}: ${founder}`} title={labels.checklist} />
-          <ul>
-            {copy.checks.map((item) => (
-              <li className="flex gap-3 border-b border-hairline py-3 text-body last:border-b-0" key={item}>
-                <PenTick className="mt-0.5" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </Paper>
+        <div className="bg-shelf p-3 sm:p-5 md:col-span-6 lg:col-span-6 lg:col-start-7">
+          <Paper className="flex flex-col gap-1">
+            <PaperHead meta={`${labels.checker}: ${founder}`} title={labels.checklist} />
+            <ul>
+              {copy.checks.map((item) => (
+                <li className="flex gap-3 border-b border-hairline py-3 text-body last:border-b-0" key={item}>
+                  <CheckTick className="mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </Paper>
+        </div>
       </Section>
 
       {/* Where it stops: the cases on rules beside the heading, then who
