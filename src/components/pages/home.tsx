@@ -168,7 +168,7 @@ function Shelf({ locale }: { locale: Locale }) {
 }
 
 /* Archivo sets its en dash short and tight against the figures, so
- * "1–14 diena" reads as a hyphen; the dash gets a little air of its own. */
+ * "1–14 dienos" reads as a hyphen; the dash gets a little air of its own. */
 function withAiredDash(text: string) {
   return text.split("–").flatMap((part, index) =>
     index === 0
@@ -298,9 +298,10 @@ function PriceSection({ locale }: { locale: Locale }) {
   );
 }
 
-/* Who answers for the work, in his own words at statement size; the
- * companies from his software career as a run-in list; one reference as a
- * pull quote, headed so nobody reads it as a client of this offer. */
+/* Who we are, in the company's words at statement size, and the founder by
+ * name and role; the companies from his software career as a run-in list;
+ * one reference as a pull quote, headed so nobody reads it as a client of
+ * this offer. */
 function FounderSection({ locale }: { locale: Locale }) {
   const words = home[locale].founder;
   const reference = references.find((entry) => entry.name === "Orla Lewis") ?? references[0];

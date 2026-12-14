@@ -1,6 +1,6 @@
 import { localized } from "./locale";
 import { twinPages } from "./records";
-import { brand, founder } from "./site";
+import { brand, checker } from "./site";
 
 /* ---------------------------------------------------------------------------
  * The home page
@@ -59,7 +59,7 @@ export const home = localized({
   lt: {
     hero: {
       heading: "Atliktas darbas, ne dar viena programa.",
-      lede: "Pasikartojantį darbą, kurį jūsų komanda atlieka kasdien, perima AI agentas: užsakymus, klientų užklausas, dokumentus, ataskaitas ar patikras. Kiekvieną rezultatą patikrinu aš ir už jį atsakau. Jūs mokate fiksuotą mėnesio kainą, mažesnę, nei kainuotų naujas darbuotojas.",
+      lede: "Pasikartojantį darbą, kurį jūsų komanda atlieka kasdien, perima AI agentas: užsakymus, klientų užklausas, dokumentus, ataskaitas ar patikras. Kiekvieną rezultatą patikrina mūsų specialistas, o už jį atsakome mes. Jūs mokate fiksuotą mėnesio kainą, mažesnę, nei kainuotų naujas darbuotojas.",
       how: "Kaip tai vyksta",
       caption: "Vienos dienos darbai skirtingose srityse",
       log: {
@@ -85,11 +85,11 @@ export const home = localized({
         "Už šį darbą šiandien mokama žmogui.",
         "Jis kartojasi kas mėnesį.",
         "Klaida jame brangiai kainuoja.",
-        "Didžiąją dalį gali atlikti agentas, o žmogus patikrina ir pasirašo.",
+        "Didžiąją jo dalį gali atlikti agentas, o žmogus patikrina ir pasirašo.",
       ],
       main: "Darbo sritys",
       missing:
-        "Jūsų darbo sąraše nėra? Parašykite, o aš patikrinsiu, ar jis atitinka tas pačias keturias sąlygas.",
+        "Jūsų darbo sąraše nėra? Parašykite, o mes patikrinsime, ar jis atitinka tas pačias keturias sąlygas.",
     },
     how: {
       heading: "Kaip tai vyksta",
@@ -98,51 +98,51 @@ export const home = localized({
         {
           when: "Šiandien",
           label: "Parašote",
-          text: "Nurodote, koks tai darbas, kiek maždaug dokumentų ar užklausų susidaro per mėnesį ir kokią sistemą naudojate. Atsakau per vieną darbo dieną.",
+          text: "Nurodote, koks tai darbas, kiek maždaug dokumentų ar užklausų susidaro per mėnesį ir kokią sistemą naudojate. Atsakome per vieną darbo dieną.",
         },
         {
-          when: "1–14 diena",
+          when: "1–14 dienos",
           label: "Dvi savaitės su jūsų dokumentais",
-          text: "Agentas dirba su jūsų tikrais dokumentais, o aš tikrinu kiekvieną rezultatą, todėl matote, ką gautumėte įprastą mėnesį. Jei rezultatas netiks, nieko nemokėsite.",
+          text: "Agentas dirba su jūsų tikrais dokumentais, o mes tikriname kiekvieną rezultatą, todėl matote, ką gautumėte įprastą mėnesį. Jei rezultatas netiks, nieko nemokėsite.",
         },
         {
           when: "Po bandymo",
-          label: "Fiksuota kaina",
-          text: "Po bandymo pagal tikrą darbų apimtį nustatau mėnesio kainą. Jei ji jums tinka, dirbame toliau.",
+          label: "Fiksuota mėnesio kaina",
+          text: "Pagal tikrą darbų apimtį nustatome fiksuotą mėnesio kainą. Jei ji jums tinka, dirbame toliau.",
         },
         {
           when: "Nuo tada",
           label: "Kas mėnesį",
-          text: "Dokumentus siunčiate kaip iki šiol. Atgal gaunate atliktą darbą, sąrašą to, kas patikrinta, ir klausimus, kuriuos spręsti turite jūs.",
+          text: "Dokumentus siunčiate kaip iki šiol, o mes grąžiname atliktą darbą, sąrašą to, kas patikrinta, ir klausimus, kuriuos turite išspręsti jūs.",
         },
       ],
     },
     checks: {
       heading: "Kas tikrina ir kas pasirašo",
-      note: "Agentas parengia, aš patikrinu, o ten, kur reikia jūsų darbuotojo parašo, pasirašo jis.",
+      note: "Agentas parengia, mes patikriname, o ten, kur reikia jūsų darbuotojo parašo, pasirašo jis.",
       roles: [
         {
           act: "Parengia",
           who: "AI agentas",
-          text: "Atlieka didžiąją darbo dalį: nuskaito laiškus ir dokumentus, suveda duomenis į jūsų sistemas, parengia atsakymų ir dokumentų projektus. Jei trūksta duomenų ar reikia priimti sprendimą, sustoja ir palieka klausimą žmogui.",
+          text: "Atlieka didžiąją darbo dalį: perskaito laiškus ir dokumentus, suveda duomenis į jūsų sistemas, parengia atsakymų ir dokumentų projektus. Jei trūksta duomenų ar reikia priimti sprendimą, sustoja ir palieka klausimą žmogui.",
         },
         {
           act: "Patikrina",
-          who: founder,
-          text: "Kiekvieną rezultatą patikrinu prieš atiduodamas jums ir už jį atsakau.",
+          who: checker,
+          text: "Kiekvieną rezultatą patikriname prieš atiduodami jums ir už jį atsakome.",
         },
         {
           act: "Pasirašo",
           who: "Jūsų atsakingas asmuo",
-          text: "Kur įstatymas ar jūsų vidaus taisyklės reikalauja žmogaus parašo ar sprendimo, pasirašo ar sprendžia jūsų darbuotojas: darbo sutartį pasirašo vadovas, o galutinį KYC sprendimą priima atitikties pareigūnas.",
+          text: "Jei įstatymas ar jūsų vidaus taisyklės reikalauja žmogaus parašo ar sprendimo, pasirašo ar sprendžia jūsų darbuotojas: darbo sutartį pasirašo vadovas, o galutinį KYC sprendimą priima atitikties pareigūnas.",
         },
       ],
       outside: "Agentas savarankiškai nieko nesiunčia už jūsų įmonės ribų.",
     },
     data: {
       heading: "Kur lieka jūsų duomenys",
-      body: "Duomenys lieka ES: agentas veikia Europos serveriuose, o AI modelį (Claude) naudoju per AWS Bedrock ES regioną. Jei reikia, agentą įdiegiu jūsų infrastruktūroje.",
-      training: "Jūsų dokumentų nenaudoju AI modeliams mokyti.",
+      body: "Duomenys lieka ES: agentas veikia Europos serveriuose, o AI modelį (Claude) naudojame per AWS Bedrock ES regioną. Jei reikia, agentą įdiegiame jūsų infrastruktūroje.",
+      training: "Jūsų dokumentų nenaudojame AI modeliams mokyti.",
       privacy: "Kaip tvarkomi duomenys",
     },
     price: {
@@ -156,16 +156,16 @@ export const home = localized({
         { hire: "Mokymas", fee: "Nereikia" },
         { hire: "Pavadavimas atostogų ir ligos metu", fee: "Nereikia" },
       ],
-      note: "Konkrečios sumos čia nenurodau: kaina priklauso nuo jūsų darbų apimties, o ją parodo bandymas.",
+      note: "Konkrečios sumos čia nenurodome: kaina priklauso nuo jūsų darbų apimties, o ją parodo bandymas.",
     },
     founder: {
-      heading: `Apie ${brand} įkūrėją`,
-      role: "Įkūrėjas, Vilnius",
-      bio: "Esu programuotojas ir dirbu su AI agentais, kurie atlieka šį darbą. Kiekvieną rezultatą tikrinu pats ir už jį atsakau.",
-      about: "Apie mane ir šešias rekomendacijas",
-      clients: "Prieš tai kūriau programinę įrangą šioms įmonėms",
+      heading: `Apie ${brand}`,
+      role: "įkūrėjas",
+      bio: "Dirbame Vilniuje. AI agentus, kurie atlieka šį darbą, parengiame ir prižiūrime patys, o kiekvieną rezultatą patikriname ir už jį atsakome.",
+      about: "Apie mus ir šešias rekomendacijas",
+      clients: "Prieš tai mūsų įkūrėjas kūrė programinę įrangą šioms įmonėms",
       referenceNote:
-        "Tai rekomendacija apie mano ankstesnį programuotojo darbą, ne apie šią paslaugą. Ji cituojama originalo kalba.",
+        "Tai rekomendacija apie ankstesnį mūsų įkūrėjo programuotojo darbą, o ne apie šią paslaugą. Ji cituojama originalo kalba.",
     },
     questions: {
       heading: "Klausimai",
@@ -173,7 +173,7 @@ export const home = localized({
       items: [
         {
           q: "Ar reikės diegti naują programą ar mokytis ja naudotis?",
-          a: "Ne. Perkate atliktą darbą, ne programą: nieko nereikia diegti, mokytis ar prižiūrėti. Dokumentus siunčiate kaip iki šiol, o atgal gaunate rezultatą.",
+          a: "Ne. Perkate atliktą darbą, ne programą: nieko nereikia diegti, mokytis ar prižiūrėti. Dokumentus siunčiate kaip iki šiol, o mes grąžiname rezultatą.",
         },
         {
           q: "Ar tai tinka mūsų šakai?",
@@ -181,11 +181,11 @@ export const home = localized({
         },
         {
           q: "Kas bus, jei agentas suklys?",
-          a: "Kiekvieną rezultatą patikrinu prieš atiduodamas jums, todėl agento klaida pirmiausia turi praeiti pro mane. Jei klaidą vis tiek rasite, ją ištaisysiu ir pakeisiu patikrą, kad ji nepasikartotų.",
+          a: "Kiekvieną rezultatą patikriname prieš atiduodami jums, todėl agento klaida jus pasiektų tik tada, jei jos nepastebėtume mes. Jei klaidą vis tiek rasite, ją ištaisysime ir pakeisime patikrą, kad tokia klaida nepasikartotų.",
         },
         {
           q: "Kas atsako už rezultatą?",
-          a: "Aš. Kiekvieną rezultatą patikrinu ir už jį atsakau, o mano atsakomybė pagal sutartį neviršija mėnesio kainos. Dokumentus, kuriuos pagal įstatymą turi pasirašyti jūsų darbuotojas, pavyzdžiui, vadovas ar atitikties pareigūnas, ir toliau pasirašo jis.",
+          a: "Mes. Kiekvieną rezultatą patikriname ir už jį atsakome, o mūsų atsakomybė pagal sutartį neviršija mėnesio kainos. Dokumentus, kuriuos pagal įstatymą turi pasirašyti jūsų darbuotojas, pavyzdžiui, vadovas ar atitikties pareigūnas, ir toliau pasirašo jis.",
         },
         {
           q: "Su kokiomis sistemomis dirbate?",
@@ -193,27 +193,27 @@ export const home = localized({
         },
         {
           q: "Per kiek laiko galime pradėti?",
-          a: "Atsakau per vieną darbo dieną. Bandymą pradedame, kai tik sutariame, kokius dokumentus atsiųsite ir kur grąžinti rezultatą.",
+          a: "Atsakome per vieną darbo dieną. Bandymą pradedame, kai tik sutariame, kokius dokumentus atsiųsite ir kur grąžinti rezultatą.",
         },
         {
-          q: "Ar galiu bet kada atsisakyti paslaugos?",
+          q: "Ar galime bet kada atsisakyti paslaugos?",
           a: "Taip. Bandymo galite atsisakyti bet kada ir nieko nemokėsite. Vėliau sutartį galite nutraukti bet kurio mėnesio pabaigoje.",
         },
         {
           q: "Kaip užtikrinate konfidencialumą?",
-          a: "Jūsų dokumentus mato tik agentas ir aš. Jie tvarkomi ES, nenaudojami AI modeliams mokyti, o konfidencialumo įsipareigojimai įrašomi į sutartį.",
+          a: "Jūsų dokumentus mato tik agentas ir mūsų specialistas, kuris tikrina rezultatus. Jie tvarkomi ES, nenaudojami AI modeliams mokyti, o konfidencialumo įsipareigojimai įrašomi į sutartį.",
         },
       ],
     },
     closing: {
       heading: "Išbandykite su savo dokumentais.",
-      body: "Parašykite, koks tai darbas, kiek maždaug dokumentų ar užklausų susidaro per mėnesį ir kokią sistemą naudojate. Atsakysiu per vieną darbo dieną.",
+      body: "Parašykite, koks tai darbas, kiek maždaug dokumentų ar užklausų susidaro per mėnesį ir kokią sistemą naudojate. Atsakysime per vieną darbo dieną.",
     },
   },
   en: {
     hero: {
       heading: "Finished work, not another piece of software.",
-      lede: "An AI agent takes over the repetitive work your team does every day: orders, customer requests, documents, reports and checks. I check every result and answer for it. You pay one fixed monthly fee, lower than the cost of a new hire.",
+      lede: "An AI agent takes over the repetitive work your team does every day: orders, customer requests, documents, reports and checks. A person on our side checks every result, and we answer for it. You pay one fixed monthly fee, lower than the cost of a new hire.",
       how: "How it works",
       caption: "One day’s work across functions",
       log: {
@@ -242,26 +242,26 @@ export const home = localized({
         "An agent can do most of it while a person checks and signs.",
       ],
       main: "Areas of work",
-      missing: "Not on the list? Write, and I’ll check your work against the same four conditions.",
+      missing: "Not on the list? Write, and we’ll check your work against the same four conditions.",
     },
     how: {
       heading: "How it works",
-      note: "First a two-week trial, then the month as usual.",
+      note: "First a two-week trial, then the work every month.",
       steps: [
         {
           when: "Today",
           label: "You write",
-          text: "Tell me which work it is, roughly how many documents or requests it takes a month and which system you use. I reply within one working day.",
+          text: "Tell us which work it is, roughly how many documents or requests it takes a month and which system you use. We reply within one working day.",
         },
         {
           when: "Days 1–14",
           label: "Two weeks on your documents",
-          text: "The agent works on your real documents and I check every result, so you see what a normal month would bring. If the result isn’t good enough, you pay nothing.",
+          text: "The agent works on your real documents and we check every result, so you see what a normal month would bring. If the result isn’t good enough, you pay nothing.",
         },
         {
           when: "After the trial",
-          label: "One fixed fee",
-          text: "After the trial I set the monthly fee from the real volume. If it suits you, we carry on.",
+          label: "One fixed monthly fee",
+          text: "We set the fixed monthly fee from the real volume. If it suits you, we carry on.",
         },
         {
           when: "From then on",
@@ -272,7 +272,7 @@ export const home = localized({
     },
     checks: {
       heading: "Who checks, and who signs",
-      note: "The agent prepares, I check, and where a signature has to come from your side, your own signatory signs.",
+      note: "The agent prepares, we check, and where a signature has to come from your side, your own signatory signs.",
       roles: [
         {
           act: "Prepared by",
@@ -281,8 +281,8 @@ export const home = localized({
         },
         {
           act: "Checked by",
-          who: founder,
-          text: "I check every result before it reaches you, and I answer for it.",
+          who: checker,
+          text: "We check every result before it reaches you, and we answer for it.",
         },
         {
           act: "Signed by",
@@ -294,7 +294,7 @@ export const home = localized({
     },
     data: {
       heading: "Where your data stays",
-      body: "Your data stays in the EU: the agent runs on European servers, and I use the AI model (Claude) through the AWS Bedrock EU region. If you need it, I install the agent on your own infrastructure.",
+      body: "Your data stays in the EU: the agent runs on European servers, and we use the AI model (Claude) through the AWS Bedrock EU region. If you need it, we install the agent on your own infrastructure.",
       training: "Your documents are never used to train AI models.",
       privacy: "How data is handled",
     },
@@ -309,16 +309,16 @@ export const home = localized({
         { hire: "Training", fee: "Not needed" },
         { hire: "Cover for holidays and sick days", fee: "Not needed" },
       ],
-      note: "I don’t print a number here: the fee depends on your volume, and the trial shows what that is.",
+      note: "We don’t print a number here: the fee depends on your volume, and the trial shows what that is.",
     },
     founder: {
-      heading: `Who is behind ${brand}`,
-      role: "Founder, Vilnius",
-      bio: "I’m a software engineer and I run the AI agents that do this work. I check every result myself and answer for it.",
-      about: "About me, and six references",
-      clients: "Before this, I built software for these companies",
+      heading: `About ${brand}`,
+      role: "founder",
+      bio: "We work from Vilnius. We set up and run the AI agents that do this work, and we check every result and answer for it.",
+      about: "About us, and six references",
+      clients: "Before this, our founder built software for these companies",
       referenceNote:
-        "This reference is about my earlier work as a software engineer, not about this service.",
+        "This reference is about our founder’s earlier work as a software engineer, not about this service.",
     },
     questions: {
       heading: "Questions",
@@ -334,11 +334,11 @@ export const home = localized({
         },
         {
           q: "What if the agent makes a mistake?",
-          a: "I check every result before it reaches you, so a mistake by the agent has to get past me first. If you still find one, I correct it and change the check so it does not happen again.",
+          a: "We check every result before it reaches you, so a mistake by the agent has to get past us first. If you still find one, we correct it and change the check so it does not happen again.",
         },
         {
           q: "Who answers for the result?",
-          a: "I do. I check every result and answer for it, and the agreement limits liability to the monthly fee. Anything the law requires one of your staff to sign, such as your director or compliance officer, they still sign.",
+          a: "We do. We check every result and answer for it, and the agreement limits liability to the monthly fee. Anything the law requires one of your staff to sign, such as your director or compliance officer, they still sign.",
         },
         {
           q: "Which systems do you work with?",
@@ -346,21 +346,21 @@ export const home = localized({
         },
         {
           q: "How long does it take to start?",
-          a: "I reply within one working day. The trial starts as soon as we agree which documents you send and where the result goes.",
+          a: "We reply within one working day. The trial starts as soon as we agree which documents you send and where the result goes.",
         },
         {
-          q: "Can I stop at any time?",
+          q: "Can we stop at any time?",
           a: "Yes. During the trial you can stop at any time and pay nothing. After it, you can end the agreement at the end of any month.",
         },
         {
           q: "How do you keep our documents confidential?",
-          a: "Only the agent and I see your documents. They are processed in the EU and never used to train AI models, and the agreement sets out the confidentiality duties.",
+          a: "Only the agent and the person on our side who checks the results see your documents. They are processed in the EU and never used to train AI models, and the agreement sets out the confidentiality duties.",
         },
       ],
     },
     closing: {
       heading: "Try it on your own documents.",
-      body: "Write and tell me which work it is, roughly how many documents or requests it takes a month, and which system you use. I reply within one working day.",
+      body: "Write and tell us which work it is, roughly how many documents or requests it takes a month, and which system you use. We reply within one working day.",
     },
   },
 });

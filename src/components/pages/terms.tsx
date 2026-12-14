@@ -3,7 +3,6 @@ import { type LegalCopy, LegalDocument } from "@/components/pages/legal-document
 import {
   company,
   contactEmail,
-  founder,
   imprintPage,
   type Locale,
   localized,
@@ -31,7 +30,7 @@ const mailbox = <a href={`mailto:${contactEmail}`}>{contactEmail}</a>;
 const copy = localized<LegalCopy>({
   lt: {
     heading: "Paslaugų teikimo sąlygos",
-    lede: "Šios sąlygos nusako, ką perkate ir ko abi šalys gali tikėtis. Konkretų darbą ir jo kainą nurodo mūsų pasirašomas užsakymas. Jei užsakymas skiriasi nuo šių sąlygų, taikomas užsakymas.",
+    lede: "Šios sąlygos nusako, ką perkate ir ko abi šalys gali tikėtis. Konkretų darbą ir jo kainą nurodo užsakymas, kurį pasirašome. Jei užsakymas skiriasi nuo šių sąlygų, taikomas užsakymas.",
     changed: "Paskutinį kartą atnaujinta",
     sections: [
       {
@@ -70,7 +69,7 @@ const copy = localized<LegalCopy>({
       },
       {
         id: "fee",
-        title: "Mėnesio kaina",
+        title: "Fiksuota mėnesio kaina",
         body: [
           <>{priceRule.lt}</>,
           <>Kaina ir sąskaitų išrašymo tvarka nurodomos užsakyme.</>,
@@ -81,8 +80,7 @@ const copy = localized<LegalCopy>({
         title: "Kas tikrina darbą",
         body: [
           <>
-            {founder}, {company.legalName} vadovas, patikrina kiekvieną rezultatą prieš
-            grąžindamas jį jums ir už jį atsako.
+            Kiekvieną rezultatą patikriname prieš grąžindami jį jums ir už jį atsakome.
           </>,
           <>
             Klausimai, kurių agentas negali išspręsti remdamasis jūsų dokumentais, paliekami
@@ -225,8 +223,7 @@ const copy = localized<LegalCopy>({
         title: "Who checks the work",
         body: [
           <>
-            {founder}, the director of {company.legalName}, checks every result before it
-            comes back to you, and answers for it.
+            We check every result before it comes back to you, and we answer for it.
           </>,
           <>
             Anything the agent cannot settle from your documents waits for your decision,

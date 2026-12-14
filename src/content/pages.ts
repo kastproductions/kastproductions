@@ -9,20 +9,21 @@ import { brand, founder, location } from "./site";
  * each of them, in `src/components/pages/`, once per language (ADR-0004).
  * ------------------------------------------------------------------------- */
 
-/* Who answers for the work. The founder node in the graph points here. */
+/* Who we are and who answers for the work. The founder node in the graph
+ * points here, because the page names him as founder. */
 export const aboutPage = twinPages({
   lt: {
     path: "/apie",
-    title: `${founder}, įkūrėjas`,
+    title: "Apie mus",
     name: "Apie",
-    description: `${founder} tikrina kiekvieną rezultatą ir už jį atsako. Kodėl šį darbą atlieka programuotojas ir kam jis anksčiau kūrė programinę įrangą.`,
+    description: `Kiekvieną rezultatą patikriname ir už jį atsakome. Mūsų įkūrėjas ${founder} ir įmonės, kurioms jis anksčiau kūrė programinę įrangą.`,
     date: "2026-12-14",
   },
   en: {
     path: "/en/about",
-    title: `${founder}, founder`,
+    title: "About us",
     name: "About",
-    description: `${founder} checks every result and answers for it: why a software engineer does this work, and the companies he built software for before.`,
+    description: `We check every result and answer for it. Our founder, ${founder}, and the companies he built software for before.`,
     date: "2026-12-14",
   },
 });

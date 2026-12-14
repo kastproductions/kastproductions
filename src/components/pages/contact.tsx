@@ -30,7 +30,7 @@ import {
  * steps after a mail promise only what the offer does (the trial, the fee
  * set after it, nothing paid for a result that isn't good enough): no reply
  * time and no start date. The register holds the legal name, the numbers and
- * the registered address; the founder works in Vilnius, which is why the two
+ * the registered address; we work in Vilnius, which is why the two
  * addresses differ. The full entry is on the imprint, and this page points
  * there rather than printing it twice. The page is set as a document
  * (`DocumentPage`): its two sections listed on the left, read in one column.
@@ -38,45 +38,45 @@ import {
 const copy = localized({
   lt: {
     heading: "Pradėkite nemokamą bandymą arba tiesiog parašykite.",
-    lede: "Parašykite, koks tai darbas, kiek maždaug dokumentų ar užklausų susidaro per mėnesį ir kokią sistemą naudojate dabar. Laiškas jau paruoštas: tereikia atsakyti į tris jame esančius klausimus.",
+    lede: "Parašykite, koks tai darbas, kiek maždaug dokumentų ar užklausų susidaro per mėnesį ir kokią sistemą naudojate dabar. Laiškas jau parengtas: tereikia atsakyti į jame esančius tris klausimus.",
     nextTitle: "Kas vyksta, kai parašote",
     privacyLink: "Kur tvarkomi jūsų dokumentai",
     next: [
       {
-        term: "Atsakau aš pats",
+        term: "Atsako žmogus",
         value: "Jei darbas tinka, susitariame, ką apims bandymas ir kokius dokumentus atsiųsite.",
       },
       {
         term: "Dvi savaitės",
-        value: "Darbas atliekamas su jūsų tikrais dokumentais, o kiekvieną rezultatą patikrinu aš.",
+        value: "Darbą atliekame su jūsų tikrais dokumentais ir kiekvieną rezultatą patikriname.",
       },
       {
         term: "Po bandymo",
-        value: "Pagal tikrą darbų apimtį nustatau fiksuotą mėnesio kainą, mažesnę, nei jums kainuoja ši pozicija. Jei rezultatas netiko, nieko nemokate.",
+        value: "Pagal tikrą darbų apimtį nustatome fiksuotą mėnesio kainą, mažesnę, nei jums kainuoja darbuotojas šiose pareigose. Jei rezultatas netiko, nieko nemokate.",
       },
     ],
     identityTitle: "Kam rašote",
     identityNote: "Visi įmonės rekvizitai pateikti puslapyje",
     identityLink: "Rekvizitai",
-    worksFrom: "Dirbu",
+    worksFrom: "Dirbame",
   },
   en: {
     heading: "Start the free trial, or simply write.",
-    lede: "Tell me which work it is, roughly how many documents or requests it takes a month, and which system you use today. The mail is drafted for you: answer the three questions in it.",
+    lede: "Tell us which work it is, roughly how many documents or requests it takes a month, and which system you use today. The mail is drafted for you: answer the three questions in it.",
     nextTitle: "What happens once you write",
     privacyLink: "Where your documents go",
     next: [
       {
-        term: "I reply myself",
+        term: "A person replies",
         value: "If the work fits, we agree which work the trial covers and which documents you send.",
       },
       {
         term: "Two weeks",
-        value: "The work runs on your real documents, and I check every result.",
+        value: "The work runs on your real documents, and we check every result.",
       },
       {
         term: "After the trial",
-        value: "I set one fixed monthly fee from the real volume, lower than what the role costs you. If the result isn’t good enough, you pay nothing.",
+        value: "We set one fixed monthly fee from the real volume, lower than what the role costs you. If the result isn’t good enough, you pay nothing.",
       },
     ],
     identityTitle: "Who you are writing to",

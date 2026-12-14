@@ -11,13 +11,13 @@
  * left, no full-bleed band but the shelf and the closing trial, no colour
  * but black, the shelf's grey, the ballpoint and the binder colours, and a
  * range of numbers set with an en dash. The home page closes on the trial,
- * and its work log says it is an example and names the person who checked
+ * and its work log says it is an example and names the company that checked
  * it; `tests/examples.test.ts` holds every other artefact to the same.
  *
  * Every assertion reads the emitted export, never a component.
  */
 import { expect, test } from "bun:test";
-import { chrome, founder, homeOf } from "../src/content";
+import { checker, chrome, homeOf } from "../src/content";
 import { decodeEntities, everyPage, fileFor, linkHrefs, mainOf, readExport } from "./export";
 
 /* Every class name a document sets, scripts left out, and the binders'
@@ -89,13 +89,13 @@ for (const locale of ["lt", "en"] as const) {
     expect(classesOf(trial).map(utility)).toContain("bg-shelf");
   });
 
-  test(`${home.path} shows its work log as an example, checked by the founder`, () => {
+  test(`${home.path} shows its work log as an example, checked by the company`, () => {
     const checks = sectionOf(mainOf(fileFor(home.path)), "checks");
     const artefact = /<figure\b[^>]*\sdata-example\b[^>]*>([\s\S]*?)<\/figure>/.exec(checks);
     expect(artefact).not.toBeNull();
     const text = textOf(artefact?.[1] ?? "");
     expect(text).toContain(chrome[locale].example);
-    expect(text).toContain(founder);
+    expect(text).toContain(checker);
   });
 }
 

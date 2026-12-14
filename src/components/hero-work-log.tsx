@@ -1,13 +1,13 @@
 import { Artefact, CheckedBy, Figure, OpenMark, OpenQuestion, Paper, PaperHead, CheckTick } from "@/components/document";
-import { exampleLog, founder, home, type Locale } from "@/content";
+import { checker, exampleLog, home, type Locale } from "@/content";
 import { cn } from "@/lib/utils";
 
 /*
  * The home page's artefact (ADR-0012, ADR-0013): one day of the agent's
  * work set as a paper log, a line for each function, what came in and what
- * was done in print, with the checker's ballpoint tick beside each line he
+ * was done in print, with the checker's ballpoint tick beside each line that
  * passed and an open ring beside the one that waits for the client. It ends
- * on the open question and "Patikrino: Karolis Stulgys" with the date. It is
+ * on the open question and "Patikrino: KastProductions" with the date. It is
  * made up, so `Artefact` labels it as an example. It sits beside "who
  * checks", so its ticks stand drawn: the home page's one entrance is the
  * shelf.
@@ -59,7 +59,7 @@ export function WorkLog({ locale, className }: { locale: Locale; className?: str
           </tbody>
         </table>
         <OpenQuestion label={words.open} question={words.question} />
-        <CheckedBy date={exampleLog.date} label={words.checkedBy} name={founder} />
+        <CheckedBy date={exampleLog.date} label={words.checkedBy} name={checker} />
       </Paper>
     </Artefact>
   );

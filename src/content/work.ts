@@ -103,7 +103,7 @@ export const workPageList: WorkPage[] = [
       binder: "orders",
       name: localized({ lt: "Užsakymai ir logistika", en: "Orders and logistics" }),
       summary: localized({
-        lt: "suveda užsakymus iš laiškų ir PDF failų į jūsų sistemą, parengia patvirtinimus, CMR ir kitus siuntos dokumentus, seka krovinius ir parengia muitinės deklaracijas",
+        lt: "suveda užsakymus iš laiškų ir PDF failų į jūsų sistemą, parengia patvirtinimus, CMR važtaraščius ir kitus siuntos dokumentus, seka krovinius ir parengia muitinės deklaracijas",
         en: "enters orders from emails and PDFs into your system, drafts the confirmations, CMRs and other shipping documents, tracks loads and prepares customs declarations",
       }),
       sectors: [sectors.logistics, sectors.trade, sectors.manufacturing],
@@ -129,7 +129,7 @@ export const workPageList: WorkPage[] = [
     copy: localized<WorkPageCopy>({
       lt: {
         heading: "Užsakymai suvesti, siuntos dokumentai parengti.",
-        lede: "AI agentas suveda užsakymus iš laiškų ir PDF failų į jūsų sistemą, parengia patvirtinimus klientams, CMR ir kitus siuntos dokumentus, seka krovinius ir parengia muitinės deklaracijas. Kiekvieną rezultatą patikrinu aš, o dėl nestandartinių užsakymų sprendžia jūsų vadybininkai.",
+        lede: "AI agentas suveda užsakymus iš laiškų ir PDF failų į jūsų sistemą, parengia patvirtinimus klientams, CMR važtaraščius ir kitus siuntos dokumentus, seka krovinius ir parengia muitinės deklaracijas. Kiekvieną rezultatą patikriname mes, o dėl nestandartinių užsakymų sprendžia jūsų vadybininkai.",
         send: [
           { item: "Užsakymus taip, kaip juos gaunate: el. laiškais, PDF failais ar skaičiuoklėmis", format: "El. laiškas, PDF, XLSX" },
           { item: "Kainoraščius ir klientų sąlygas", format: "XLSX, PDF" },
@@ -139,7 +139,7 @@ export const workPageList: WorkPage[] = [
         steps: [
           {
             title: "Nuskaito užsakymą",
-            body: "Agentas iš laiško, PDF failo ar skaičiuoklės nuskaito klientą, prekes, kiekius, kainas, pristatymo adresą ir datą.",
+            body: "Agentas iš laiško, PDF failo ar skaičiuoklės išrenka kliento duomenis, prekes, kiekius, kainas, pristatymo adresą ir datą.",
           },
           {
             title: "Sutikrina",
@@ -151,7 +151,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Parengia siuntos dokumentus",
-            body: "Parengia sąskaitą faktūrą, važtaraštį ir CMR, o siuntai už ES ribų ir muitinės deklaraciją pagal sąskaitą ir pakavimo lapą.",
+            body: "Parengia sąskaitą faktūrą, važtaraštį ir CMR važtaraštį. Jei siunta keliauja už ES ribų, pagal sąskaitą faktūrą ir pakavimo lapą parengia ir muitinės deklaraciją.",
           },
           {
             title: "Seka krovinius",
@@ -159,18 +159,18 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Perduoda patikrinti",
-            body: "Užsakymus ir dokumentus perduoda man kartu su neatitikimų sąrašu. Juos patikrinu, ir tik tada patvirtinimai bei pranešimai išsiunčiami klientams.",
+            body: "Užsakymus ir dokumentus kartu su neatitikimų sąrašu perduoda mums. Patvirtinimai ir pranešimai klientams išeina tik tada, kai juos patikriname.",
           },
         ],
         checks: [
           "Ar užsakymas suvestas taip, kaip klientas užsakė: prekės, kiekiai, adresas",
           "Ar kainos ir sąlygos atitinka kainoraštį ir sutartį su klientu",
-          "Ar sąskaita, važtaraštis ir CMR sutampa su užsakymu ir tarpusavyje",
-          "Ar muitinės deklaracijos prekių kodai, kiekiai ir vertės sutampa su sąskaita ir pakavimo lapu",
+          "Ar sąskaita faktūra, važtaraštis ir CMR važtaraštis sutampa su užsakymu ir tarpusavyje",
+          "Ar muitinės deklaracijos prekių kodai, kiekiai ir vertės sutampa su sąskaita faktūra ir pakavimo lapu",
         ],
         stops: [
           "Kaina ar sąlygos skiriasi nuo kainoraščio ar sutarties",
-          "Prekių neužtenka arba klientas prašo pristatymo datos, kurios negalite užtikrinti",
+          "Prekių neužtenka arba klientas prašo pristatymo datos, kurios negalite pažadėti",
           "Naujas klientas, neįprastas užsakymas ar prekė, kurios muitinės kodas neaiškus",
         ],
         signatory: {
@@ -182,7 +182,7 @@ export const workPageList: WorkPage[] = [
       },
       en: {
         heading: "Orders entered, shipping documents ready.",
-        lede: "An AI agent enters orders from emails and PDFs into your system, drafts the confirmations to customers, the CMR and other shipping documents, tracks loads and prepares customs declarations. I check every result, and your sales team decides on anything out of the ordinary.",
+        lede: "An AI agent enters orders from emails and PDFs into your system, drafts the confirmations to customers, the CMR and other shipping documents, tracks loads and prepares customs declarations. We check every result, and your sales team decides on anything out of the ordinary.",
         send: [
           { item: "Orders as you receive them: emails, PDFs, spreadsheets", format: "Email, PDF, XLSX" },
           { item: "Your price lists and customer terms", format: "XLSX, PDF" },
@@ -204,15 +204,15 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Prepares the shipping documents",
-            body: "It prepares the invoice, the delivery note and the CMR, and for a shipment leaving the EU the customs declaration, from the invoice and the packing list.",
+            body: "It prepares the invoice, the delivery note and the CMR. For a shipment leaving the EU it also prepares the customs declaration from the invoice and the packing list.",
           },
           {
             title: "Tracks the load",
-            body: "It follows where the load is and drafts a note to the customer when a delivery runs late.",
+            body: "It tracks the load and drafts a note to the customer when a delivery runs late.",
           },
           {
             title: "Hands it over for checking",
-            body: "It hands me the orders and documents with a list of mismatches. I check them, and only then do the confirmations and notes go to customers.",
+            body: "It hands us the orders and documents with a list of mismatches. Confirmations and notes go to customers only after we have checked them.",
           },
         ],
         checks: [
@@ -240,7 +240,7 @@ export const workPageList: WorkPage[] = [
       binder: "requests",
       name: localized({ lt: "Klientų užklausos", en: "Customer requests" }),
       summary: localized({
-        lt: "surūšiuoja bendrą pašto dėžutę, parengia atsakymus pagal jūsų žinių bazę, tvarko grąžinimus ir skundus pagal jūsų taisykles ir atnaujina CRM",
+        lt: "surūšiuoja laiškus bendroje pašto dėžutėje, pagal jūsų žinių bazę parengia atsakymus, tvarko grąžinimus ir skundus pagal jūsų taisykles ir atnaujina CRM",
         en: "sorts the shared inbox, drafts replies from your knowledge base, handles returns and complaints by your rules and updates the CRM",
       }),
       sectors: [sectors.trade, sectors.insurance, sectors.financial],
@@ -266,11 +266,11 @@ export const workPageList: WorkPage[] = [
     copy: localized<WorkPageCopy>({
       lt: {
         heading: "Klientų laiškai surūšiuoti, atsakymai parengti.",
-        lede: "AI agentas surūšiuoja bendrą pašto dėžutę, parengia atsakymus į įprastus klausimus pagal jūsų žinių bazę, tvarko grąžinimus ir skundus pagal jūsų taisykles ir atnaujina CRM. Kiekvieną atsakymą patikrinu aš, o sudėtingus atvejus sprendžia jūsų komanda.",
+        lede: "AI agentas surūšiuoja laiškus bendroje pašto dėžutėje, pagal jūsų žinių bazę parengia atsakymus į įprastus klausimus, tvarko grąžinimus ir skundus pagal jūsų taisykles ir atnaujina CRM. Kiekvieną atsakymą patikriname mes, o sudėtingus atvejus sprendžia jūsų komanda.",
         send: [
           { item: "Prieigą prie bendros pašto dėžutės ar užklausų sistemos", format: "El. paštas, užklausų sistema" },
-          { item: "Žinių bazę: DUK, prekių ar paslaugų aprašymus, gerus ankstesnius atsakymus", format: "PDF, DOCX, nuorodos" },
-          { item: "Grąžinimo, skundų ir kompensacijų taisykles", format: "PDF, DOCX" },
+          { item: "Žinių bazę: DUK, prekių ar paslaugų aprašymus, pavyzdinius ankstesnius atsakymus", format: "PDF, DOCX, nuorodos" },
+          { item: "Grąžinimų, skundų ir kompensacijų taisykles", format: "PDF, DOCX" },
           { item: "Prieigą prie CRM ar užsakymų sistemos, kad agentas matytų kliento istoriją", format: "Prieiga" },
         ],
         steps: [
@@ -284,11 +284,11 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Parengia atsakymą",
-            body: "Į įprastą klausimą atsakymą parengia pagal jūsų žinių bazę ir jūsų tonu. Jei žinių bazėje atsakymo nėra, laišką palieka jums.",
+            body: "Į įprastą klausimą atsakymą parengia pagal jūsų žinių bazę, laikydamasis jūsų stiliaus. Jei žinių bazėje atsakymo nėra, laišką palieka jums.",
           },
           {
             title: "Tvarko grąžinimus ir skundus",
-            body: "Patikrina, ar prašymas atitinka jūsų taisykles, ir parengia sprendimo bei atsakymo projektą. Prašymą, kurio taisyklės nenumato, perduoda jums.",
+            body: "Patikrina, ar prašymas atitinka jūsų taisykles, ir parengia sprendimo bei atsakymo projektą. Prašymą, kurio jūsų taisyklės nenumato, perduoda jums.",
           },
           {
             title: "Atnaujina CRM",
@@ -296,30 +296,30 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Perduoda patikrinti",
-            body: "Atsakymus perduoda man. Juos patikrinu, ir tik tada jie išsiunčiami klientams.",
+            body: "Atsakymus perduoda mums. Klientams jie išeina tik tada, kai juos patikriname.",
           },
         ],
         checks: [
           "Ar laiškas priskirtas tinkamai kategorijai",
           "Ar atsakymas remiasi jūsų žinių baze ir taisyklėmis, o ne spėjimu",
-          "Ar grąžinimas ar kompensacija atitinka jūsų taisykles",
-          "Ar CRM įrašas sutampa su tuo, kas atsakyta",
+          "Ar grąžinimas arba kompensacija atitinka jūsų taisykles",
+          "Ar CRM įrašas sutampa su tuo, kas klientui atsakyta",
         ],
         stops: [
           "Klientas grasina, mini teisininką ar kreipiasi į priežiūros instituciją",
-          "Prašymas neatitinka jūsų taisyklių: grąžinimas po termino, kompensacija virš nustatytos ribos",
+          "Prašymas neatitinka jūsų taisyklių: grąžinimas po termino, kompensacija, viršijanti nustatytą ribą",
           "Žinių bazėje nėra atsakymo į klausimą",
         ],
         signatory: {
           act: "Sprendžia dėl išimčių",
           who: "Jūsų klientų aptarnavimo vadovas",
-          text: "Sprendžia dėl kompensacijų virš ribos ir skundų, kurių jūsų taisyklės nenumato.",
+          text: "Sprendžia dėl kompensacijų, viršijančių ribą, ir skundų, kurių jūsų taisyklės nenumato.",
         },
         document: customerQueueDocument.lt,
       },
       en: {
         heading: "Customer emails sorted, replies drafted.",
-        lede: "An AI agent sorts the shared inbox, drafts replies to routine questions from your knowledge base, handles returns and complaints by your rules and updates the CRM. I check every reply, and your team decides the difficult cases.",
+        lede: "An AI agent sorts the shared inbox, drafts replies to routine questions from your knowledge base, handles returns and complaints by your rules and updates the CRM. We check every reply, and your team decides the difficult cases.",
         send: [
           { item: "Access to the shared inbox or the ticketing system", format: "Email, ticketing system" },
           { item: "Your knowledge base: FAQs, product or service descriptions, good past replies", format: "PDF, DOCX, links" },
@@ -349,7 +349,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Hands it over for checking",
-            body: "It hands me the replies. I check them, and only then do they go to customers.",
+            body: "It hands us the replies. They go to customers only after we have checked them.",
           },
         ],
         checks: [
@@ -377,7 +377,7 @@ export const workPageList: WorkPage[] = [
       binder: "sales",
       name: localized({ lt: "Pardavimų administravimas", en: "Sales administration" }),
       summary: localized({
-        lt: "parengia komercinius pasiūlymus pagal kainoraščius, tvarko CRM, peržiūri pirkimų dokumentus, sutikrina reikalavimus ir parengia pasiūlymus konkursams",
+        lt: "parengia komercinius pasiūlymus pagal kainoraščius, tvarko CRM, peržiūri pirkimo dokumentus, sutikrina reikalavimus ir parengia pasiūlymus konkursams",
         en: "prepares quotes from your price lists, keeps the CRM in order, reviews tender documents, checks the requirements and prepares submissions",
       }),
       sectors: [sectors.manufacturing, sectors.trade, sectors.professional],
@@ -403,9 +403,9 @@ export const workPageList: WorkPage[] = [
     copy: localized<WorkPageCopy>({
       lt: {
         heading: "Pasiūlymai parengti, reikalavimai sutikrinti.",
-        lede: "AI agentas parengia komercinius pasiūlymus pagal jūsų kainoraščius, tvarko CRM, peržiūri viešųjų ir privačių pirkimų dokumentus, sutikrina kiekvieną reikalavimą ir parengia pasiūlymą. Kiekvieną rezultatą patikrinu aš, o pasiūlymą pasirašo ir pateikia jūsų atsakingas asmuo.",
+        lede: "AI agentas parengia komercinius pasiūlymus pagal jūsų kainoraščius, tvarko CRM, peržiūri viešųjų ir privačių pirkimų dokumentus, sutikrina kiekvieną reikalavimą ir parengia pasiūlymą. Kiekvieną rezultatą patikriname mes, o pasiūlymą pasirašo ir pateikia jūsų atsakingas asmuo.",
         send: [
-          { item: "Klientų užklausas ir pirkimų dokumentus, pagal kuriuos rengiamas pasiūlymas", format: "El. laiškas, PDF, DOCX" },
+          { item: "Klientų užklausas ir pirkimo dokumentus, pagal kuriuos rengiamas pasiūlymas", format: "El. laiškas, PDF, DOCX" },
           { item: "Kainoraščius, nuolaidų taisykles ir pasiūlymų šablonus", format: "XLSX, DOCX" },
           { item: "Dokumentus, kurių dažniausiai prašoma konkursuose: pažymas, ankstesnes sutartis, specialistų CV", format: "PDF" },
           { item: "Prieigą prie CRM, kurią jau naudojate", format: "Prieiga" },
@@ -417,7 +417,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Sudaro reikalavimų sąrašą",
-            body: "Kiekvieną reikalavimą susieja su dokumentu, kuris jį įrodo, ir pažymi, ko trūksta.",
+            body: "Kiekvieną reikalavimą susieja su atitiktį įrodančiu dokumentu ir pažymi, ko trūksta.",
           },
           {
             title: "Parengia pasiūlymą",
@@ -429,18 +429,18 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Perduoda patikrinti",
-            body: "Pasiūlymą ir reikalavimų sąrašą perduoda man. Patikrinu ir grąžinu jums.",
+            body: "Pasiūlymą ir reikalavimų sąrašą perduoda mums. Patikriname ir grąžiname jums.",
           },
         ],
         checks: [
           "Ar kiekvienam pirkimo reikalavimui yra jį įrodantis dokumentas",
           "Ar kainos ir nuolaidos atitinka kainoraštį ir jūsų taisykles",
-          "Ar pasiūlymas atitinka pirkimo formą ir pateikimo terminą",
+          "Ar pasiūlymas atitinka pirkimo formą ir ar nepraleistas pateikimo terminas",
           "Ar CRM įrašai nesikartoja ir sutampa su pasiūlymu",
         ],
         stops: [
           "Reikalavimo neatitinkate arba trūksta dokumento, kurį turite gauti patys",
-          "Kaina mažesnė už jūsų nustatytą ribą arba nuolaida didesnė, nei leidžia taisyklės",
+          "Kaina mažesnė už jūsų nustatytą ribą arba nuolaida didesnė, nei leidžia jūsų taisyklės",
           "Reikia nuspręsti, ar apskritai dalyvauti konkurse",
         ],
         signatory: {
@@ -452,7 +452,7 @@ export const workPageList: WorkPage[] = [
       },
       en: {
         heading: "Quotes prepared, requirements checked.",
-        lede: "An AI agent prepares quotes from your price lists, keeps the CRM in order, reviews public and private tender documents, checks every requirement and prepares the submission. I check every result, and the person responsible at your company signs and submits it.",
+        lede: "An AI agent prepares quotes from your price lists, keeps the CRM in order, reviews public and private tender documents, checks every requirement and prepares the submission. We check every result, and the person responsible at your company signs and submits it.",
         send: [
           { item: "The customer enquiries and tender documents a quote answers", format: "Email, PDF, DOCX" },
           { item: "Your price lists, discount rules and quote templates", format: "XLSX, DOCX" },
@@ -470,7 +470,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Prepares the quote",
-            body: "It prices the work from your price list and discount rules and fills in your template or the tender forms.",
+            body: "It works out the price from your price list and discount rules and fills in your template or the tender forms.",
           },
           {
             title: "Updates the CRM",
@@ -478,7 +478,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Hands it over for checking",
-            body: "It hands me the quote and the requirements list. I check them and send them back to you.",
+            body: "It hands us the quote and the requirements list. We check them and send them back to you.",
           },
         ],
         checks: [
@@ -531,31 +531,31 @@ export const workPageList: WorkPage[] = [
     }),
     copy: localized<WorkPageCopy>({
       lt: {
-        heading: "Finansų darbas, atliktas ir patikrintas kas mėnesį.",
-        lede: "AI agentas suveda pirminius dokumentus, sutikrina gaunamas sąskaitas su užsakymais, suderina banko išrašus, apskaičiuoja darbo užmokestį, primena klientams apie pradelstus mokėjimus ir parengia PVM deklaraciją bei mėnesio ataskaitas. Kiekvieną rezultatą patikrinu aš, o deklaracijas ir ataskaitas tvirtina jūsų atsakingas asmuo.",
+        heading: "Apskaita sutvarkyta ir patikrinta kas mėnesį.",
+        lede: "AI agentas suveda pirminius dokumentus, sutikrina gaunamas sąskaitas su užsakymais, suderina banko išrašus, apskaičiuoja darbo užmokestį, primena klientams apie pradelstus mokėjimus ir parengia PVM deklaraciją bei mėnesio ataskaitas. Kiekvieną rezultatą patikriname mes, o deklaracijas ir ataskaitas tvirtina jūsų atsakingas asmuo.",
         send: [
-          { item: "Pirkimo ir pardavimo sąskaitas faktūras: PDF failus, nuotraukas ar e. sąskaitas, kaip jas gaunate dabar", format: "PDF, JPG, e. sąskaita" },
+          { item: "Pirkimo ir pardavimo sąskaitas faktūras: PDF failus, nuotraukas ar e. sąskaitas, tokias, kokias gaunate dabar", format: "PDF, JPG, e. sąskaita" },
           { item: "Mėnesio banko išrašus", format: "PDF, CSV, XML" },
-          { item: "Darbo laiko žiniaraščius ir mėnesio pokyčius: priimtus ir atleistus darbuotojus, atostogas, ligas, priedus", format: "XLSX, el. laiškas" },
+          { item: "Darbo laiko žiniaraščius ir mėnesio pokyčius: priimtus ir atleistus darbuotojus, atostogas, nedarbingumą, premijas", format: "XLSX, el. laiškas" },
           { item: "Biudžetą ir ataskaitų formą, kurią nori matyti vadovybė", format: "XLSX, PPTX" },
           { item: "Prieigą prie apskaitos ir darbo užmokesčio sistemų, kurias jau naudojate", format: "Prieiga" },
         ],
         steps: [
           {
             title: "Suveda dokumentus",
-            body: "Agentas nuskaito kiekvieną sąskaitą ir kitą pirminį dokumentą ir suveda įrašą į jūsų apskaitos sistemą pagal jūsų sąskaitų planą.",
+            body: "Agentas nuskaito kiekvieną sąskaitą faktūrą ir kitą pirminį dokumentą ir užregistruoja jį jūsų apskaitos sistemoje pagal jūsų sąskaitų planą.",
           },
           {
             title: "Sutikrina sąskaitas su užsakymais",
-            body: "Gautą sąskaitą sutikrina su užsakymu ir prekių gavimo dokumentu ir patikrina, ar ji nebuvo gauta anksčiau.",
+            body: "Gautą sąskaitą faktūrą sutikrina su užsakymu bei prekių gavimo dokumentu ir patikrina, ar tokia sąskaita nebuvo gauta anksčiau.",
           },
           {
-            title: "Suderina banką ir primena apie skolas",
+            title: "Suderina banko išrašus ir primena apie skolas",
             body: "Kiekvieną banko operaciją susieja su dokumentu, o klientams, kurių mokėjimai vėluoja, parengia priminimus pagal jūsų tvarką.",
           },
           {
             title: "Apskaičiuoja darbo užmokestį",
-            body: "Pagal žiniaraščius ir sutarčių sąlygas apskaičiuoja darbo užmokestį, atostoginius, GPM ir „Sodros“ įmokas ir parengia pranešimus.",
+            body: "Pagal žiniaraščius ir sutarčių sąlygas apskaičiuoja darbo užmokestį, atostoginius, GPM ir „Sodros“ įmokas ir parengia deklaracijas.",
           },
           {
             title: "Parengia deklaracijas ir ataskaitas",
@@ -563,31 +563,31 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Perduoda patikrinti",
-            body: "Viską perduoda man kartu su neaiškių vietų sąrašu. Patikrinu ir grąžinu jums.",
+            body: "Viską perduoda mums kartu su neaiškumų sąrašu. Patikriname ir grąžiname jums.",
           },
         ],
         checks: [
           "Ar kiekvienas įrašas atitinka dokumentą: sumos, datos, PVM tarifas ir kodas",
-          "Ar nė viena sąskaita neužregistruota du kartus, o banko likutis sutampa su apskaitos likučiu",
+          "Ar nė viena sąskaita neužregistruota du kartus ir ar banko likutis sutampa su apskaitos likučiu",
           "Ar darbo užmokestis, GPM ir „Sodros“ įmokos apskaičiuoti pagal galiojančius tarifus ir sutarčių sąlygas",
           "Ar deklaracijų ir ataskaitų sumos sutampa su apskaitos registrais",
         ],
         stops: [
           "Operacijai reikia sprendimo, kurio jūsų taisyklės nenumato, pavyzdžiui, kaip apskaityti naujos rūšies išlaidas",
           "Sąskaita nesutampa su užsakymu arba pasikeitė tiekėjo banko sąskaita",
-          "Nuokrypio negalima paaiškinti įrašais arba reikia profesinio vertinimo: atidėjinių, vertės sumažėjimo",
+          "Nuokrypio negalima paaiškinti įrašais arba reikia profesinio sprendimo, pavyzdžiui, dėl atidėjinių ar vertės sumažėjimo",
           "Įrašas keistų jau uždarytą laikotarpį",
         ],
         signatory: {
           act: "Tvirtina ir pateikia",
           who: "Jūsų vyriausiasis buhalteris ar finansų vadovas",
-          text: "Tvirtina mokėjimus, darbo užmokesčio žiniaraštį ir ataskaitas, pateikia deklaracijas VMI ir „Sodrai“.",
+          text: "Tvirtina mokėjimus, darbo užmokesčio žiniaraštį ir ataskaitas ir pateikia deklaracijas VMI bei „Sodrai“.",
         },
         document: bookkeepingDocument.lt,
       },
       en: {
         heading: "The finance work, done and checked every month.",
-        lede: "An AI agent enters your source documents, matches incoming invoices to orders, reconciles the bank, runs payroll, reminds customers about overdue payments and prepares the VAT return and the month-end reports. I check every result, and the person responsible at your company approves the returns and reports.",
+        lede: "An AI agent enters your source documents, matches incoming invoices to orders, reconciles the bank, runs payroll, reminds customers about overdue payments and prepares the VAT return and the month-end reports. We check every result, and the person responsible at your company approves the returns and reports.",
         send: [
           { item: "Purchase and sales invoices: PDFs, photos or e-invoices, however they reach you today", format: "PDF, JPG, e-invoice" },
           { item: "The month’s bank statements", format: "PDF, CSV, XML" },
@@ -606,7 +606,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Reconciles the bank and chases payments",
-            body: "It matches every bank transaction to a document, and drafts reminders, by your rules, to customers whose payments are late.",
+            body: "It matches every bank transaction to a document and, following your rules, drafts reminders to customers whose payments are late.",
           },
           {
             title: "Runs payroll",
@@ -618,7 +618,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Hands it over for checking",
-            body: "It hands me everything with a list of what is unclear. I check it and send it back to you.",
+            body: "It hands us everything with a list of what is unclear. We check it and send it back to you.",
           },
         ],
         checks: [
@@ -673,11 +673,11 @@ export const workPageList: WorkPage[] = [
     copy: localized<WorkPageCopy>({
       lt: {
         heading: "Sutartys, įsakymai ir žiniaraščiai parengti.",
-        lede: "AI agentas parengia darbo sutartis, įsakymus ir pranešimus „Sodrai“, tvarko darbo laiko žiniaraščius, atostogų apskaitą ir naujų darbuotojų dokumentus. Kiekvieną rezultatą patikrinu aš, o dokumentus pasirašo jūsų vadovas.",
+        lede: "AI agentas parengia darbo sutartis, įsakymus ir pranešimus „Sodrai“, tvarko darbo laiko žiniaraščius, atostogų apskaitą ir naujų darbuotojų dokumentus. Kiekvieną rezultatą patikriname mes, o dokumentus pasirašo jūsų vadovas.",
         send: [
           { item: "Naujo darbuotojo duomenis ir sutarties sąlygas: pareigas, darbo užmokestį, darbo laiko režimą", format: "El. laiškas, anketa" },
           { item: "Sutarčių, įsakymų ir pranešimų šablonus, jei juos turite", format: "DOCX" },
-          { item: "Darbo laiko duomenis ir prašymus dėl atostogų", format: "XLSX, CSV, el. laiškas" },
+          { item: "Darbo laiko duomenis ir prašymus suteikti atostogas", format: "XLSX, CSV, el. laiškas" },
           { item: "Prieigą prie personalo sistemos, kurią jau naudojate", format: "Prieiga" },
         ],
         steps: [
@@ -687,42 +687,42 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Parengia sutartį ir įsakymą",
-            body: "Pagal jūsų šablonus parengia darbo sutartį, įsakymą dėl priėmimo ir lapą, kuriuo darbuotojas supažindinamas su darbo tvarka.",
+            body: "Pagal jūsų šablonus parengia darbo sutartį, įsakymą dėl priėmimo į darbą ir supažindinimo su darbo tvarkos taisyklėmis lapą.",
           },
           {
             title: "Parengia pranešimą „Sodrai“",
-            body: "Parengia pranešimą apie priimtą ar atleistą darbuotoją pagal sutarties duomenis.",
+            body: "Pagal sutarties duomenis parengia pranešimą apie darbuotojo priėmimą ar atleidimą.",
           },
           {
             title: "Tvarko žiniaraščius ir atostogas",
-            body: "Sudaro darbo laiko žiniaraščius, registruoja atostogas ir skaičiuoja, kiek atostogų dienų liko.",
+            body: "Sudaro darbo laiko žiniaraščius, registruoja atostogas ir skaičiuoja, kiek liko nepanaudotų atostogų dienų.",
           },
           {
             title: "Perduoda patikrinti",
-            body: "Dokumentus perduoda man kartu su sąrašu, ko dar trūksta. Patikrinu ir grąžinu jums pasirašyti.",
+            body: "Dokumentus perduoda mums kartu su sąrašu, ko dar trūksta. Patikriname ir grąžiname jums pasirašyti.",
           },
         ],
         checks: [
           "Ar sutarties sąlygos sutampa su tuo, dėl ko susitarėte: pareigos, darbo užmokestis, darbo laikas",
           "Ar pranešimo „Sodrai“ duomenys sutampa su sutartimi",
-          "Ar žiniaraščiai sutampa su atostogų ir ligos duomenimis",
+          "Ar žiniaraščiai sutampa su atostogų ir nedarbingumo duomenimis",
           "Ar naujo darbuotojo byloje yra visi jūsų tvarkos reikalaujami dokumentai",
         ],
         stops: [
           "Sąlyga, kurios jūsų šablonai nenumato, pavyzdžiui, nekonkuravimo susitarimas",
-          "Darbuotojas užsienietis, ir jam reikia leidimo dirbti",
+          "Darbuotojas užsienietis, kuriam reikia leidimo dirbti",
           "Atleidimas darbdavio iniciatyva ar ginčas su darbuotoju",
         ],
         signatory: {
           act: "Pasirašo",
           who: "Jūsų įmonės vadovas ar įgaliotas asmuo",
-          text: "Pasirašo darbo sutartį ir įsakymus ir pateikia pranešimą „Sodrai“.",
+          text: "Pasirašo darbo sutartį bei įsakymus ir pateikia pranešimą „Sodrai“.",
         },
         document: onboardingDocument.lt,
       },
       en: {
         heading: "Contracts, orders and timesheets prepared.",
-        lede: "An AI agent drafts employment contracts, orders and Sodra notifications, and keeps the timesheets, leave records and onboarding paperwork. I check every result, and your manager signs.",
+        lede: "An AI agent drafts employment contracts, orders and Sodra notifications, and keeps the timesheets, leave records and onboarding paperwork. We check every result, and your manager signs.",
         send: [
           { item: "The new employee’s details and the agreed terms: role, pay, working hours", format: "Email, form" },
           { item: "Your contract, order and notice templates, if you have them", format: "DOCX" },
@@ -736,7 +736,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Drafts the contract and the order",
-            body: "From your templates it drafts the employment contract, the hiring order and the sheet that introduces the employee to your work rules.",
+            body: "From your templates it drafts the employment contract, the hiring order and the sheet on which the employee acknowledges your work rules.",
           },
           {
             title: "Prepares the Sodra notice",
@@ -744,11 +744,11 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Keeps the timesheets and leave",
-            body: "It builds the timesheets, records holidays and counts the days of leave left.",
+            body: "It draws up the timesheets, records holidays and counts the days of leave left.",
           },
           {
             title: "Hands it over for checking",
-            body: "It hands me the documents with a list of what is still missing. I check them and send them back to you to sign.",
+            body: "It hands us the documents with a list of what is still missing. We check them and send them back to you to sign.",
           },
         ],
         checks: [
@@ -776,7 +776,7 @@ export const workPageList: WorkPage[] = [
       binder: "compliance",
       name: localized({ lt: "Atitiktis ir patikros", en: "Compliance and checks" }),
       summary: localized({
-        lt: "atlieka pirminę KYC ir AML peržiūrą, sankcijų ir PEP patikras, tikrina sutartis pagal jūsų taisykles ir draudimo žalų dokumentus; galutinį sprendimą priima jūsų atsakingas asmuo",
+        lt: "atlieka pirminę KYC ir AML peržiūrą, sankcijų ir PEP patikras, tikrina sutartis pagal jūsų taisykles ir žalų dokumentus pagal draudimo sąlygas; galutinį sprendimą priima jūsų atsakingas asmuo",
         en: "does the first KYC and AML review and the sanctions and PEP screening, and checks contracts against your playbook and claim documents against the policy; the final call stays with your own people",
       }),
       sectors: [sectors.financial, sectors.insurance, sectors.professional],
@@ -802,11 +802,11 @@ export const workPageList: WorkPage[] = [
     copy: localized<WorkPageCopy>({
       lt: {
         heading: "Patikros atliktos, galutinis sprendimas lieka jums.",
-        lede: "AI agentas atlieka pirminę KYC bylų peržiūrą, tikrina klientus pagal sankcijų ir PEP sąrašus, peržiūri operacijų įspėjimus, sutartis pagal jūsų taisykles ir draudimo žalų dokumentus. Kiekvieną rezultatą patikrinu aš, o galutinį sprendimą priima jūsų atsakingas asmuo.",
+        lede: "AI agentas atlieka pirminę KYC bylų peržiūrą, tikrina klientus pagal sankcijų ir PEP sąrašus, peržiūri operacijų stebėsenos įspėjimus ir draudimo žalų dokumentus, o sutartis palygina su jūsų taisyklėmis. Kiekvieną rezultatą patikriname mes, o galutinį sprendimą priima jūsų atsakingas asmuo.",
         send: [
           { item: "Klientų bylas, sutartis ar žalų dokumentus, kuriuos reikia patikrinti", format: "PDF, JPG, DOCX" },
           { item: "Jūsų politiką ir taisykles: KYC ir AML tvarką, sutarčių reikalavimus, draudimo sąlygas", format: "PDF, DOCX" },
-          { item: "Operacijų stebėsenos įspėjimus, jei jie įeina į darbą", format: "CSV, XLSX" },
+          { item: "Operacijų stebėsenos įspėjimus, jei juos irgi reikia peržiūrėti", format: "CSV, XLSX" },
           { item: "Prieigą prie sistemos, kurią jau naudojate", format: "Prieiga" },
         ],
         steps: [
@@ -832,31 +832,31 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Perduoda patikrinti",
-            body: "Išvadas perduoda man. Patikrinu jas ir perduodu jūsų atsakingam asmeniui.",
+            body: "Išvadas perduoda mums. Patikriname jas ir perduodame jūsų atsakingam asmeniui.",
           },
         ],
         checks: [
           "Ar byloje nieko netrūksta ir ar dokumentai galioja",
-          "Ar sankcijų ar PEP sutapimas tikras, ar tik panašus vardas",
-          "Ar kiekvienas sutarties nukrypimas pažymėtas kartu su jūsų taisykle, kuriai jis prieštarauja",
+          "Ar sankcijų arba PEP sutapimas tikras, ar tik panašus vardas",
+          "Ar prie kiekvieno sutarties nukrypimo nurodyta jūsų taisyklė, kuriai jis prieštarauja",
           "Ar išvada pagrįsta dokumentais ir atitinka jūsų politiką",
         ],
         stops: [
           "Kiekvienas sprendimas priimti klientą, jį atmesti ar nutraukti su juo dalykinius santykius",
-          "Tikras ar galimas sankcijų ar PEP sutapimas",
+          "Tikras ar galimas sankcijų arba PEP sutapimas",
           "Įtartina operacija: ar pranešti FNTT, sprendžia jūsų atitikties pareigūnas",
           "Sutarties sąlyga, kurios jūsų taisyklės nenumato, ar žala, kurią turi įvertinti ekspertas",
         ],
         signatory: {
           act: "Sprendžia",
           who: "Jūsų atitikties pareigūnas, teisininkas ar žalų ekspertas",
-          text: "Galutinis sprendimas dėl kiekvieno kliento, sutarties ar žalos lieka jam.",
+          text: "Galutinį sprendimą dėl kiekvieno kliento, sutarties ar žalos priima jis.",
         },
         document: kycNoteDocument.lt,
       },
       en: {
         heading: "Checks done first; the final call is yours.",
-        lede: "An AI agent does the first review of KYC files, screens customers against sanctions and PEP lists, and reviews transaction alerts, contracts against your playbook and insurance claim documents. I check every result, and the responsible person at your company makes the final decision.",
+        lede: "An AI agent does the first review of KYC files, screens customers against sanctions and PEP lists, and reviews transaction alerts, contracts against your playbook and insurance claim documents. We check every result, and the responsible person at your company makes the final decision.",
         send: [
           { item: "The customer files, contracts or claim documents to be checked", format: "PDF, JPG, DOCX" },
           { item: "Your policies and rules: the KYC and AML policy, your contract playbook, the policy wordings", format: "PDF, DOCX" },
@@ -886,7 +886,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Hands it over for checking",
-            body: "It hands me the findings. I check them and pass them to the responsible person at your company.",
+            body: "It hands us the findings. We check them and pass them to the responsible person at your company.",
           },
         ],
         checks: [
@@ -921,7 +921,7 @@ export const workFunctions: WorkFunction[] = workPageList.map((page) => page.wor
 export const workPages: Localized<PageRecord>[] = workPageList.map((page) => page.record);
 
 /* The subject of the trial mail from a function page: the trial, then the
- * function, so the founder's first line says which work the reader wants
+ * function, so the first line we read says which work the reader wants
  * and the click is counted under it. */
 export function workTrialSubject(locale: Locale, item: WorkFunction): string {
   return `${trial[locale].subject}: ${item.name[locale]}`;

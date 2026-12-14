@@ -3,7 +3,6 @@ import { type LegalCopy, LegalDocument } from "@/components/pages/legal-document
 import {
   company,
   contactEmail,
-  founder,
   imprintPage,
   type Locale,
   localized,
@@ -101,8 +100,8 @@ const copy = localized<LegalCopy>({
         title: "Kas juos mato",
         body: [
           <>
-            Juos mato {founder}, kuris patikrina kiekvieną rezultatą prieš grąžindamas jį
-            jums, ir paslaugų teikėjai, kurių infrastruktūroje atliekamas darbas: Europos
+            Juos mato mūsų specialistas, kuris patikrina kiekvieną rezultatą prieš grąžinant
+            jį jums, ir paslaugų teikėjai, kurių infrastruktūroje atliekamas darbas: Europos
             serverių, kuriuose veikia agentas, teikėjas ir AWS, per kurią pasiekiamas modelis.
             Niekam kitam jų neperduodame.
           </>,
@@ -127,7 +126,7 @@ const copy = localized<LegalCopy>({
         title: "Ką svetainė skaičiuoja",
         body: [
           <>
-            Apsilankymus svetainė skaičiuoja su „Vercel Web Analytics“. Duomenis tvarko
+            Apsilankymus svetainė skaičiuoja naudodama „Vercel Web Analytics“. Duomenis tvarko
             Vercel Inc., bendrovė, kuri ir talpina svetainę. Skaitiklis nenaudoja slapukų,
             nieko nesaugo jūsų įrenginyje ir nesuteikia jums jokio identifikatoriaus:
             apsilankymas susiejamas su gaunamos užklausos maišos reikšme, kuri po 24 valandų
@@ -141,7 +140,7 @@ const copy = localized<LegalCopy>({
           </>,
           <>
             Skaitiklis įkeliamas iš pačios svetainės adreso, todėl jūsų naršyklė
-            nesikreipia į jokį trečiosios šalies serverį. Čia nėra nei reklamos tinklų, nei
+            nesikreipia į jokį trečiosios šalies serverį. Svetainėje nėra nei reklamos tinklų, nei
             sekimo pikselių. Kadangi jūsų įrenginyje nieko nesaugoma, svetainė neprašo
             sutikimo ir nerodo slapukų juostos.
           </>,
@@ -169,7 +168,7 @@ const copy = localized<LegalCopy>({
           </>,
           <>
             Jūsų laišką tvarkome, nes to reikia, kad jūsų prašymu imtumėmės veiksmų prieš
-            sudarant sutartį. Parašėte norėdami gauti atsakymą, ir laišką naudojame būtent tam.
+            sudarant sutartį. Parašėte norėdami gauti atsakymą, o laišką ir naudojame būtent tam.
           </>,
         ],
       },
@@ -281,7 +280,7 @@ const copy = localized<LegalCopy>({
         title: "Who sees them",
         body: [
           <>
-            {founder}, who checks every result before it goes back to you, and the
+            Our specialist who checks every result before it goes back to you, and the
             providers the work runs on: the host of the European servers the agent runs on,
             and AWS, through which the model is reached. Nobody else receives them.
           </>,

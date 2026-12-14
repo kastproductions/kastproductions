@@ -1,6 +1,6 @@
 # KastProductions
 
-KastProductions delivers finished repetitive work to Lithuanian companies in any sector. An AI agent does most of the work, and the founder checks every result and answers for it. This glossary fixes the words the site, the code and the outreach use, so no sentence leaves a reader guessing what is sold.
+KastProductions delivers finished repetitive work to Lithuanian companies in any sector. An AI agent does most of the work, a person on our side checks every result, and the company answers for it. This glossary fixes the words the site, the code and the outreach use, so no sentence leaves a reader guessing what is sold.
 
 ## The offer
 
@@ -29,8 +29,8 @@ The AI that does most of a client's **work**. It is the means, never what is sol
 _Avoid_: bot, AI employee, robot, assistant, standing agent
 
 **Checker**:
-The person who checks every result before it goes back to the client, and answers for it. Today that is the founder, Karolis Stulgys.
-_Avoid_: reviewer, QA, human in the loop, operator
+The person on our side who checks every result before it goes back to the client. The company answers for the result, so the site names the checker as the company: "Patikrino: KastProductions" / "Checked by: KastProductions" on every checker's line, in every signature row and in every example document (`checker` in the content module), never a person's name.
+_Avoid_: reviewer, QA, human in the loop, operator; a person's name on the checker's line
 
 **Signatory**:
 The person at the client who keeps a sign-off the law or the client's own rules put on a person: the tax specialist on a return, the compliance officer on a KYC decision, the lawyer on a contract. The agent prepares, the **checker** checks, and the signatory signs.
