@@ -12,7 +12,8 @@ import { type Localized, localized } from "./locale";
  *
  * The rules every document keeps:
  *
- * - Nobody in it is real but the checker. The companies are UAB „Pavyzdys“,
+ * - Nothing in it is real but the checker, which is the company
+ *   (`checker`, "KastProductions"). The companies are UAB „Pavyzdys“,
  *   UAB „Jūsų įmonė“ and UAB „Naujas klientas“, the people Vardenis
  *   Pavardenis and Vardenė Pavardenė, the Lithuanian placeholder names.
  * - A company code or VAT code is one repeated digit (111111111,

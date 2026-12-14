@@ -112,11 +112,11 @@ components:
 
 **Creative North Star: "Shelf"**
 
-The site sells finished repetitive work that a named person checks and answers for, to an operations, service, sales, HR or finance lead at a Lithuanian company in any sector (ADR-0012). Every one of those offices keeps that work in lever-arch binders on a shelf, one binder for each kind of work, the kind written on a label down the spine. The design is built from that object (ADR-0013 records the choice and the three designs it replaced).
+The site sells finished repetitive work that a person on our side checks and the company answers for, to an operations, service, sales, HR or finance lead at a Lithuanian company in any sector (ADR-0012). Every one of those offices keeps that work in lever-arch binders on a shelf, one binder for each kind of work, the kind written on a label down the spine. The design is built from that object (ADR-0013 records the choice and the three designs it replaced).
 
 The home page stands the six functions on a shelf straight under the first screen: six binder spines, each in its own colour, a white label window with the function's name printed up the spine in the condensed cut, the finger hole near the foot, a black shelf board under them, and on the shelf edge under each binder the sectors where that work repeats. A spine is the link to its function's page, and that page opens on the same binder lying flat across the top, so the reader finds the colour they pulled.
 
-Two inks say who did what. Black is print: what the agent prepares, every heading, rule and button. Ballpoint blue is the person: the checker's tick, his line and name, and his signature line. This is the offer itself (an agent prepares, a person checks), told by colour.
+Two inks say who did what. Black is print: what the agent prepares, every heading, rule and button. Ballpoint blue is the person: the checker's tick, the checker's line and name, and the checker's signature line. This is the offer itself (an agent prepares, a person checks), told by colour.
 
 The tone is plain and exact, like a well-kept office. Nothing floats, glows or rounds off, except the finger hole. There is one theme, and it is light.
 
@@ -139,7 +139,7 @@ Breaking one is a bug. `tests/anti-slop.test.ts` holds the ones the built HTML c
 4. No all-caps labels, no eyebrows over headings, no middle-dot meta strings, no arrow appended to a button. A section has no number in front of it; only a real sequence (a function's steps) is numbered.
 5. Full-bleed bands only for the shelf and the closing trial, both on the shelf grey.
 6. Body copy at 17px or larger; secondary copy is never lighter than 4.5:1 on paper or shelf.
-7. Every example is a real-looking document with plausible Lithuanian structure and no real company or person except Karolis as the checker, labelled "Pavyzdys" / "Example" in small sans, lying as white paper on the grey desk.
+7. Every example is a real-looking document with plausible Lithuanian structure and no real company or person; the checker's line names the company ("Patikrino: KastProductions"), labelled "Pavyzdys" / "Example" in small sans, lying as white paper on the grey desk.
 
 ## Colors
 
@@ -199,7 +199,7 @@ Content sits in `wrap` (at most 85rem inside margins of 20–56px) on `grid-page
 5. Who checks and who signs: the statement left and a day's work log on the desk right, then the signature row (the checker's line and name in ballpoint).
 6. Data: one statement under a small heading.
 7. Price: a two-column ledger table closed by a double rule and a total in words. No number.
-8. Behind it: Karolis's statement, the companies as a run-in list, one reference as a pull quote with a square portrait.
+8. Behind it: the company's statement and the founder by name and role, the companies from his software career as a run-in list, one reference as a pull quote with a square portrait.
 9. Questions: the label left, the accordion right between black rules.
 10. Closing trial: full-bleed shelf grey, the heading at display size, the trial.
 
@@ -209,7 +209,7 @@ Content sits in `wrap` (at most 85rem inside margins of 20–56px) on `grid-page
 2. Hero: the back link, heading, lede and trial; the function's own document on the desk right, its ballpoint ticks the page's one entrance.
 3. What you send: a list of enclosures, the form each comes in as a plain tag.
 4. What the agent does: a numbered sequence under black rules.
-5. What I check: the checker's list on a sheet on the desk, a ballpoint tick beside each line.
+5. What we check: the checker's list on a sheet on the desk, a ballpoint tick beside each line.
 6. Where it stops: the cases on rules, then the signature row.
 7. The price rule as one statement, then the closing block.
 
@@ -230,7 +230,7 @@ Breakpoints: `sm` 35.0625rem, `md` 55.0625rem (the binders stand up), `lg` 67.56
 
 ## Motion
 
-One entrance a page at most. On the home page the six binders come down onto the shelf one after another (`animate-shelve`, staggered through `--shelve-delay`, inside the shelf's `data-entrance`). On a function page the checker's ticks draw themselves on the hero document, ending on "Patikrino: Karolis Stulgys" (`animate-tick` through `--tick-delay`). At rest, and with `prefers-reduced-motion: reduce` (which turns every animation off), everything stands in place. A binder rises a little under the reader's pointer or focus. Nothing else moves unless a reader asks it to.
+One entrance a page at most. On the home page the six binders come down onto the shelf one after another (`animate-shelve`, staggered through `--shelve-delay`, inside the shelf's `data-entrance`). On a function page the checker's ticks draw themselves on the hero document, ending on "Patikrino: KastProductions" (`animate-tick` through `--tick-delay`). At rest, and with `prefers-reduced-motion: reduce` (which turns every animation off), everything stands in place. A binder rises a little under the reader's pointer or focus. Nothing else moves unless a reader asks it to.
 
 ## Do's and don'ts
 

@@ -129,7 +129,7 @@ export const workPageList: WorkPage[] = [
     copy: localized<WorkPageCopy>({
       lt: {
         heading: "Užsakymai suvesti, siuntos dokumentai parengti.",
-        lede: "AI agentas suveda užsakymus iš laiškų ir PDF failų į jūsų sistemą, parengia patvirtinimus klientams, CMR ir kitus siuntos dokumentus, seka krovinius ir parengia muitinės deklaracijas. Kiekvieną rezultatą patikrinu aš, o dėl nestandartinių užsakymų sprendžia jūsų vadybininkai.",
+        lede: "AI agentas suveda užsakymus iš laiškų ir PDF failų į jūsų sistemą, parengia patvirtinimus klientams, CMR ir kitus siuntos dokumentus, seka krovinius ir parengia muitinės deklaracijas. Kiekvieną rezultatą patikriname mes, o dėl nestandartinių užsakymų sprendžia jūsų vadybininkai.",
         send: [
           { item: "Užsakymus taip, kaip juos gaunate: el. laiškais, PDF failais ar skaičiuoklėmis", format: "El. laiškas, PDF, XLSX" },
           { item: "Kainoraščius ir klientų sąlygas", format: "XLSX, PDF" },
@@ -159,7 +159,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Perduoda patikrinti",
-            body: "Užsakymus ir dokumentus perduoda man kartu su neatitikimų sąrašu. Juos patikrinu, ir tik tada patvirtinimai bei pranešimai išsiunčiami klientams.",
+            body: "Užsakymus ir dokumentus perduoda mums kartu su neatitikimų sąrašu. Juos patikriname, ir tik tada patvirtinimai bei pranešimai išsiunčiami klientams.",
           },
         ],
         checks: [
@@ -182,7 +182,7 @@ export const workPageList: WorkPage[] = [
       },
       en: {
         heading: "Orders entered, shipping documents ready.",
-        lede: "An AI agent enters orders from emails and PDFs into your system, drafts the confirmations to customers, the CMR and other shipping documents, tracks loads and prepares customs declarations. I check every result, and your sales team decides on anything out of the ordinary.",
+        lede: "An AI agent enters orders from emails and PDFs into your system, drafts the confirmations to customers, the CMR and other shipping documents, tracks loads and prepares customs declarations. We check every result, and your sales team decides on anything out of the ordinary.",
         send: [
           { item: "Orders as you receive them: emails, PDFs, spreadsheets", format: "Email, PDF, XLSX" },
           { item: "Your price lists and customer terms", format: "XLSX, PDF" },
@@ -212,7 +212,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Hands it over for checking",
-            body: "It hands me the orders and documents with a list of mismatches. I check them, and only then do the confirmations and notes go to customers.",
+            body: "It hands us the orders and documents with a list of mismatches. We check them, and only then do the confirmations and notes go to customers.",
           },
         ],
         checks: [
@@ -266,7 +266,7 @@ export const workPageList: WorkPage[] = [
     copy: localized<WorkPageCopy>({
       lt: {
         heading: "Klientų laiškai surūšiuoti, atsakymai parengti.",
-        lede: "AI agentas surūšiuoja bendrą pašto dėžutę, parengia atsakymus į įprastus klausimus pagal jūsų žinių bazę, tvarko grąžinimus ir skundus pagal jūsų taisykles ir atnaujina CRM. Kiekvieną atsakymą patikrinu aš, o sudėtingus atvejus sprendžia jūsų komanda.",
+        lede: "AI agentas surūšiuoja bendrą pašto dėžutę, parengia atsakymus į įprastus klausimus pagal jūsų žinių bazę, tvarko grąžinimus ir skundus pagal jūsų taisykles ir atnaujina CRM. Kiekvieną atsakymą patikriname mes, o sudėtingus atvejus sprendžia jūsų komanda.",
         send: [
           { item: "Prieigą prie bendros pašto dėžutės ar užklausų sistemos", format: "El. paštas, užklausų sistema" },
           { item: "Žinių bazę: DUK, prekių ar paslaugų aprašymus, gerus ankstesnius atsakymus", format: "PDF, DOCX, nuorodos" },
@@ -296,7 +296,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Perduoda patikrinti",
-            body: "Atsakymus perduoda man. Juos patikrinu, ir tik tada jie išsiunčiami klientams.",
+            body: "Atsakymus perduoda mums. Juos patikriname, ir tik tada jie išsiunčiami klientams.",
           },
         ],
         checks: [
@@ -319,7 +319,7 @@ export const workPageList: WorkPage[] = [
       },
       en: {
         heading: "Customer emails sorted, replies drafted.",
-        lede: "An AI agent sorts the shared inbox, drafts replies to routine questions from your knowledge base, handles returns and complaints by your rules and updates the CRM. I check every reply, and your team decides the difficult cases.",
+        lede: "An AI agent sorts the shared inbox, drafts replies to routine questions from your knowledge base, handles returns and complaints by your rules and updates the CRM. We check every reply, and your team decides the difficult cases.",
         send: [
           { item: "Access to the shared inbox or the ticketing system", format: "Email, ticketing system" },
           { item: "Your knowledge base: FAQs, product or service descriptions, good past replies", format: "PDF, DOCX, links" },
@@ -349,7 +349,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Hands it over for checking",
-            body: "It hands me the replies. I check them, and only then do they go to customers.",
+            body: "It hands us the replies. We check them, and only then do they go to customers.",
           },
         ],
         checks: [
@@ -403,7 +403,7 @@ export const workPageList: WorkPage[] = [
     copy: localized<WorkPageCopy>({
       lt: {
         heading: "Pasiūlymai parengti, reikalavimai sutikrinti.",
-        lede: "AI agentas parengia komercinius pasiūlymus pagal jūsų kainoraščius, tvarko CRM, peržiūri viešųjų ir privačių pirkimų dokumentus, sutikrina kiekvieną reikalavimą ir parengia pasiūlymą. Kiekvieną rezultatą patikrinu aš, o pasiūlymą pasirašo ir pateikia jūsų atsakingas asmuo.",
+        lede: "AI agentas parengia komercinius pasiūlymus pagal jūsų kainoraščius, tvarko CRM, peržiūri viešųjų ir privačių pirkimų dokumentus, sutikrina kiekvieną reikalavimą ir parengia pasiūlymą. Kiekvieną rezultatą patikriname mes, o pasiūlymą pasirašo ir pateikia jūsų atsakingas asmuo.",
         send: [
           { item: "Klientų užklausas ir pirkimų dokumentus, pagal kuriuos rengiamas pasiūlymas", format: "El. laiškas, PDF, DOCX" },
           { item: "Kainoraščius, nuolaidų taisykles ir pasiūlymų šablonus", format: "XLSX, DOCX" },
@@ -429,7 +429,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Perduoda patikrinti",
-            body: "Pasiūlymą ir reikalavimų sąrašą perduoda man. Patikrinu ir grąžinu jums.",
+            body: "Pasiūlymą ir reikalavimų sąrašą perduoda mums. Patikriname ir grąžiname jums.",
           },
         ],
         checks: [
@@ -452,7 +452,7 @@ export const workPageList: WorkPage[] = [
       },
       en: {
         heading: "Quotes prepared, requirements checked.",
-        lede: "An AI agent prepares quotes from your price lists, keeps the CRM in order, reviews public and private tender documents, checks every requirement and prepares the submission. I check every result, and the person responsible at your company signs and submits it.",
+        lede: "An AI agent prepares quotes from your price lists, keeps the CRM in order, reviews public and private tender documents, checks every requirement and prepares the submission. We check every result, and the person responsible at your company signs and submits it.",
         send: [
           { item: "The customer enquiries and tender documents a quote answers", format: "Email, PDF, DOCX" },
           { item: "Your price lists, discount rules and quote templates", format: "XLSX, DOCX" },
@@ -478,7 +478,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Hands it over for checking",
-            body: "It hands me the quote and the requirements list. I check them and send them back to you.",
+            body: "It hands us the quote and the requirements list. We check them and send them back to you.",
           },
         ],
         checks: [
@@ -532,7 +532,7 @@ export const workPageList: WorkPage[] = [
     copy: localized<WorkPageCopy>({
       lt: {
         heading: "Finansų darbas, atliktas ir patikrintas kas mėnesį.",
-        lede: "AI agentas suveda pirminius dokumentus, sutikrina gaunamas sąskaitas su užsakymais, suderina banko išrašus, apskaičiuoja darbo užmokestį, primena klientams apie pradelstus mokėjimus ir parengia PVM deklaraciją bei mėnesio ataskaitas. Kiekvieną rezultatą patikrinu aš, o deklaracijas ir ataskaitas tvirtina jūsų atsakingas asmuo.",
+        lede: "AI agentas suveda pirminius dokumentus, sutikrina gaunamas sąskaitas su užsakymais, suderina banko išrašus, apskaičiuoja darbo užmokestį, primena klientams apie pradelstus mokėjimus ir parengia PVM deklaraciją bei mėnesio ataskaitas. Kiekvieną rezultatą patikriname mes, o deklaracijas ir ataskaitas tvirtina jūsų atsakingas asmuo.",
         send: [
           { item: "Pirkimo ir pardavimo sąskaitas faktūras: PDF failus, nuotraukas ar e. sąskaitas, kaip jas gaunate dabar", format: "PDF, JPG, e. sąskaita" },
           { item: "Mėnesio banko išrašus", format: "PDF, CSV, XML" },
@@ -563,7 +563,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Perduoda patikrinti",
-            body: "Viską perduoda man kartu su neaiškių vietų sąrašu. Patikrinu ir grąžinu jums.",
+            body: "Viską perduoda mums kartu su neaiškių vietų sąrašu. Patikriname ir grąžiname jums.",
           },
         ],
         checks: [
@@ -587,7 +587,7 @@ export const workPageList: WorkPage[] = [
       },
       en: {
         heading: "The finance work, done and checked every month.",
-        lede: "An AI agent enters your source documents, matches incoming invoices to orders, reconciles the bank, runs payroll, reminds customers about overdue payments and prepares the VAT return and the month-end reports. I check every result, and the person responsible at your company approves the returns and reports.",
+        lede: "An AI agent enters your source documents, matches incoming invoices to orders, reconciles the bank, runs payroll, reminds customers about overdue payments and prepares the VAT return and the month-end reports. We check every result, and the person responsible at your company approves the returns and reports.",
         send: [
           { item: "Purchase and sales invoices: PDFs, photos or e-invoices, however they reach you today", format: "PDF, JPG, e-invoice" },
           { item: "The month’s bank statements", format: "PDF, CSV, XML" },
@@ -618,7 +618,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Hands it over for checking",
-            body: "It hands me everything with a list of what is unclear. I check it and send it back to you.",
+            body: "It hands us everything with a list of what is unclear. We check it and send it back to you.",
           },
         ],
         checks: [
@@ -673,7 +673,7 @@ export const workPageList: WorkPage[] = [
     copy: localized<WorkPageCopy>({
       lt: {
         heading: "Sutartys, įsakymai ir žiniaraščiai parengti.",
-        lede: "AI agentas parengia darbo sutartis, įsakymus ir pranešimus „Sodrai“, tvarko darbo laiko žiniaraščius, atostogų apskaitą ir naujų darbuotojų dokumentus. Kiekvieną rezultatą patikrinu aš, o dokumentus pasirašo jūsų vadovas.",
+        lede: "AI agentas parengia darbo sutartis, įsakymus ir pranešimus „Sodrai“, tvarko darbo laiko žiniaraščius, atostogų apskaitą ir naujų darbuotojų dokumentus. Kiekvieną rezultatą patikriname mes, o dokumentus pasirašo jūsų vadovas.",
         send: [
           { item: "Naujo darbuotojo duomenis ir sutarties sąlygas: pareigas, darbo užmokestį, darbo laiko režimą", format: "El. laiškas, anketa" },
           { item: "Sutarčių, įsakymų ir pranešimų šablonus, jei juos turite", format: "DOCX" },
@@ -699,7 +699,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Perduoda patikrinti",
-            body: "Dokumentus perduoda man kartu su sąrašu, ko dar trūksta. Patikrinu ir grąžinu jums pasirašyti.",
+            body: "Dokumentus perduoda mums kartu su sąrašu, ko dar trūksta. Patikriname ir grąžiname jums pasirašyti.",
           },
         ],
         checks: [
@@ -722,7 +722,7 @@ export const workPageList: WorkPage[] = [
       },
       en: {
         heading: "Contracts, orders and timesheets prepared.",
-        lede: "An AI agent drafts employment contracts, orders and Sodra notifications, and keeps the timesheets, leave records and onboarding paperwork. I check every result, and your manager signs.",
+        lede: "An AI agent drafts employment contracts, orders and Sodra notifications, and keeps the timesheets, leave records and onboarding paperwork. We check every result, and your manager signs.",
         send: [
           { item: "The new employee’s details and the agreed terms: role, pay, working hours", format: "Email, form" },
           { item: "Your contract, order and notice templates, if you have them", format: "DOCX" },
@@ -748,7 +748,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Hands it over for checking",
-            body: "It hands me the documents with a list of what is still missing. I check them and send them back to you to sign.",
+            body: "It hands us the documents with a list of what is still missing. We check them and send them back to you to sign.",
           },
         ],
         checks: [
@@ -802,7 +802,7 @@ export const workPageList: WorkPage[] = [
     copy: localized<WorkPageCopy>({
       lt: {
         heading: "Patikros atliktos, galutinis sprendimas lieka jums.",
-        lede: "AI agentas atlieka pirminę KYC bylų peržiūrą, tikrina klientus pagal sankcijų ir PEP sąrašus, peržiūri operacijų įspėjimus, sutartis pagal jūsų taisykles ir draudimo žalų dokumentus. Kiekvieną rezultatą patikrinu aš, o galutinį sprendimą priima jūsų atsakingas asmuo.",
+        lede: "AI agentas atlieka pirminę KYC bylų peržiūrą, tikrina klientus pagal sankcijų ir PEP sąrašus, peržiūri operacijų įspėjimus, sutartis pagal jūsų taisykles ir draudimo žalų dokumentus. Kiekvieną rezultatą patikriname mes, o galutinį sprendimą priima jūsų atsakingas asmuo.",
         send: [
           { item: "Klientų bylas, sutartis ar žalų dokumentus, kuriuos reikia patikrinti", format: "PDF, JPG, DOCX" },
           { item: "Jūsų politiką ir taisykles: KYC ir AML tvarką, sutarčių reikalavimus, draudimo sąlygas", format: "PDF, DOCX" },
@@ -832,7 +832,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Perduoda patikrinti",
-            body: "Išvadas perduoda man. Patikrinu jas ir perduodu jūsų atsakingam asmeniui.",
+            body: "Išvadas perduoda mums. Patikriname jas ir perduodame jūsų atsakingam asmeniui.",
           },
         ],
         checks: [
@@ -856,7 +856,7 @@ export const workPageList: WorkPage[] = [
       },
       en: {
         heading: "Checks done first; the final call is yours.",
-        lede: "An AI agent does the first review of KYC files, screens customers against sanctions and PEP lists, and reviews transaction alerts, contracts against your playbook and insurance claim documents. I check every result, and the responsible person at your company makes the final decision.",
+        lede: "An AI agent does the first review of KYC files, screens customers against sanctions and PEP lists, and reviews transaction alerts, contracts against your playbook and insurance claim documents. We check every result, and the responsible person at your company makes the final decision.",
         send: [
           { item: "The customer files, contracts or claim documents to be checked", format: "PDF, JPG, DOCX" },
           { item: "Your policies and rules: the KYC and AML policy, your contract playbook, the policy wordings", format: "PDF, DOCX" },
@@ -886,7 +886,7 @@ export const workPageList: WorkPage[] = [
           },
           {
             title: "Hands it over for checking",
-            body: "It hands me the findings. I check them and pass them to the responsible person at your company.",
+            body: "It hands us the findings. We check them and pass them to the responsible person at your company.",
           },
         ],
         checks: [
@@ -921,7 +921,7 @@ export const workFunctions: WorkFunction[] = workPageList.map((page) => page.wor
 export const workPages: Localized<PageRecord>[] = workPageList.map((page) => page.record);
 
 /* The subject of the trial mail from a function page: the trial, then the
- * function, so the founder's first line says which work the reader wants
+ * function, so the first line we read says which work the reader wants
  * and the click is counted under it. */
 export function workTrialSubject(locale: Locale, item: WorkFunction): string {
   return `${trial[locale].subject}: ${item.name[locale]}`;

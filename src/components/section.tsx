@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
-import { contactEmail, founder, type Locale, localized, trial, trialHref } from "@/content";
+import { checker, contactEmail, type Locale, localized, trial, trialHref } from "@/content";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -157,8 +157,8 @@ const trialWords = localized({
  * The one action a reader can take, wherever a page offers it: the black
  * trial button, the promise that makes it safe to press, and the mailbox in
  * plain text for a reader whose browser has no mail client. `subject` names
- * the page's work, so a click is counted under it and the founder's first
- * line says what the reader wants.
+ * the page's work, so a click is counted under it and the first line we
+ * read says what the reader wants.
  */
 export function TrialAction({
   locale,
@@ -241,7 +241,7 @@ export function PullLink({
 
 /* The foot of a document as a form: who prepares, who checks, who signs,
  * each over a ruled signature line with the name under it and one or two
- * sentences after. The checker's line and name are in ballpoint, the
+ * sentences after. The checker's line and name (`checker`) are in ballpoint, the
  * agent's and the signatory's in print. Three columns from md. */
 export function Signatures({
   entries,
@@ -253,15 +253,15 @@ export function Signatures({
   return (
     <ul className={cn("grid gap-x-(--gutter) gap-y-12 md:grid-cols-3", className)}>
       {entries.map((entry) => {
-        const checker = entry.who.includes(founder);
+        const checks = entry.who === checker;
         return (
           <li className="flex flex-col" key={entry.act}>
             <span className="text-note font-medium text-faint">{entry.act}:</span>
             <span
               aria-hidden="true"
-              className={cn("mt-12 border-b", checker ? "border-ballpoint" : "border-ink")}
+              className={cn("mt-12 border-b", checks ? "border-ballpoint" : "border-ink")}
             />
-            <span className={cn("mt-2.5 text-title font-semibold", checker && "text-ballpoint")}>{entry.who}</span>
+            <span className={cn("mt-2.5 text-title font-semibold", checks && "text-ballpoint")}>{entry.who}</span>
             <p className="mt-4 max-w-[36ch] text-body text-prose">{entry.text}</p>
           </li>
         );

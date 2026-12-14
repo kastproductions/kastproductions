@@ -17,13 +17,18 @@ export const contactEmail = "hello@kastproductions.com";
 /* Every call to action is a mailto, because the site is a static export with
  * no runtime. The subject names the page's work (or the trial, where a page
  * has no work), so it is both what a click is counted under in the
- * analytics and the first line the founder reads. */
+ * analytics and the first line we read. */
 export const mailtoFor = (subject: string, body?: string) =>
   `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}${
     body ? `&body=${encodeURIComponent(body)}` : ""
   }`;
 
 export const founder = "Karolis Stulgys";
+/* Who checks every result, as the site names it on a checker's line, in a
+ * signature row and in every example document: the company, never one
+ * person (`.scratch/company-voice`). The founder is named where a named
+ * person is a fact: the about page, the register entry, the references. */
+export const checker = brand;
 /* Public profiles that link back to this site. Search engines use them to tie the founder to the brand. */
 export const founderProfiles = ["https://github.com/kstulgys", "https://x.com/imkarolis"];
 /* The company's own public profiles, as opposed to the founder's. A crawler
@@ -87,7 +92,7 @@ export const registerLabels = localized({
 });
 
 /* The seventeen companies the founder built software for, across four
- * continents, before this offer. They show who does the work; they are not
+ * continents, before this offer. They show the founder's background; they are not
  * clients of this service, and a page that prints them says so. */
 export const clients = [
   { name: "Trustpilot", url: "https://www.trustpilot.com/" },
@@ -162,8 +167,8 @@ export const references = [
  *
  * Every page offers one thing to do: start the free trial. It opens a mail
  * to the mailbox with a subject that names the page's work, or the trial
- * itself from a page with no work, and a body with the three prompts the
- * founder needs to answer: which work, how much of it, and in what system.
+ * itself from a page with no work, and a body with the three prompts we
+ * need answered: which work, how much of it, and in what system.
  * ------------------------------------------------------------------------- */
 export const trial = localized({
   lt: {

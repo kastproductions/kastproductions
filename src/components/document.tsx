@@ -135,7 +135,7 @@ export function PaperLabel({ className, ...props }: ComponentProps<"span">) {
 }
 
 /* The line a checker signs on: the label and the name in ballpoint, the
- * date at the right, and his tick. */
+ * date at the right, and the tick. */
 export function CheckedBy({
   label,
   name,

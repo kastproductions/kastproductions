@@ -16,7 +16,7 @@ import {
 } from "@/components/section";
 import { WorkDocumentArtefact } from "@/components/work-document";
 import {
-  founder,
+  checker,
   home,
   homeOf,
   type Locale,
@@ -51,8 +51,8 @@ const words = localized({
     format: "Forma",
     steps: "Ką daro agentas",
     stepsNote: "Agentas kaskart atlieka tuos pačius žingsnius ta pačia tvarka.",
-    checks: "Ką patikrinu",
-    checksNote: `Kiekvieną rezultatą, prieš grąžindamas jums, patikrinu aš, ${founder}, ir už jį atsakau.`,
+    checks: "Ką patikriname",
+    checksNote: "Kiekvieną rezultatą patikriname prieš grąžindami jums ir už jį atsakome.",
     checklist: "Tikrinimo lapas",
     checker: "Tikrina",
     stops: "Kada darbas sustoja ir laukia žmogaus",
@@ -68,8 +68,8 @@ const words = localized({
     format: "Form",
     steps: "What the agent does",
     stepsNote: "The agent follows the same steps in the same order every time.",
-    checks: "What I check",
-    checksNote: `I, ${founder}, check every result before it goes back to you, and I answer for it.`,
+    checks: "What we check",
+    checksNote: "We check every result before it goes back to you, and we answer for it.",
     checklist: "Checklist",
     checker: "Checked by",
     stops: "Where it stops for a person",
@@ -161,7 +161,7 @@ export function WorkPage({ entry, locale }: { entry: WorkPageEntry; locale: Loca
         </div>
         <div className="bg-shelf p-3 sm:p-5 md:col-span-6 lg:col-span-6 lg:col-start-7">
           <Paper className="flex flex-col gap-1">
-            <PaperHead meta={`${labels.checker}: ${founder}`} title={labels.checklist} />
+            <PaperHead meta={`${labels.checker}: ${checker}`} title={labels.checklist} />
             <ul>
               {copy.checks.map((item) => (
                 <li className="flex gap-3 border-b border-hairline py-3 text-body last:border-b-0" key={item}>

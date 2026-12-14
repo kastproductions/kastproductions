@@ -9,7 +9,7 @@ import {
   PaperLabel,
   CheckTick,
 } from "@/components/document";
-import { type DocumentMark, type DocumentTable, documentWords, founder, type Locale, type WorkDocument } from "@/content";
+import { checker, type DocumentMark, type DocumentTable, documentWords, type Locale, type WorkDocument } from "@/content";
 import { cn } from "@/lib/utils";
 
 /*
@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
  * queue, the invoice lines and the entry, the checks on a KYC file), the facts it
  * states, the one question it leaves for the client, and the checker's line.
  *
- * The checker's ballpoint tick stands beside each line he matched, and an open
+ * The checker's ballpoint tick stands beside each line that matched, and an open
  * ring beside the line that waits for the client. The ticks are the page's
  * one entrance: they draw in turn on load, ending on the checker's line.
  */
@@ -153,7 +153,7 @@ export function WorkDocumentArtefact({ document, locale }: { document: WorkDocum
           </dl>
         ) : null}
         <OpenQuestion className="border-t border-hairline pt-3" label={words.open} question={document.open} />
-        <CheckedBy date={document.checkedOn} label={words.checkedBy} name={founder} order={last} />
+        <CheckedBy date={document.checkedOn} label={words.checkedBy} name={checker} order={last} />
       </Paper>
     </Artefact>
   );

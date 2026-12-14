@@ -3,7 +3,6 @@ import { type LegalCopy, LegalDocument } from "@/components/pages/legal-document
 import {
   company,
   contactEmail,
-  founder,
   imprintPage,
   type Locale,
   localized,
@@ -101,8 +100,8 @@ const copy = localized<LegalCopy>({
         title: "Kas juos mato",
         body: [
           <>
-            Juos mato {founder}, kuris patikrina kiekvieną rezultatą prieš grąžindamas jį
-            jums, ir paslaugų teikėjai, kurių infrastruktūroje atliekamas darbas: Europos
+            Juos mato mūsų specialistas, kuris patikrina kiekvieną rezultatą prieš grąžinant
+            jį jums, ir paslaugų teikėjai, kurių infrastruktūroje atliekamas darbas: Europos
             serverių, kuriuose veikia agentas, teikėjas ir AWS, per kurią pasiekiamas modelis.
             Niekam kitam jų neperduodame.
           </>,
@@ -281,7 +280,7 @@ const copy = localized<LegalCopy>({
         title: "Who sees them",
         body: [
           <>
-            {founder}, who checks every result before it goes back to you, and the
+            Our specialist who checks every result before it goes back to you, and the
             providers the work runs on: the host of the European servers the agent runs on,
             and AWS, through which the model is reached. Nobody else receives them.
           </>,

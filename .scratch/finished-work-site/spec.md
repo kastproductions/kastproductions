@@ -27,6 +27,8 @@ These lines carry the offer. Workers may adjust a word for rhythm but not the cl
 
 The voice is first person singular ("I check"): one founder answers for the work, and the email speaks that way. The company name appears in the chrome and the legal pages.
 
+Amended on 2026-12-14 (`.scratch/company-voice`): the owner said a site that speaks as one person reads as a one-person company and costs trust. Every page now speaks as the company, first person plural ("we check" / "patikriname"), and no page says or implies the company is one person. The founder is named in the third person where that is a fact (the about page, the register entry, the references). The fixed lines above that say "I" read "we" on the site.
+
 ### The fit test (printed on the home page)
 
 We take a piece of work only when all four hold: a person is paid to do it today; it repeats every month; a mistake in it is expensive; an agent can do most of it while a person checks and signs. (LT: už šį darbą šiandien mokama žmogui; jis kartojasi kas mėnesį; klaida jame brangiai kainuoja; didžiąją dalį gali atlikti agentas, o žmogus patikrina ir pasirašo.)

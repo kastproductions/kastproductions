@@ -1,6 +1,6 @@
 # KastProductions
 
-Website for KastProductions, Vilnius, Lithuania. KastProductions delivers finished repetitive work to Lithuanian companies in any sector, named by function: orders and logistics, customer requests, sales administration, finance and accounting, HR administration, compliance and checks (ADR-0012). An AI agent does most of the work, the founder checks every result and answers for it, and the client pays one fixed monthly fee, lower than the cost of the role, after a free two-week trial on its real documents. Documents stay in the EU.
+Website for KastProductions, Vilnius, Lithuania. KastProductions delivers finished repetitive work to Lithuanian companies in any sector, named by function: orders and logistics, customer requests, sales administration, finance and accounting, HR administration, compliance and checks (ADR-0012). An AI agent does most of the work, a person on our side checks every result, the company answers for it, and the client pays one fixed monthly fee, lower than the cost of the role, after a free two-week trial on its real documents. Documents stay in the EU.
 
 The site is Lithuanian at `/` and English under `/en`, with a twin of every page in each language.
 
@@ -21,7 +21,7 @@ Read `PRODUCT.md` (what is sold, to whom, what the site must never claim), `CONT
 The design is called Shelf (ADR-0013). Every office files its repetitive work in labelled lever-arch binders, so the home page stands the six functions on a shelf straight under the first screen: six binder spines, one colour each, the function's name printed up the spine, the sectors on the shelf edge under it. A spine is the link to its function's page, which opens on the same binder lying flat. `DESIGN.md` is the full system and `PRODUCT.md` the brief; read both before a design change. Every page follows the same rules, and breaking one is a bug (`tests/anti-slop.test.ts` holds the ones the built HTML can show).
 
 1. **The shelf is the one loud thing.** Everything around it is white paper, black print, black rules and one grey (the shelf, the desk under a document, the closing block). Nothing is rounded but a binder's finger hole, and nothing is lifted on a shadow.
-2. **Two inks.** Black is what the agent prepares and every heading, rule and button. Ballpoint blue (`ballpoint`) is what the person checked: the ticks, his line, his signature. Binder colours (`binder-*`) mark one function each and nothing else.
+2. **Two inks.** Black is what the agent prepares and every heading, rule and button. Ballpoint blue (`ballpoint`) is what the person checked: the ticks, the checker's line and signature. Binder colours (`binder-*`) mark one function each and nothing else.
 3. **One family, three widths.** Archivo wide (`font-heading`) for headings, condensed (`font-label`) for spine labels, normal (`font-sans`) for reading. No serif, no capitals, no italics, no mono strings.
 4. **Each section has its own form.** A shelf, a form's tick boxes, a timeline, a work log with a signature row, a ledger table: no two sections of a page share one.
 
@@ -61,7 +61,7 @@ Lithuanian is the default and lives at the root, with Lithuanian paths; English 
 - Every page has a **page record** per language, made in pairs with `twinPages({ lt, en })`, so each record names its twin. `pageMetadata` turns a record into the title, description, canonical URL, `hreflang` alternates (`lt`, `en` and `x-default`, which names the Lithuanian page), robots directive and unfurl fields. The header's language switch leads to the twin.
 - Every word is written once per language with `localized({ lt, en })`. The Lithuanian copy fixes the type and the English copy must match it key for key, so a missing translation fails `tsc`.
 
-Lithuanian copy is natural business Lithuanian, the register of the outreach email. English copy is British English. The voice is first person singular: one founder checks the work.
+Lithuanian copy is natural business Lithuanian, the register of the outreach email. English copy is British English. The voice is the company's, in the first person plural ("we check", "patikriname"), never one person's, and no page says or implies the company is one person (`tests/voice.test.ts`). The founder is named, in the third person, where that is a fact: the about page, the register entry and the references.
 
 ## Project Structure
 
@@ -175,8 +175,11 @@ tests/
   about.test.ts, contact.test.ts, legal.test.ts
                             # Who answers, how to write, the legal pages and the register
   examples.test.ts          # Every synthetic part carries the Example label in its language
+                            #   and names the company, never a person, as its checker
+  voice.test.ts             # Every page speaks as the company: no first person singular
+                            #   outside quotes and examples, no "one-person" wording
   anti-slop.test.ts         # No rounded corner or shadow on any page; the home hero flush
-                            #   left, one colour block, an artefact checked by the founder;
+                            #   left, one colour block, an artefact checked by the company;
                             #   the ballpoint and the secondary copy at AA
   motion.test.ts            # One entrance at most; reduced motion gets the end state
   theme.test.ts             # One light theme, the fonts, every colour through a token
@@ -197,7 +200,7 @@ What a page tells a machine rather than a reader is not in the content module: t
 
 No price number is printed anywhere (ADR-0008). The fee is set after the trial from the real volume, so the site prints the price rule (`priceRule`) and the graph states one Service with no offer. `tests/languages.test.ts` fails a page that prints a euro amount, and `tests/page-graph.test.ts` a graph that states a price.
 
-`company` holds what the Lithuanian register of legal entities holds: the legal name, the legal form, the registration code, the VAT number, the registered address and the director. The imprint prints those six under `registerLabels`, and `contactEmail` under them; nothing else goes on that page. `company.registeredAddress` is not `location`: the copy says Vilnius, where the founder works, and the register holds an address in the Lazdijai district.
+`company` holds what the Lithuanian register of legal entities holds: the legal name, the legal form, the registration code, the VAT number, the registered address and the director. The imprint prints those six under `registerLabels`, and `contactEmail` under them; nothing else goes on that page. `company.registeredAddress` is not `location`: the copy says Vilnius, where we work, and the register holds an address in the Lazdijai district.
 
 The privacy and terms texts carry an OWNER REVIEW note on their records in `src/content/pages.ts`: the owner reads both, and the Lithuanian copy, before the site goes live.
 
@@ -262,9 +265,9 @@ export default function Page() {
 
 Every claim on the page is either verifiable or labelled as an example.
 
-Real, and may be stated as fact: the 17 companies the founder built software for and the 6 references about him, quoted as written in English in both languages; the register entry; the data residency facts (EU servers, Claude through the AWS Bedrock EU region, the agent on the client's own servers on request). The companies and references are evidence of who does the work, not clients of this offer, and every page that prints them heads them as his software career.
+Real, and may be stated as fact: the 17 companies the founder built software for and the 6 references about him, quoted as written in English in both languages; the register entry; the data residency facts (EU servers, Claude through the AWS Bedrock EU region, the agent on the client's own servers on request). The companies and references are evidence of the founder's background, not clients of this offer, and every page that prints them heads them as his software career.
 
-Synthetic, and labelled wherever a reader could read it as fact: the hero's work log on the home page and the document in each function page's hero (`src/content/work-documents.ts`, whose company and VAT codes are one repeated digit so they can never match a register entry). Each is an `Artefact` from `src/components/document.tsx`, which prints a visible "Pavyzdys" / "Example" label (`ExampleLabel`, the word from `chrome.example`) and carries `data-example`, which `tests/examples.test.ts` holds to the label. A new synthetic part takes the same mark. There is no client, case study, metric or testimonial for this offer yet. Do not invent one, and do not put an invented figure in a slot that reads as a statistic.
+Synthetic, and labelled wherever a reader could read it as fact: the hero's work log on the home page and the document in each function page's hero (`src/content/work-documents.ts`, whose company and VAT codes are one repeated digit so they can never match a register entry). Each names the company as its checker (`checker`, "Patikrino: KastProductions"), never a person. Each is an `Artefact` from `src/components/document.tsx`, which prints a visible "Pavyzdys" / "Example" label (`ExampleLabel`, the word from `chrome.example`) and carries `data-example`, which `tests/examples.test.ts` holds to the label. A new synthetic part takes the same mark. There is no client, case study, metric or testimonial for this offer yet. Do not invent one, and do not put an invented figure in a slot that reads as a statistic.
 
 The legal pages state nothing the company cannot back: no certification, no audited standard, no insurance, no "GDPR compliant". `tests/legal.test.ts` fails a page that claims one.
 

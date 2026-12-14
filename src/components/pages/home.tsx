@@ -298,9 +298,10 @@ function PriceSection({ locale }: { locale: Locale }) {
   );
 }
 
-/* Who answers for the work, in his own words at statement size; the
- * companies from his software career as a run-in list; one reference as a
- * pull quote, headed so nobody reads it as a client of this offer. */
+/* Who we are, in the company's words at statement size, and the founder by
+ * name and role; the companies from his software career as a run-in list;
+ * one reference as a pull quote, headed so nobody reads it as a client of
+ * this offer. */
 function FounderSection({ locale }: { locale: Locale }) {
   const words = home[locale].founder;
   const reference = references.find((entry) => entry.name === "Orla Lewis") ?? references[0];
