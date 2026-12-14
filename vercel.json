@@ -11,7 +11,7 @@
     { "source": "/failed-payment-recovery", "destination": "/finansai-ir-apskaita", "permanent": true },
     { "source": "/content-publishing", "destination": "/", "permanent": true },
     { "source": "/social-scheduling", "destination": "/", "permanent": true },
-    { "source": "/support-ticket-triage", "destination": "/", "permanent": true },
+    { "source": "/support-ticket-triage", "destination": "/klientu-uzklausos", "permanent": true },
     { "source": "/shopify-operations", "destination": "/", "permanent": true },
     { "source": "/buhalterine-apskaita", "destination": "/finansai-ir-apskaita", "permanent": true },
     { "source": "/saskaitu-apdorojimas", "destination": "/finansai-ir-apskaita", "permanent": true },

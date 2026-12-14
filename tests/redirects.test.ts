@@ -38,6 +38,7 @@ const folded: Record<string, string> = {
   "/en/order-administration": "/en/orders-and-logistics",
   "/en/kyc-aml-checks": "/en/compliance-and-checks",
   "/failed-payment-recovery": "/finansai-ir-apskaita",
+  "/support-ticket-triage": "/klientu-uzklausos",
 };
 
 /* The old offer's pages, the old English pages, the per-role work pages
@@ -54,7 +55,6 @@ const retired = [
   "/failed-payment-recovery",
   "/content-publishing",
   "/social-scheduling",
-  "/support-ticket-triage",
   "/shopify-operations",
   "/about",
   "/contact",
@@ -63,7 +63,7 @@ const retired = [
   "/imprint",
   "/og.png",
   "/opengraph-image",
-  ...Object.keys(folded).filter((path) => path !== "/failed-payment-recovery"),
+  ...Object.keys(folded).filter((path) => path !== "/failed-payment-recovery" && path !== "/support-ticket-triage"),
 ];
 
 for (const [source, destination] of Object.entries(folded)) {
