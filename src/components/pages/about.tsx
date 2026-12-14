@@ -118,11 +118,11 @@ export function AboutPage({ locale }: { locale: Locale }) {
         <dl className="grid gap-y-6 border-t border-rule pt-6 md:col-span-12 md:grid-cols-3 md:gap-x-(--gutter)">
           <div className="flex flex-col gap-1.5 md:border-l md:border-rule md:pl-5 md:first:border-l-0 md:first:pl-0">
             <dt className="text-note font-medium text-faint">{words.worksFrom}</dt>
-            <dd className="font-heading text-title">{words.worksFromValue}</dd>
+            <dd className="text-title font-semibold">{words.worksFromValue}</dd>
           </div>
           <div className="flex flex-col gap-1.5 md:border-l md:border-rule md:pl-5">
             <dt className="text-note font-medium text-faint">{words.register}</dt>
-            <dd className="font-heading text-title">{words.registerValue}</dd>
+            <dd className="text-title font-semibold">{words.registerValue}</dd>
             <dd className="mt-1 text-body">
               <PullLink href={imprintPage[locale].path}>{words.registerLink}</PullLink>
             </dd>
@@ -169,7 +169,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
             <li className="border-t border-rule pt-6" key={reference.name}>
               <figure className="flex h-full flex-col">
                 <blockquote lang="en">
-                  <p className="max-w-[48ch] font-heading text-title text-pretty">
+                  <p className="max-w-[48ch] text-title font-medium text-pretty">
                     &ldquo;{reference.quote}&rdquo;
                   </p>
                 </blockquote>

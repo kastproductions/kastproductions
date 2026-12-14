@@ -5,7 +5,7 @@ import { type Locale, localized, type PageRecord } from "@/content";
 import { cn } from "@/lib/utils";
 
 /*
- * A page set as a document (ADR-0011, spec "Contact, legal"): the heading
+ * A page set as a document (ADR-0013, spec "Contact, legal"): the heading
  * and the lede, then the text in one reading column of about 65 characters
  * on the grid, with its contents listed on the left from md, each entry a
  * link to its section. The contact page, the privacy page, the terms and
@@ -60,7 +60,7 @@ export function DocumentPage({
               {sections.map((section) => (
                 <li className="border-b border-rule" key={section.id}>
                   <a
-                    className="block py-2.5 text-body text-ink no-underline transition-colors hover:text-pen"
+                    className="block py-2.5 text-body text-ink no-underline hover:underline"
                     href={`#${section.id}`}
                   >
                     {section.title}
@@ -78,7 +78,7 @@ export function DocumentPage({
         >
           {sections.map((section) => (
             <section aria-labelledby={section.id} key={section.id}>
-              <h2 className="scroll-mt-24 font-heading text-statement text-balance" id={section.id}>
+              <h2 className="scroll-mt-24 font-heading text-headline text-balance" id={section.id}>
                 {section.title}
               </h2>
               <div className="mt-5">{section.body}</div>

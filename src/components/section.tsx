@@ -1,20 +1,19 @@
-import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
-import { contactEmail, type Locale, localized, trial, trialHref } from "@/content";
+import { contactEmail, founder, type Locale, localized, trial, trialHref } from "@/content";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /*
- * The shapes every page is built from (ADR-0011), so a page states what a
+ * The shapes every page is built from (ADR-0013), so a page states what a
  * block is and never restates how it looks.
  *
  * A page is a stack of `Section`s, each under a full-width ink rule, each
  * holding the twelve-column grid. Inside it a section picks its own form:
  * the label-left split (`SplitHead` in columns 1–4, `SplitBody` in 5–12), a
  * signature row, a table, a timeline. No two sections of a page share a
- * form. The first screen is a `PageHero` and the last a `TrialBlock`, the
- * one full-bleed colour block a page may carry.
+ * form. The first screen is a `PageHero` and the last a `TrialBlock`, which
+ * closes the page on the shelf's grey.
  */
 
 /* A course of the page: a full-width ink rule over it (`rule={false}` for
@@ -37,7 +36,7 @@ export function Section({
   );
 }
 
-/* A section's h2: the serif at headline size, flush left. */
+/* A section's h2: the wide cut at headline size, flush left. */
 export function SectionTitle({ className, ...props }: ComponentProps<"h2">) {
   return <h2 className={cn("font-heading text-headline text-balance", className)} {...props} />;
 }
@@ -107,7 +106,7 @@ export function PageHero({
 export function HeroTitle({ className, ...props }: ComponentProps<"h1">) {
   return (
     <h1
-      className={cn("max-w-[13ch] font-heading text-display text-balance", className)}
+      className={cn("max-w-[17ch] font-heading text-display text-balance", className)}
       {...props}
     />
   );
@@ -118,10 +117,10 @@ export function Lede({ className, ...props }: ComponentProps<"p">) {
   return <p className={cn("max-w-[44ch] text-lede text-pretty text-ink", className)} {...props} />;
 }
 
-/* A paragraph set in the serif at statement size: what a section says
- * first and loudest. */
+/* A paragraph at statement size: what a section says first and loudest,
+ * in the reading width at the medium weight. */
 export function Statement({ className, ...props }: ComponentProps<"p">) {
-  return <p className={cn("max-w-[38ch] font-heading text-statement text-pretty", className)} {...props} />;
+  return <p className={cn("max-w-[44ch] text-statement font-medium text-pretty text-ink", className)} {...props} />;
 }
 
 /* A paragraph of body copy at reading measure. */
@@ -155,23 +154,20 @@ const trialWords = localized({
 });
 
 /*
- * The one action a reader can take, wherever a page offers it: the trial
- * button in the red pen, the promise that makes it safe to press, and the
- * mailbox in plain text for a reader whose browser has no mail client.
- * `subject` names the page's work, so a click is counted under it and the
- * founder's first line says what the reader wants. On the closing block
- * (`onPen`) the button turns paper with ink type and the words turn white.
+ * The one action a reader can take, wherever a page offers it: the black
+ * trial button, the promise that makes it safe to press, and the mailbox in
+ * plain text for a reader whose browser has no mail client. `subject` names
+ * the page's work, so a click is counted under it and the founder's first
+ * line says what the reader wants.
  */
 export function TrialAction({
   locale,
   subject,
-  onPen = false,
   className,
   children,
 }: {
   locale: Locale;
   subject?: string;
-  onPen?: boolean;
   className?: string;
   children?: ReactNode;
 }) {
@@ -179,24 +175,21 @@ export function TrialAction({
   return (
     <div className={cn("flex flex-col items-start gap-5", className)}>
       <Actions>
-        <a className={buttonVariants({ size: "lg", variant: onPen ? "paper" : "default" })} href={href}>
+        <a className={buttonVariants({ size: "lg" })} href={href}>
           {trial[locale].cta}
-          <ArrowRightIcon aria-hidden="true" data-icon="inline-end" />
         </a>
         {children}
       </Actions>
-      <p className={cn("max-w-[48ch] text-body", onPen ? "text-pen-foreground" : "text-prose")}>
-        {trial[locale].promise}
-      </p>
-      <p className={cn("text-note", onPen ? "text-pen-foreground" : "text-faint [&_a]:text-ink")}>
+      <p className="max-w-[48ch] text-body text-prose">{trial[locale].promise}</p>
+      <p className="text-note text-faint [&_a]:text-ink">
         {trialWords[locale].or} <a href={href}>{contactEmail}</a>
       </p>
     </div>
   );
 }
 
-/* The block a page closes on: the one full-bleed colour block, in the red
- * pen, with the heading in white serif at display size and the trial. */
+/* The block a page closes on, full width on the shelf's grey: the heading
+ * in the wide cut at display size, and the trial. */
 export function TrialBlock({
   locale,
   heading,
@@ -211,7 +204,7 @@ export function TrialBlock({
   return (
     <section
       aria-labelledby="trial-title"
-      className="bg-pen py-[clamp(4rem,9vw,8rem)] text-pen-foreground"
+      className="bg-shelf py-[clamp(4rem,9vw,8rem)]"
       id="trial"
     >
       <div className="wrap grid-page gap-y-10">
@@ -219,8 +212,8 @@ export function TrialBlock({
           {heading}
         </h2>
         <div className="flex flex-col gap-8 md:col-span-8 lg:col-span-6 lg:col-start-7">
-          {children ? <p className="max-w-[46ch] text-lede">{children}</p> : null}
-          <TrialAction locale={locale} onPen subject={subject} />
+          {children ? <p className="max-w-[46ch] text-lede text-ink">{children}</p> : null}
+          <TrialAction className="[&_p]:text-ink" locale={locale} subject={subject} />
         </div>
       </div>
     </section>
@@ -228,9 +221,9 @@ export function TrialBlock({
 }
 
 const pullClass =
-  "font-medium text-ink underline decoration-1 underline-offset-[0.3em] transition-colors hover:text-pen";
+  "font-medium text-ink underline decoration-1 underline-offset-[0.3em] hover:decoration-2";
 
-/* A link onward, in ink with its underline; it turns to the pen on hover.
+/* A link onward, in ink with its underline, which thickens on hover.
  * A page on this site goes through next/link; a mailbox or another site is
  * a plain anchor. */
 export function PullLink({
@@ -248,7 +241,8 @@ export function PullLink({
 
 /* The foot of a document as a form: who prepares, who checks, who signs,
  * each over a ruled signature line with the name under it and one or two
- * sentences after. Three columns from md. */
+ * sentences after. The checker's line and name are in ballpoint, the
+ * agent's and the signatory's in print. Three columns from md. */
 export function Signatures({
   entries,
   className,
@@ -258,14 +252,20 @@ export function Signatures({
 }) {
   return (
     <ul className={cn("grid gap-x-(--gutter) gap-y-12 md:grid-cols-3", className)}>
-      {entries.map((entry) => (
-        <li className="flex flex-col" key={entry.act}>
-          <span className="text-note font-medium text-faint">{entry.act}:</span>
-          <span className="mt-12 border-b border-ink" aria-hidden="true" />
-          <span className="mt-2.5 font-heading text-title">{entry.who}</span>
-          <p className="mt-4 max-w-[36ch] text-body text-prose">{entry.text}</p>
-        </li>
-      ))}
+      {entries.map((entry) => {
+        const checker = entry.who.includes(founder);
+        return (
+          <li className="flex flex-col" key={entry.act}>
+            <span className="text-note font-medium text-faint">{entry.act}:</span>
+            <span
+              aria-hidden="true"
+              className={cn("mt-12 border-b", checker ? "border-ballpoint" : "border-ink")}
+            />
+            <span className={cn("mt-2.5 text-title font-semibold", checker && "text-ballpoint")}>{entry.who}</span>
+            <p className="mt-4 max-w-[36ch] text-body text-prose">{entry.text}</p>
+          </li>
+        );
+      })}
     </ul>
   );
 }

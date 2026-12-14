@@ -1,13 +1,14 @@
 /*
- * Whether the site moves only as ADR-0011 allows.
+ * Whether the site moves only as ADR-0013 allows.
  *
  * A page carries at most one entrance on load, and it moves one thing: on
- * the home page and each work page, the checker's red ticks draw themselves
- * on the hero's document, one after another. The container of an entrance marks itself
- * `data-entrance`, and every tick that draws sits inside it. A reader who
- * asks for reduced motion gets the end state at once, so the stylesheet
- * turns every animation off for them, and no tick that draws is hidden at
- * rest: with its animation gone, it stands drawn.
+ * the home page the six binders come down onto the shelf, one after
+ * another; on each work page the checker's ballpoint ticks draw themselves
+ * on the hero's document. The container of an entrance marks itself
+ * `data-entrance`, and everything that moves on load sits inside it. A
+ * reader who asks for reduced motion gets the end state at once, so the
+ * stylesheet turns every animation off for them, and nothing that moves is
+ * hidden at rest: with its animation gone, it stands in place.
  *
  * Every assertion reads the emitted export: the HTML of every page and the
  * stylesheets it links.
@@ -33,7 +34,7 @@ function readMotion(html: string): Motion {
         });
       },
     })
-    .on("[class*='animate-tick']", {
+    .on("[class*='animate-tick'], [class*='animate-shelve']", {
       element(element) {
         motion.risers.push({
           inside: depth > 0,
@@ -60,7 +61,8 @@ for (const file of everyPage) {
   test(`${file} hides nothing that draws, so reduced motion sees its end state`, () => {
     for (const riser of readMotion(readExport(file)).risers) {
       expect(riser.classes.split(/\s+/)).not.toContain("opacity-0");
-      /* A tick hidden by its dash would stay hidden with the animation off. */
+      /* A tick hidden by its dash, or a binder by its opacity, would stay
+       * hidden with the animation off. */
       expect(riser.style).not.toMatch(/stroke-dashoffset/);
       expect(riser.style).not.toMatch(/opacity:\s*0(?![.\d])/);
     }

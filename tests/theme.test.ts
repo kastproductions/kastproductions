@@ -1,14 +1,14 @@
 /*
  * The visual world every page wears, as the browser receives it.
  *
- * ADR-0011 keeps one light theme. A reader whose system asks for dark mode
+ * ADR-0013 keeps one light theme. A reader whose system asks for dark mode
  * gets the same page, so the stylesheet the export ships must hold no second
  * theme: no `dark` class, no dark colour scheme, and no rule that answers a
- * dark system preference. The two families, Newsreader for headings and
- * Schibsted Grotesk for the rest, load from the export itself, because a
- * request to Google at runtime is a request a reader did not agree to, and
- * both must carry every Lithuanian letter, because half the site is written
- * in Lithuanian. There are no mono strings.
+ * dark system preference. The one family, Archivo, which sets headings,
+ * spine labels and reading text at three widths, loads from the export
+ * itself, because a request to Google at runtime is a request a reader did
+ * not agree to, and must carry every Lithuanian letter, because half the
+ * site is written in Lithuanian. There are no mono strings.
  *
  * Every assertion reads the emitted export: the HTML of every page and the
  * stylesheets that HTML links.
@@ -100,7 +100,7 @@ function fontFaces(): FontFace[] {
 
 const faces = fontFaces();
 
-for (const family of ["Newsreader", "Schibsted Grotesk"]) {
+for (const family of ["Archivo"]) {
   test(`${family} loads from the export`, () => {
     const own = faces.filter((face) => face.family === family);
     expect(own.length).toBeGreaterThan(0);
@@ -124,10 +124,10 @@ test("no page and no stylesheet asks Google for a font", () => {
 /* Every letter Lithuanian adds to the Latin alphabet, in both cases. */
 const lithuanianLetters = "ąčęėįšųūžĄČĘĖĮŠŲŪŽ";
 
-for (const family of ["Newsreader", "Schibsted Grotesk"]) {
+for (const family of ["Archivo"]) {
   test(`${family} carries every Lithuanian letter and every letter of every reference's name`, () => {
-    /* Both faces are variable fonts, so one face per subset carries every
-     * weight. A letter outside every range they state falls to another face,
+    /* The face is a variable font, so one face per subset carries every
+     * weight and width. A letter outside every range they state falls to another face,
      * and a heading set half in one face and half in another reads as a
      * fault. */
     const own = faces.filter((face) => face.family === family);
@@ -139,7 +139,7 @@ for (const family of ["Newsreader", "Schibsted Grotesk"]) {
 }
 
 test("no page sets a mono string, and no stylesheet loads a mono face", () => {
-  /* ADR-0010 and ADR-0011: the strings a machine wrote are gone from the
+  /* ADR-0010 and ADR-0013: the strings a machine wrote are gone from the
    * offer, and every word on the page is a person's. */
   for (const file of everyPage) {
     const classes = [...readExport(file).matchAll(/\bclass="([^"]*)"/g)].flatMap(([, value]) =>
@@ -201,9 +201,10 @@ for (const file of everyPage) {
   });
 
   test(`${file} draws no illustration`, () => {
-    /* ADR-0011: the pages carry no drawn pictures. The one SVG a page may
+    /* ADR-0013: the pages carry no drawn pictures. The one SVG a page may
      * hold is an icon built with lucide-react: one of its own, or the
-     * checker's tick (`PenTick`), which its factory draws. */
+     * checker's tick (`CheckTick`), which its factory draws. The binders
+     * are set in markup, not drawn. */
     const svgs = readExport(file).match(/<svg\b[^>]*>/g) ?? [];
     for (const tag of svgs) {
       expect(tag).toMatch(/\bclass="[^"]*\blucide\b/);

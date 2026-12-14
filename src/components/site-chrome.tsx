@@ -15,8 +15,9 @@ import {
   type PageRecord,
   trial,
   trialHref,
-  workPages,
+  workPageList,
 } from "@/content";
+import { BinderTab } from "@/components/binder";
 import { MobileNav } from "@/components/mobile-nav";
 import { Actions, PullLink } from "@/components/section";
 import { buttonVariants } from "@/components/ui/button";
@@ -113,10 +114,10 @@ function LanguageSwitch({
 }
 
 const headerLinkClass =
-  "inline-flex min-h-11 items-center text-note font-medium whitespace-nowrap text-ink no-underline underline-offset-[0.45em] transition-colors hover:text-pen aria-[current=page]:underline aria-[current=page]:decoration-1";
+  "inline-flex min-h-11 items-center text-note font-medium whitespace-nowrap text-ink no-underline underline-offset-[0.45em] hover:underline hover:decoration-1 aria-[current=page]:underline aria-[current=page]:decoration-2";
 
 const sheetLinkClass =
-  "block border-b border-rule py-4 font-heading text-title no-underline aria-[current=page]:text-pen";
+  "block border-b border-rule py-4 text-title font-semibold no-underline aria-[current=page]:underline";
 
 export function SiteHeader({ page }: Chrome) {
   const { locale, path, twin } = placeOf(page);
@@ -178,7 +179,7 @@ function FooterColumn({
   return (
     <div className={cn("md:col-span-4 lg:col-span-2", className)}>
       <h2 className="mb-4 text-note font-medium text-faint">{title}</h2>
-      <ul className="grid gap-1 text-ink [&_a]:inline-flex [&_a]:min-h-8 [&_a]:items-center [&_a]:text-body [&_a]:no-underline [&_a]:underline-offset-[0.3em] [&_a:hover]:text-pen [&_a:hover]:underline [&_a[aria-current=page]]:underline">
+      <ul className="grid gap-1 text-ink [&_a]:inline-flex [&_a]:min-h-8 [&_a]:items-center [&_a]:text-body [&_a]:no-underline [&_a]:underline-offset-[0.3em] [&_a:hover]:underline [&_a[aria-current=page]]:underline">
         {children}
       </ul>
     </div>
@@ -188,7 +189,7 @@ function FooterColumn({
 export function SiteFooter({ page }: Chrome) {
   const { locale, path } = placeOf(page);
   const words = chrome[locale];
-  const work = workPages.map((pair) => pair[locale]);
+  const work = workPageList.map((entry) => ({ record: entry.record[locale], binder: entry.workFunction.binder }));
   return (
     <footer className="border-t border-rule pt-[clamp(3rem,6vw,4.5rem)] pb-8" id="contact">
       <div className="wrap grid-page gap-y-12">
@@ -200,8 +201,9 @@ export function SiteFooter({ page }: Chrome) {
 
         {work.length > 0 ? (
           <FooterColumn className="lg:col-span-3" title={words.work}>
-            {work.map((record) => (
-              <li key={record.path}>
+            {work.map(({ record, binder }) => (
+              <li className="flex items-center gap-2.5" key={record.path}>
+                <BinderTab binder={binder} />
                 <PageLink current={path} href={record.path}>
                   {record.name}
                 </PageLink>

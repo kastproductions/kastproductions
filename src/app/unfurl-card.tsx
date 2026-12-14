@@ -47,18 +47,21 @@ const PAPER = token("paper");
 const INK = token("ink");
 const FAINT = token("faint");
 const RULE = token("rule");
-const PEN = token("pen");
+const BALLPOINT = token("ballpoint");
+const BINDERS = ["orders", "requests", "sales", "finance", "people", "compliance"].map((name) =>
+  token(`binder-${name}`),
+);
 
 /*
  * Satori reads TTF only. Google Fonts serves a static, subset TTF when the
  * request comes from a non-browser client, so each face is fetched at build
- * time with just the glyphs the card of one language uses. The faces and
- * weights are the page's own: Newsreader 400 for the headline, Schibsted
- * Grotesk 700 for the name and 500 for the line under them.
+ * time with just the glyphs the card of one language uses, at the width
+ * the page sets it: Archivo wide (116) at 600 for the headline, and at its
+ * normal width at 700 for the name and 500 for the line under them.
  */
-async function loadFont(family: string, weight: number, text: string): Promise<ArrayBuffer> {
+async function loadFont(family: string, weight: number, text: string, width = 100): Promise<ArrayBuffer> {
   const css = await fetch(
-    `https://fonts.googleapis.com/css2?family=${family.replaceAll(" ", "+")}:wght@${weight}&text=${encodeURIComponent(text)}`,
+    `https://fonts.googleapis.com/css2?family=${family.replaceAll(" ", "+")}:wdth,wght@${width},${weight}&text=${encodeURIComponent(text)}`,
   ).then((response) => response.text());
   const url = css.match(/src: url\((.+?)\) format\('truetype'\)/)?.[1];
   if (!url) {
@@ -72,15 +75,15 @@ async function loadFont(family: string, weight: number, text: string): Promise<A
 }
 
 /* The card of one language: the brand, the home page's heading, and the
- * city and the mailbox under a rule. */
+ * six binders of the shelf beside the city and the mailbox. */
 export async function unfurlCard(locale: Locale): Promise<ImageResponse> {
   const headline = home[locale].hero.heading;
   const line = `${location.city}, ${location.country[locale]}`;
 
   const [display, nameplate, label] = await Promise.all([
-    loadFont("Newsreader", 400, headline),
-    loadFont("Schibsted Grotesk", 700, brand),
-    loadFont("Schibsted Grotesk", 500, `${line}${contactEmail}`),
+    loadFont("Archivo", 600, headline, 116),
+    loadFont("Archivo", 700, brand),
+    loadFont("Archivo", 500, `${line}${contactEmail}`),
   ]);
 
   return new ImageResponse(
@@ -95,7 +98,7 @@ export async function unfurlCard(locale: Locale): Promise<ImageResponse> {
           padding: "64px 80px",
           backgroundColor: PAPER,
           color: INK,
-          fontFamily: "Schibsted Grotesk",
+          fontFamily: "Archivo",
         }}
       >
         <div style={{ display: "flex", fontSize: 34, fontWeight: 700, letterSpacing: "-0.02em" }}>
@@ -104,12 +107,12 @@ export async function unfurlCard(locale: Locale): Promise<ImageResponse> {
         <div
           style={{
             display: "flex",
-            fontFamily: "Newsreader",
-            fontSize: 96,
-            fontWeight: 400,
-            lineHeight: 1,
+            fontFamily: "Archivo Wide",
+            fontSize: 76,
+            fontWeight: 600,
+            lineHeight: 1.04,
             letterSpacing: "-0.03em",
-            maxWidth: 960,
+            maxWidth: 1000,
           }}
         >
           {headline}
@@ -117,25 +120,32 @@ export async function unfurlCard(locale: Locale): Promise<ImageResponse> {
         <div
           style={{
             display: "flex",
-            justifyContent: "space-between",
-            paddingTop: 24,
-            borderTop: `2px solid ${RULE}`,
+            alignItems: "flex-end",
+            gap: 40,
+            borderBottom: `10px solid ${RULE}`,
             fontSize: 24,
             fontWeight: 500,
             color: FAINT,
           }}
         >
-          <span>{line}</span>
-          <span style={{ color: PEN }}>{contactEmail}</span>
+          <div style={{ display: "flex", gap: 6 }}>
+            {BINDERS.map((colour) => (
+              <div key={colour} style={{ display: "flex", width: 34, height: 110, backgroundColor: colour }} />
+            ))}
+          </div>
+          <div style={{ display: "flex", flex: 1, justifyContent: "space-between", paddingBottom: 14 }}>
+            <span>{line}</span>
+            <span style={{ color: BALLPOINT }}>{contactEmail}</span>
+          </div>
         </div>
       </div>
     ),
     {
       ...unfurlSize,
       fonts: [
-        { name: "Newsreader", data: display, weight: 400, style: "normal" },
-        { name: "Schibsted Grotesk", data: nameplate, weight: 700, style: "normal" },
-        { name: "Schibsted Grotesk", data: label, weight: 500, style: "normal" },
+        { name: "Archivo Wide", data: display, weight: 600, style: "normal" },
+        { name: "Archivo", data: nameplate, weight: 700, style: "normal" },
+        { name: "Archivo", data: label, weight: 500, style: "normal" },
       ],
     },
   );

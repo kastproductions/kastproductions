@@ -88,7 +88,6 @@ export const home = localized({
         "Didžiąją dalį gali atlikti agentas, o žmogus patikrina ir pasirašo.",
       ],
       main: "Darbo sritys",
-      sectors: "Šakos, kuriose toks darbas kartojasi",
       missing:
         "Jūsų darbo sąraše nėra? Parašykite, o aš patikrinsiu, ar jis atitinka tas pačias keturias sąlygas.",
     },
@@ -243,7 +242,6 @@ export const home = localized({
         "An agent can do most of it while a person checks and signs.",
       ],
       main: "Areas of work",
-      sectors: "Sectors where this work repeats",
       missing: "Not on the list? Write, and I’ll check your work against the same four conditions.",
     },
     how: {

@@ -1,16 +1,16 @@
-import { Artefact, CheckedBy, Figure, OpenMark, OpenQuestion, Paper, PaperHead, PenTick } from "@/components/document";
+import { Artefact, CheckedBy, Figure, OpenMark, OpenQuestion, Paper, PaperHead, CheckTick } from "@/components/document";
 import { exampleLog, founder, home, type Locale } from "@/content";
 import { cn } from "@/lib/utils";
 
 /*
- * The home page's artefact (ADR-0011, ADR-0012): one day of the agent's
+ * The home page's artefact (ADR-0012, ADR-0013): one day of the agent's
  * work set as a paper log, a line for each function, what came in and what
- * was done, with the checker's red tick beside each line he passed and an
- * open ring beside the one that waits for the client. It ends on the open
- * question and "Patikrino: Karolis Stulgys" with the date. It is made up, so
- * `Artefact` labels it as an example. It is the page's one entrance: the
- * ticks draw themselves in turn on load, and a reader who asks for reduced
- * motion gets them drawn at once.
+ * was done in print, with the checker's ballpoint tick beside each line he
+ * passed and an open ring beside the one that waits for the client. It ends
+ * on the open question and "Patikrino: Karolis Stulgys" with the date. It is
+ * made up, so `Artefact` labels it as an example. It sits beside "who
+ * checks", so its ticks stand drawn: the home page's one entrance is the
+ * shelf.
  *
  * On a phone the table has no room for three columns of words, so each row
  * becomes a small grid: the time and the function on one line, what came
@@ -22,13 +22,11 @@ type Words = (typeof home)[Locale]["hero"]["log"];
 
 const cell = "py-2 align-top";
 
-export function HeroWorkLog({ locale }: { locale: Locale }) {
+export function WorkLog({ locale, className }: { locale: Locale; className?: string }) {
   const hero = home[locale].hero;
   const words = hero.log;
-  /* Every line but the last is ticked, so the checker's line comes next. */
-  const ticked = words.lines.length - 1;
   return (
-    <Artefact caption={hero.caption} entrance locale={locale}>
+    <Artefact caption={hero.caption} className={className} locale={locale}>
       <Paper className="flex flex-col gap-3">
         <PaperHead meta={<Figure value={exampleLog.date} />} title={words.title} />
         <table className="w-full border-collapse text-left max-sm:block">
@@ -54,7 +52,6 @@ export function HeroWorkLog({ locale }: { locale: Locale }) {
                 key={line.area}
                 line={line}
                 open={index === words.lines.length - 1}
-                order={index}
                 time={exampleLog.times[index]}
                 words={words}
               />
@@ -62,7 +59,7 @@ export function HeroWorkLog({ locale }: { locale: Locale }) {
           </tbody>
         </table>
         <OpenQuestion label={words.open} question={words.question} />
-        <CheckedBy date={exampleLog.date} label={words.checkedBy} name={founder} order={ticked} />
+        <CheckedBy date={exampleLog.date} label={words.checkedBy} name={founder} />
       </Paper>
     </Artefact>
   );
@@ -72,13 +69,11 @@ export function HeroWorkLog({ locale }: { locale: Locale }) {
 function LogLine({
   line,
   time,
-  order,
   open,
   words,
 }: {
   line: Words["lines"][number];
   time: string;
-  order: number;
   open: boolean;
   words: Words;
 }) {
@@ -104,7 +99,7 @@ function LogLine({
       </td>
       <td className="pt-2 pl-1 text-right align-top max-sm:col-start-2 max-sm:row-span-3 max-sm:row-start-1">
         <span className="flex justify-end">
-          {open ? <OpenMark label={words.open} /> : <PenTick order={order} />}
+          {open ? <OpenMark label={words.open} /> : <CheckTick />}
         </span>
       </td>
     </tr>

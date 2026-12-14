@@ -41,7 +41,14 @@ export const sectorList: Sector[] = Object.values(sectors);
  * credit control, claims intake or public procurement, are examples inside
  * the function that covers them rather than a list of their own.
  * ------------------------------------------------------------------------- */
+/* The binder a function is filed in on the site's shelf (ADR-0013): each
+ * function has its own binder colour, and the component layer maps the key
+ * to it. */
+export type Binder = "orders" | "requests" | "sales" | "finance" | "people" | "compliance";
+
 export type WorkFunction = {
+  /* Which binder on the shelf holds this function. */
+  binder: Binder;
   /* The function, as a reader names the team that does it. */
   name: Localized<string>;
   /* What the agent does, in one line that follows the name. */
@@ -93,6 +100,7 @@ export type WorkPage = {
 export const workPageList: WorkPage[] = [
   {
     workFunction: {
+      binder: "orders",
       name: localized({ lt: "Užsakymai ir logistika", en: "Orders and logistics" }),
       summary: localized({
         lt: "suveda užsakymus iš laiškų ir PDF failų į jūsų sistemą, parengia patvirtinimus, CMR ir kitus siuntos dokumentus, seka krovinius ir parengia muitinės deklaracijas",
@@ -229,6 +237,7 @@ export const workPageList: WorkPage[] = [
   },
   {
     workFunction: {
+      binder: "requests",
       name: localized({ lt: "Klientų užklausos", en: "Customer requests" }),
       summary: localized({
         lt: "surūšiuoja bendrą pašto dėžutę, parengia atsakymus pagal jūsų žinių bazę, tvarko grąžinimus ir skundus pagal jūsų taisykles ir atnaujina CRM",
@@ -365,6 +374,7 @@ export const workPageList: WorkPage[] = [
   },
   {
     workFunction: {
+      binder: "sales",
       name: localized({ lt: "Pardavimų administravimas", en: "Sales administration" }),
       summary: localized({
         lt: "parengia komercinius pasiūlymus pagal kainoraščius, tvarko CRM, peržiūri pirkimų dokumentus, sutikrina reikalavimus ir parengia pasiūlymus konkursams",
@@ -493,6 +503,7 @@ export const workPageList: WorkPage[] = [
   },
   {
     workFunction: {
+      binder: "finance",
       name: localized({ lt: "Finansai ir apskaita", en: "Finance and accounting" }),
       summary: localized({
         lt: "suveda pirminius dokumentus, sutikrina gaunamas sąskaitas su užsakymais, apskaičiuoja darbo užmokestį, primena apie pradelstus mokėjimus ir parengia PVM deklaraciją bei mėnesio ataskaitas",
@@ -633,6 +644,7 @@ export const workPageList: WorkPage[] = [
   },
   {
     workFunction: {
+      binder: "people",
       name: localized({ lt: "Personalo administravimas", en: "HR administration" }),
       summary: localized({
         lt: "rengia darbo sutartis, įsakymus ir pranešimus „Sodrai“, tvarko darbo laiko žiniaraščius, atostogų apskaitą ir naujų darbuotojų dokumentus",
@@ -761,6 +773,7 @@ export const workPageList: WorkPage[] = [
   },
   {
     workFunction: {
+      binder: "compliance",
       name: localized({ lt: "Atitiktis ir patikros", en: "Compliance and checks" }),
       summary: localized({
         lt: "atlieka pirminę KYC ir AML peržiūrą, sankcijų ir PEP patikras, tikrina sutartis pagal jūsų taisykles ir draudimo žalų dokumentus; galutinį sprendimą priima jūsų atsakingas asmuo",

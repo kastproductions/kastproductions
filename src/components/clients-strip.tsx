@@ -19,7 +19,7 @@ export function ClientsStrip({ heading }: { heading: ReactNode }) {
         {clients.map((client) => (
           <li key={client.name}>
             <a
-              className="text-body font-medium whitespace-nowrap text-ink no-underline underline-offset-[0.3em] hover:text-pen hover:underline"
+              className="text-body font-medium whitespace-nowrap text-ink no-underline underline-offset-[0.3em] hover:underline"
               href={client.url}
               rel="noreferrer"
             >

@@ -4,11 +4,12 @@ import { chrome, type Locale } from "@/content";
 import { cn } from "@/lib/utils";
 
 /*
- * The parts a document artefact is set from (ADR-0011): every example the
+ * The parts a document artefact is set from (ADR-0013): every example the
  * site shows is a real-looking paper (a work log, an order confirmation, an
- * invoice and its ledger entry, a file note), set on `sheet` with hairlines between its rows and its
- * figures in tabular numerals (`Figure`), and marked by the checker's red
- * pen.
+ * invoice and its ledger entry, a file note), a white sheet lying on the
+ * grey desk, with hairlines between its rows and its figures in tabular
+ * numerals (`Figure`). The agent's work on it is printed black; the
+ * checker's ticks and his line are in ballpoint blue.
  *
  * Every artefact is made up, so `Artefact` carries the example label in the
  * page's language and marks itself `data-example`, which
@@ -17,24 +18,24 @@ import { cn } from "@/lib/utils";
  * (`data-entrance`, which `tests/motion.test.ts` reads).
  */
 
-/* The checker's tick, drawn with lucide-react's own factory so it is an
+/* The checker's ballpoint tick, drawn with lucide-react's own factory so it is an
  * icon like any other (`lucide` class, hidden from a screen reader, sized as
  * an icon). Its one path is measured as 1, so the entrance can draw it from
  * nothing to whole through the dash offset. */
-const PenTickIcon = createLucideIcon("pen-tick", [
+const CheckTickIcon = createLucideIcon("check-tick", [
   ["path", { d: "M3.5 13.5c1.7 1.1 3.4 2.9 4.7 5.2C11 12.3 15.3 7.2 20.8 4.2", pathLength: 1, key: "tick" }],
 ]);
 
-/* One tick in the red pen. `order` sets its turn in the entrance, where the
+/* One tick in ballpoint blue. `order` sets its turn in the entrance, where the
  * artefact has one; outside an entrance it stands drawn. */
-export function PenTick({ order, className }: { order?: number; className?: string }) {
+export function CheckTick({ order, className }: { order?: number; className?: string }) {
   const style =
     order === undefined ? undefined : ({ "--tick-delay": `${0.35 + order * 0.28}s` } as CSSProperties);
   return (
-    <PenTickIcon
+    <CheckTickIcon
       aria-hidden="true"
       className={cn(
-        "size-5 shrink-0 text-pen [stroke-dasharray:1]",
+        "size-5 shrink-0 text-ballpoint [stroke-dasharray:1]",
         order !== undefined && "motion-safe:animate-tick",
         className,
       )}
@@ -48,14 +49,14 @@ export function PenTick({ order, className }: { order?: number; className?: stri
  * "Example". It is a label, not a badge. */
 export function ExampleLabel({ locale, className }: { locale: Locale; className?: string }) {
   return (
-    <span data-slot="example-label" className={cn("text-label font-semibold text-pen", className)}>
+    <span data-slot="example-label" className={cn("text-label font-semibold text-ink", className)}>
       {chrome[locale].example}
     </span>
   );
 }
 
 /* A made-up document on the page: the example label and a caption above
- * it, then the paper. */
+ * it, then the paper lying on the grey desk. */
 export function Artefact({
   locale,
   caption,
@@ -75,12 +76,12 @@ export function Artefact({
         <ExampleLabel locale={locale} />
         <span>{caption}</span>
       </figcaption>
-      {children}
+      <div className="bg-shelf p-3 sm:p-5">{children}</div>
     </figure>
   );
 }
 
-/* The paper itself: the sheet colour, square, with a hairline edge. */
+/* The paper itself: a white sheet, square, with a hairline edge. */
 export function Paper({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
@@ -133,8 +134,8 @@ export function PaperLabel({ className, ...props }: ComponentProps<"span">) {
   return <span className={cn("block text-label text-faint", className)} {...props} />;
 }
 
-/* The line a checker signs on: the label and the name, the date at the
- * right, and the tick in the red pen. */
+/* The line a checker signs on: the label and the name in ballpoint, the
+ * date at the right, and his tick. */
 export function CheckedBy({
   label,
   name,
@@ -148,9 +149,9 @@ export function CheckedBy({
 }) {
   return (
     <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-ink pt-3 text-small">
-      <PenTick order={order} />
+      <CheckTick order={order} />
       <span>
-        {label}: <b className="font-semibold">{name}</b>
+        {label}: <b className="font-semibold text-ballpoint">{name}</b>
       </span>
       {date ? <span className="ml-auto whitespace-nowrap text-prose">{date}</span> : null}
     </p>

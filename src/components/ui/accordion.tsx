@@ -4,7 +4,7 @@ import { PlusIcon } from "lucide-react"
 
 /*
  * Questions and answers between ink rules, square-edged. The question is
- * set in the serif at title size; the plus turns into a cross when the
+ * set at title size in the semibold; the plus turns into a cross when the
  * answer opens.
  */
 function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
@@ -37,7 +37,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/accordion-trigger relative flex flex-1 items-start justify-between gap-6 py-5 text-left font-heading text-title font-normal text-pretty text-foreground transition-colors hover:text-pen aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:mt-1 **:data-[slot=accordion-trigger-icon]:size-5",
+          "group/accordion-trigger relative flex flex-1 items-start justify-between gap-6 py-5 text-left text-title font-semibold text-pretty text-foreground hover:underline hover:decoration-1 hover:underline-offset-4 aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:mt-1 **:data-[slot=accordion-trigger-icon]:size-5",
           className
         )}
         {...props}
@@ -67,7 +67,7 @@ function AccordionContent({
     >
       <div
         className={cn(
-          "h-(--accordion-panel-height) max-w-(--measure) pt-0 pb-6 text-body text-prose data-ending-style:h-0 data-starting-style:h-0 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-pen [&_p:not(:last-child)]:mb-4",
+          "h-(--accordion-panel-height) max-w-(--measure) pt-0 pb-6 text-body text-prose data-ending-style:h-0 data-starting-style:h-0 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:decoration-2 [&_p:not(:last-child)]:mb-4",
           className
         )}
       >

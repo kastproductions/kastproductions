@@ -4,7 +4,7 @@ import { type Localized, localized } from "./locale";
  * The work pages' documents
  *
  * Each function page shows the work itself as a paper in its first screen
- * (ADR-0011, ADR-0012): an order email turned into a confirmation, a
+ * (ADR-0013, ADR-0012): an order email turned into a confirmation, a
  * morning's customer inbox, a tender requirements list, an invoice and the
  * entry it became, a new employee's paperwork, a KYC file note. Every one is
  * made up, and the page labels it as an example (`Artefact` in
@@ -100,7 +100,7 @@ export const bookkeepingDocument: Localized<WorkDocument> = localized<WorkDocume
   lt: {
     caption: "Gauta sąskaita ir jos apskaitos įrašas",
     title: "PVM sąskaita faktūra",
-    meta: "Serija PVZ Nr. 00977 · 2026-11-14",
+    meta: "Serija PVZ Nr. 00977, 2026-11-14",
     parties: [
       { label: "Pardavėjas", lines: [seller.name, `Įm. k. ${seller.code}`, `PVM k. ${seller.vat}`] },
       { label: "Pirkėjas", lines: [client.name, `Įm. k. ${client.code}`, `PVM k. ${client.vat}`] },
@@ -133,7 +133,7 @@ export const bookkeepingDocument: Localized<WorkDocument> = localized<WorkDocume
   en: {
     caption: "An incoming invoice and its ledger entry",
     title: "VAT invoice",
-    meta: "Series PVZ No. 00977 · 2026-11-14",
+    meta: "Series PVZ No. 00977, 2026-11-14",
     parties: [
       { label: "Seller", lines: [seller.name, `Co. code ${seller.code}`, `VAT code ${seller.vat}`] },
       { label: "Buyer", lines: [client.name, `Co. code ${client.code}`, `VAT code ${client.vat}`] },
@@ -172,7 +172,7 @@ export const orderConfirmationDocument: Localized<WorkDocument> = localized<Work
   lt: {
     caption: "Užsakymas iš el. laiško, suvestas į sistemą",
     title: "Užsakymo patvirtinimas",
-    meta: "Nr. UŽS-0533 · 2026-11-20",
+    meta: "Nr. UŽS-0533, 2026-11-20",
     parties: [
       { label: "Pirkėjas", lines: [seller.name, `Įm. k. ${seller.code}`, seller.address] },
       { label: "Gauta", lines: ["El. laiškas su PDF užsakymu", "2026-11-20, 08:14", "Pirkėjo užsakymas Nr. P-1187"] },
@@ -204,7 +204,7 @@ export const orderConfirmationDocument: Localized<WorkDocument> = localized<Work
   en: {
     caption: "An emailed order, entered in the system",
     title: "Order confirmation",
-    meta: "No. UŽS-0533 · 2026-11-20",
+    meta: "No. UŽS-0533, 2026-11-20",
     parties: [
       { label: "Buyer", lines: [seller.name, `Co. code ${seller.code}`, seller.address] },
       { label: "Received", lines: ["Email with a PDF order", "2026-11-20, 08:14", "Buyer’s order No. P-1187"] },
@@ -303,7 +303,7 @@ export const tenderChecklistDocument: Localized<WorkDocument> = localized<WorkDo
   lt: {
     caption: "Pirkimo reikalavimai ir juos įrodantys dokumentai",
     title: "Pirkimo reikalavimų sąrašas",
-    meta: "Pirkimas Nr. 1111 · 2026-12-08",
+    meta: "Pirkimas Nr. 1111, 2026-12-08",
     parties: [
       { label: "Pirkėjas", lines: [seller.name, `Įm. k. ${seller.code}`] },
       { label: "Pirkimo objektas", lines: ["Sandėlio lentynų tiekimas ir montavimas", "Pasiūlymai iki 2026-12-18"] },
@@ -331,7 +331,7 @@ export const tenderChecklistDocument: Localized<WorkDocument> = localized<WorkDo
   en: {
     caption: "A tender’s requirements and the documents that prove them",
     title: "Tender requirements list",
-    meta: "Tender No. 1111 · 2026-12-08",
+    meta: "Tender No. 1111, 2026-12-08",
     parties: [
       { label: "Buyer", lines: [seller.name, `Co. code ${seller.code}`] },
       { label: "Subject", lines: ["Supply and fitting of warehouse shelving", "Bids due 2026-12-18"] },
@@ -427,7 +427,7 @@ export const kycNoteDocument: Localized<WorkDocument> = localized<WorkDocument>(
   lt: {
     caption: "Naujo kliento bylos peržiūros pažyma",
     title: "KYC bylos peržiūros pažyma",
-    meta: "Byla K-0291 · 2026-11-18",
+    meta: "Byla K-0291, 2026-11-18",
     parties: [
       { label: "Klientas", lines: ["UAB „Naujas klientas“", "Įm. k. 333333333", "Didmeninė prekyba"] },
       { label: "Naudos gavėjas", lines: ["Vardenė Pavardenė", "Valdo 100 % akcijų"] },
@@ -457,7 +457,7 @@ export const kycNoteDocument: Localized<WorkDocument> = localized<WorkDocument>(
   en: {
     caption: "The file note on a new customer",
     title: "KYC file review note",
-    meta: "File K-0291 · 2026-11-18",
+    meta: "File K-0291, 2026-11-18",
     parties: [
       { label: "Customer", lines: ["UAB „Naujas klientas“", "Co. code 333333333", "Wholesale trade"] },
       { label: "Beneficial owner", lines: ["Vardenė Pavardenė", "Holds 100 % of the shares"] },
