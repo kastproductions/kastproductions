@@ -1,5 +1,4 @@
-import { CircleIcon } from "lucide-react";
-import { Artefact, CheckedBy, Figure, Paper, PaperHead, PenTick } from "@/components/document";
+import { Artefact, CheckedBy, Figure, OpenMark, OpenQuestion, Paper, PaperHead, PenTick } from "@/components/document";
 import { exampleLog, founder, home, type Locale } from "@/content";
 import { cn } from "@/lib/utils";
 
@@ -62,12 +61,7 @@ export function HeroWorkLog({ locale }: { locale: Locale }) {
             ))}
           </tbody>
         </table>
-        <p className="flex gap-2.5">
-          <CircleIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-faint" />
-          <span>
-            <b className="font-semibold">{words.open}:</b> {words.question}
-          </span>
-        </p>
+        <OpenQuestion label={words.open} question={words.question} />
         <CheckedBy date={exampleLog.date} label={words.checkedBy} name={founder} order={ticked} />
       </Paper>
     </Artefact>
@@ -110,14 +104,7 @@ function LogLine({
       </td>
       <td className="pt-2 pl-1 text-right align-top max-sm:col-start-2 max-sm:row-span-3 max-sm:row-start-1">
         <span className="flex justify-end">
-          {open ? (
-            <>
-              <CircleIcon aria-hidden="true" className="size-4 shrink-0 text-faint" />
-              <span className="sr-only">{words.open}</span>
-            </>
-          ) : (
-            <PenTick order={order} />
-          )}
+          {open ? <OpenMark label={words.open} /> : <PenTick order={order} />}
         </span>
       </td>
     </tr>

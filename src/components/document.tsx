@@ -1,4 +1,4 @@
-import { createLucideIcon } from "lucide-react";
+import { CircleIcon, createLucideIcon } from "lucide-react";
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { chrome, type Locale } from "@/content";
 import { cn } from "@/lib/utils";
@@ -153,6 +153,29 @@ export function CheckedBy({
         {label}: <b className="font-semibold">{name}</b>
       </span>
       {date ? <span className="ml-auto whitespace-nowrap text-prose">{date}</span> : null}
+    </p>
+  );
+}
+
+/* The open ring beside a line that waits for the client's decision, and
+ * what it means, for a screen reader. */
+export function OpenMark({ label, className }: { label: string; className?: string }) {
+  return (
+    <>
+      <CircleIcon aria-hidden="true" className={cn("size-4 shrink-0 text-faint", className)} />
+      <span className="sr-only">{label}</span>
+    </>
+  );
+}
+
+/* The one question a hand-back leaves for the client, under its ring. */
+export function OpenQuestion({ label, question, className }: { label: string; question: string; className?: string }) {
+  return (
+    <p className={cn("flex gap-2.5", className)}>
+      <CircleIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-faint" />
+      <span>
+        <b className="font-semibold">{label}:</b> {question}
+      </span>
     </p>
   );
 }
