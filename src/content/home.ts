@@ -85,7 +85,7 @@ export const home = localized({
         "Už šį darbą šiandien mokama žmogui.",
         "Jis kartojasi kas mėnesį.",
         "Klaida jame brangiai kainuoja.",
-        "Didžiąją dalį gali atlikti agentas, o žmogus patikrina ir pasirašo.",
+        "Didžiąją jo dalį gali atlikti agentas, o žmogus patikrina ir pasirašo.",
       ],
       main: "Darbo sritys",
       missing:
@@ -101,19 +101,19 @@ export const home = localized({
           text: "Nurodote, koks tai darbas, kiek maždaug dokumentų ar užklausų susidaro per mėnesį ir kokią sistemą naudojate. Atsakome per vieną darbo dieną.",
         },
         {
-          when: "1–14 diena",
+          when: "1–14 dienos",
           label: "Dvi savaitės su jūsų dokumentais",
           text: "Agentas dirba su jūsų tikrais dokumentais, o mes tikriname kiekvieną rezultatą, todėl matote, ką gautumėte įprastą mėnesį. Jei rezultatas netiks, nieko nemokėsite.",
         },
         {
           when: "Po bandymo",
-          label: "Fiksuota kaina",
-          text: "Po bandymo pagal tikrą darbų apimtį nustatome mėnesio kainą. Jei ji jums tinka, dirbame toliau.",
+          label: "Fiksuota mėnesio kaina",
+          text: "Pagal tikrą darbų apimtį nustatome fiksuotą mėnesio kainą. Jei ji jums tinka, dirbame toliau.",
         },
         {
           when: "Nuo tada",
           label: "Kas mėnesį",
-          text: "Dokumentus siunčiate kaip iki šiol. Atgal gaunate atliktą darbą, sąrašą to, kas patikrinta, ir klausimus, kuriuos spręsti turite jūs.",
+          text: "Dokumentus siunčiate kaip iki šiol, o mes grąžiname atliktą darbą, sąrašą to, kas patikrinta, ir klausimus, kuriuos turite išspręsti jūs.",
         },
       ],
     },
@@ -124,7 +124,7 @@ export const home = localized({
         {
           act: "Parengia",
           who: "AI agentas",
-          text: "Atlieka didžiąją darbo dalį: nuskaito laiškus ir dokumentus, suveda duomenis į jūsų sistemas, parengia atsakymų ir dokumentų projektus. Jei trūksta duomenų ar reikia priimti sprendimą, sustoja ir palieka klausimą žmogui.",
+          text: "Atlieka didžiąją darbo dalį: perskaito laiškus ir dokumentus, suveda duomenis į jūsų sistemas, parengia atsakymų ir dokumentų projektus. Jei trūksta duomenų ar reikia priimti sprendimą, sustoja ir palieka klausimą žmogui.",
         },
         {
           act: "Patikrina",
@@ -134,7 +134,7 @@ export const home = localized({
         {
           act: "Pasirašo",
           who: "Jūsų atsakingas asmuo",
-          text: "Kur įstatymas ar jūsų vidaus taisyklės reikalauja žmogaus parašo ar sprendimo, pasirašo ar sprendžia jūsų darbuotojas: darbo sutartį pasirašo vadovas, o galutinį KYC sprendimą priima atitikties pareigūnas.",
+          text: "Jei įstatymas ar jūsų vidaus taisyklės reikalauja žmogaus parašo ar sprendimo, pasirašo ar sprendžia jūsų darbuotojas: darbo sutartį pasirašo vadovas, o galutinį KYC sprendimą priima atitikties pareigūnas.",
         },
       ],
       outside: "Agentas savarankiškai nieko nesiunčia už jūsų įmonės ribų.",
@@ -161,11 +161,11 @@ export const home = localized({
     founder: {
       heading: `Apie ${brand}`,
       role: "įkūrėjas",
-      bio: "Dirbame Vilniuje. AI agentus, kurie atlieka šį darbą, paruošiame ir prižiūrime patys, o kiekvieną rezultatą patikriname ir už jį atsakome.",
+      bio: "Dirbame Vilniuje. AI agentus, kurie atlieka šį darbą, parengiame ir prižiūrime patys, o kiekvieną rezultatą patikriname ir už jį atsakome.",
       about: "Apie mus ir šešias rekomendacijas",
       clients: "Prieš tai mūsų įkūrėjas kūrė programinę įrangą šioms įmonėms",
       referenceNote:
-        "Tai rekomendacija apie ankstesnį mūsų įkūrėjo programuotojo darbą, ne apie šią paslaugą. Ji cituojama originalo kalba.",
+        "Tai rekomendacija apie ankstesnį mūsų įkūrėjo programuotojo darbą, o ne apie šią paslaugą. Ji cituojama originalo kalba.",
     },
     questions: {
       heading: "Klausimai",
@@ -173,7 +173,7 @@ export const home = localized({
       items: [
         {
           q: "Ar reikės diegti naują programą ar mokytis ja naudotis?",
-          a: "Ne. Perkate atliktą darbą, ne programą: nieko nereikia diegti, mokytis ar prižiūrėti. Dokumentus siunčiate kaip iki šiol, o atgal gaunate rezultatą.",
+          a: "Ne. Perkate atliktą darbą, ne programą: nieko nereikia diegti, mokytis ar prižiūrėti. Dokumentus siunčiate kaip iki šiol, o mes grąžiname rezultatą.",
         },
         {
           q: "Ar tai tinka mūsų šakai?",
@@ -181,7 +181,7 @@ export const home = localized({
         },
         {
           q: "Kas bus, jei agentas suklys?",
-          a: "Kiekvieną rezultatą patikriname prieš atiduodami jums, todėl agento klaida pirmiausia turi praeiti pro mus. Jei klaidą vis tiek rasite, ją ištaisysime ir pakeisime patikrą, kad ji nepasikartotų.",
+          a: "Kiekvieną rezultatą patikriname prieš atiduodami jums, todėl agento klaida jus pasiektų tik tada, jei jos nepastebėtume mes. Jei klaidą vis tiek rasite, ją ištaisysime ir pakeisime patikrą, kad tokia klaida nepasikartotų.",
         },
         {
           q: "Kas atsako už rezultatą?",
@@ -246,7 +246,7 @@ export const home = localized({
     },
     how: {
       heading: "How it works",
-      note: "First a two-week trial, then the month as usual.",
+      note: "First a two-week trial, then the work every month.",
       steps: [
         {
           when: "Today",
@@ -260,8 +260,8 @@ export const home = localized({
         },
         {
           when: "After the trial",
-          label: "One fixed fee",
-          text: "After the trial we set the monthly fee from the real volume. If it suits you, we carry on.",
+          label: "One fixed monthly fee",
+          text: "We set the fixed monthly fee from the real volume. If it suits you, we carry on.",
         },
         {
           when: "From then on",

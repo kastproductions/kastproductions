@@ -30,7 +30,7 @@ const mailbox = <a href={`mailto:${contactEmail}`}>{contactEmail}</a>;
 const copy = localized<LegalCopy>({
   lt: {
     heading: "Paslaugų teikimo sąlygos",
-    lede: "Šios sąlygos nusako, ką perkate ir ko abi šalys gali tikėtis. Konkretų darbą ir jo kainą nurodo mūsų pasirašomas užsakymas. Jei užsakymas skiriasi nuo šių sąlygų, taikomas užsakymas.",
+    lede: "Šios sąlygos nusako, ką perkate ir ko abi šalys gali tikėtis. Konkretų darbą ir jo kainą nurodo užsakymas, kurį pasirašome. Jei užsakymas skiriasi nuo šių sąlygų, taikomas užsakymas.",
     changed: "Paskutinį kartą atnaujinta",
     sections: [
       {
@@ -69,7 +69,7 @@ const copy = localized<LegalCopy>({
       },
       {
         id: "fee",
-        title: "Mėnesio kaina",
+        title: "Fiksuota mėnesio kaina",
         body: [
           <>{priceRule.lt}</>,
           <>Kaina ir sąskaitų išrašymo tvarka nurodomos užsakyme.</>,

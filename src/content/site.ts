@@ -205,8 +205,8 @@ export const trial = localized({
  * no number. The home page, every work page and the terms print it, so it
  * is written once here. */
 export const priceRule = localized({
-  lt: "Fiksuota mėnesio kaina nustatoma po bandymo pagal tikrą darbų apimtį ir visada yra mažesnė, nei jums kainuoja ši pozicija. Jums nereikia nei ieškoti darbuotojo, nei jo mokyti, nei rūpintis pavadavimu atostogų metu.",
-  en: "One fixed monthly fee, set after the trial from the real volume, and always lower than what the role costs you. No recruiting, training or holiday cover.",
+  lt: "Fiksuotą mėnesio kainą nustatome po bandymo pagal tikrą darbų apimtį. Ji visada mažesnė, nei jums kainuoja darbuotojas šiose pareigose. Jums nereikia nei ieškoti darbuotojo, nei jo mokyti, nei rūpintis pavadavimu atostogų metu.",
+  en: "One fixed monthly fee, set after the trial from the real volume, and always lower than what the role costs you. You don’t have to recruit, train or cover holidays.",
 });
 
 /* The trial mail from a page in one language. A page that has a work of its
@@ -230,7 +230,7 @@ export const chrome = localized({
     /* The language switch, printed in the language it leads to. */
     switchLabel: "English",
     tagline:
-      "Atliktas darbas, ne dar viena programa. Didžiąją dalį atlieka AI agentas, o kiekvieną rezultatą patikrina žmogus, kuris už jį atsako.",
+      "Atliktas darbas, ne dar viena programa. Didžiąją jo dalį atlieka AI agentas, o kiekvieną rezultatą patikrina mūsų specialistas. Už rezultatą atsakome mes.",
     work: "Darbai",
     company: "Įmonė",
     legal: "Teisinė informacija",
@@ -244,7 +244,7 @@ export const chrome = localized({
     pages: "Pages",
     switchLabel: "Lietuviškai",
     tagline:
-      "Finished work, not another piece of software. An AI agent does most of it, and a person checks every result and answers for it.",
+      "Finished work, not another piece of software. An AI agent does most of it, a person on our side checks every result, and we answer for it.",
     work: "Work",
     company: "Company",
     legal: "Legal",

@@ -168,7 +168,7 @@ function Shelf({ locale }: { locale: Locale }) {
 }
 
 /* Archivo sets its en dash short and tight against the figures, so
- * "1–14 diena" reads as a hyphen; the dash gets a little air of its own. */
+ * "1–14 dienos" reads as a hyphen; the dash gets a little air of its own. */
 function withAiredDash(text: string) {
   return text.split("–").flatMap((part, index) =>
     index === 0

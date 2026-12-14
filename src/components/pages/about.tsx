@@ -65,7 +65,7 @@ const copy = localized({
     clientsHeading: "Prieš tai mūsų įkūrėjas kūrė programinę įrangą šioms įmonėms",
     referencesTitle: "Šešios rekomendacijos iš įkūrėjo programuotojo karjeros",
     referencesNote:
-      "Jas parašė žmonės, su kuriais mūsų įkūrėjas kūrė programinę įrangą. Jos cituojamos originalo kalba, nieko nekeičiant, ir kalba apie jo programuotojo darbą, ne apie šią paslaugą.",
+      "Jas parašė žmonės, su kuriais mūsų įkūrėjas kūrė programinę įrangą. Jos cituojamos originalo kalba ir be pakeitimų. Visose jose kalbama apie jo programuotojo darbą, o ne apie šią paslaugą.",
     trialHeading: "Išbandykite su savo dokumentais.",
     trialNote: "Parašykite, koks tai darbas, ir per dvi savaites pamatysite, kaip jis atliekamas.",
   },

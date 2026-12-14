@@ -38,7 +38,7 @@ import {
 const copy = localized({
   lt: {
     heading: "Pradėkite nemokamą bandymą arba tiesiog parašykite.",
-    lede: "Parašykite, koks tai darbas, kiek maždaug dokumentų ar užklausų susidaro per mėnesį ir kokią sistemą naudojate dabar. Laiškas jau paruoštas: tereikia atsakyti į tris jame esančius klausimus.",
+    lede: "Parašykite, koks tai darbas, kiek maždaug dokumentų ar užklausų susidaro per mėnesį ir kokią sistemą naudojate dabar. Laiškas jau parengtas: tereikia atsakyti į jame esančius tris klausimus.",
     nextTitle: "Kas vyksta, kai parašote",
     privacyLink: "Kur tvarkomi jūsų dokumentai",
     next: [
@@ -48,11 +48,11 @@ const copy = localized({
       },
       {
         term: "Dvi savaitės",
-        value: "Darbas atliekamas su jūsų tikrais dokumentais, o kiekvieną rezultatą patikriname mes.",
+        value: "Darbą atliekame su jūsų tikrais dokumentais ir kiekvieną rezultatą patikriname.",
       },
       {
         term: "Po bandymo",
-        value: "Pagal tikrą darbų apimtį nustatome fiksuotą mėnesio kainą, mažesnę, nei jums kainuoja ši pozicija. Jei rezultatas netiko, nieko nemokate.",
+        value: "Pagal tikrą darbų apimtį nustatome fiksuotą mėnesio kainą, mažesnę, nei jums kainuoja darbuotojas šiose pareigose. Jei rezultatas netiko, nieko nemokate.",
       },
     ],
     identityTitle: "Kam rašote",
