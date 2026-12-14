@@ -108,13 +108,13 @@ export const bookkeepingDocument: Localized<WorkDocument> = localized<WorkDocume
     ],
     tables: [
       {
-        columns: ["Prekė ar paslauga", "Kiekis", "Suma, Eur"],
+        columns: ["Pavadinimas", "Kiekis", "Suma, Eur"],
         figures: true,
-        rows: [{ cells: ["Projektų valdymo programos licencija, 12 mėn.", "1", sum("1200,00")], mark: "checked" }],
+        rows: [{ cells: ["Projektų valdymo programos licencija, 12 mėn.", "1 vnt.", sum("1200,00")], mark: "checked" }],
         foot: [
           ["Suma be PVM", "", sum("1200,00")],
           ["PVM 21 %", "", "252,00"],
-          ["Iš viso", "", sum("1452,00")],
+          ["Iš viso su PVM", "", sum("1452,00")],
         ],
       },
       {
@@ -128,7 +128,7 @@ export const bookkeepingDocument: Localized<WorkDocument> = localized<WorkDocume
         ],
       },
     ],
-    open: "Metinę programos licenciją apskaityti sąnaudomis ar nematerialiuoju turtu?",
+    open: "Metinę programos licenciją pripažinti sąnaudomis ar apskaityti kaip nematerialųjį turtą?",
     checkedOn: "2026-12-02",
   },
   en: {
@@ -143,7 +143,7 @@ export const bookkeepingDocument: Localized<WorkDocument> = localized<WorkDocume
       {
         columns: ["Goods or service", "Qty", "Amount, EUR"],
         figures: true,
-        rows: [{ cells: ["Project management software licence, 12 months", "1", sum("1200,00")], mark: "checked" }],
+        rows: [{ cells: ["Project management software licence, 12 months", "1 pc", sum("1200,00")], mark: "checked" }],
         foot: [
           ["Net", "", sum("1200,00")],
           ["VAT 21 %", "", "252,00"],
@@ -176,12 +176,12 @@ export const orderConfirmationDocument: Localized<WorkDocument> = localized<Work
     meta: "Nr. UŽS-0533, 2026-11-20",
     parties: [
       { label: "Pirkėjas", lines: [seller.name, `Įm. k. ${seller.code}`, seller.address] },
-      { label: "Gauta", lines: ["El. laiškas su PDF užsakymu", "2026-11-20, 08:14", "Pirkėjo užsakymas Nr. P-1187"] },
+      { label: "Gauta", lines: ["El. laiškas su PDF užsakymu", "2026-11-20 08:14", "Pirkėjo užsakymas Nr. P-1187"] },
     ],
     tables: [
       {
         title: "Eilutės ERP sistemoje",
-        columns: ["Prekė", "Kiekis", "Kaina", "Suma, Eur"],
+        columns: ["Prekė", "Kiekis", "Kaina, Eur", "Suma, Eur"],
         figures: true,
         rows: [
           { cells: ["LEN-180 Metalinė lentyna, 180 cm", "12 vnt.", "45,00", "540,00"], mark: "checked" },
@@ -191,7 +191,7 @@ export const orderConfirmationDocument: Localized<WorkDocument> = localized<Work
         foot: [
           ["Suma be PVM", "", "", sum("1374,00")],
           ["PVM 21 %", "", "", "288,54"],
-          ["Iš viso", "", "", sum("1662,54")],
+          ["Iš viso su PVM", "", "", sum("1662,54")],
         ],
       },
     ],
@@ -199,7 +199,7 @@ export const orderConfirmationDocument: Localized<WorkDocument> = localized<Work
       { label: "Kainos", value: "Pagal 2026 m. kainoraštį" },
       { label: "Pristatymo data", value: "2026-11-27" },
     ],
-    open: "Sandėlyje yra tik 2 darbo stalai iš 4. Pristatyti dalį ar nukelti datą?",
+    open: "Sandėlyje yra tik 2 darbo stalai iš 4 užsakytų. Pristatyti dalį dabar ar nukelti pristatymo datą?",
     checkedOn: "2026-11-20",
   },
   en: {
@@ -213,7 +213,7 @@ export const orderConfirmationDocument: Localized<WorkDocument> = localized<Work
     tables: [
       {
         title: "Lines in the ERP",
-        columns: ["Item", "Qty", "Price", "Amount, EUR"],
+        columns: ["Item", "Qty", "Price, EUR", "Amount, EUR"],
         figures: true,
         rows: [
           { cells: ["LEN-180 Metal shelving unit, 180 cm", "12 pcs", "45,00", "540,00"], mark: "checked" },
@@ -243,10 +243,10 @@ export const customerQueueDocument: Localized<WorkDocument> = localized<WorkDocu
   lt: {
     caption: "Rytinės užklausos su parengtais atsakymais",
     title: "Užklausų eilė",
-    meta: "2026-12-11, 08:00–12:00",
+    meta: "2026-12-11 08:00–12:00",
     parties: [
       { label: "Pašto dėžutė", lines: [client.name, "Bendra klientų aptarnavimo dėžutė"] },
-      { label: "Per rytą", lines: ["5 nauji laiškai", "4 atsakymai parengti, 1 perduotas jums"] },
+      { label: "Per rytą", lines: ["5 nauji laiškai", "4 atsakymai parengti, 1 laiškas perduotas jums"] },
     ],
     tables: [
       {
@@ -254,18 +254,18 @@ export const customerQueueDocument: Localized<WorkDocument> = localized<WorkDocu
         figures: false,
         rows: [
           { cells: ["„Kur mano siunta?“", "Užsakymo būsena", "Atsakymas su siuntos būsena"], mark: "checked" },
-          { cells: ["„Netiko dydis, noriu grąžinti“", "Grąžinimas", "Grąžinimo instrukcija, terminas nepraėjęs"], mark: "checked" },
+          { cells: ["„Netiko dydis, noriu grąžinti“", "Grąžinimas", "Grąžinimo instrukcija, terminas nepasibaigęs"], mark: "checked" },
           { cells: ["„Sąskaitoje klaidingas adresas“", "Sąskaita", "Pataisyta sąskaita ir atsakymas"], mark: "checked" },
-          { cells: ["„Kada vėl turėsite šį modelį?“", "Prekės klausimas", "Atsakymas pagal likučius"], mark: "checked" },
+          { cells: ["„Kada vėl turėsite šį modelį?“", "Klausimas apie prekę", "Atsakymas pagal sandėlio likučius"], mark: "checked" },
           { cells: ["„Jau trečią kartą gaunu sugadintą prekę“", "Skundas", "Perduota jums"], mark: "open" },
         ],
       },
     ],
     remarks: [
-      { label: "Atsakymų tonas", value: "Pagal jūsų stiliaus gidą" },
+      { label: "Atsakymų tonas", value: "Pagal jūsų stiliaus vadovą" },
       { label: "CRM", value: "Visi penki laiškai įrašyti" },
     ],
-    open: "Klientas prašo kompensacijos, didesnės už jūsų nustatytą ribą. Skirti ją ar pasiūlyti keitimą?",
+    open: "Klientas prašo kompensacijos, didesnės už jūsų nustatytą ribą. Skirti kompensaciją ar pasiūlyti pakeisti prekę?",
     checkedOn: "2026-12-11",
   },
   en: {
@@ -307,17 +307,17 @@ export const tenderChecklistDocument: Localized<WorkDocument> = localized<WorkDo
     meta: "Pirkimas Nr. 1111, 2026-12-08",
     parties: [
       { label: "Pirkėjas", lines: [seller.name, `Įm. k. ${seller.code}`] },
-      { label: "Pirkimo objektas", lines: ["Sandėlio lentynų tiekimas ir montavimas", "Pasiūlymai iki 2026-12-18"] },
+      { label: "Pirkimo objektas", lines: ["Sandėlio lentynų tiekimas ir montavimas", "Pasiūlymus pateikti iki 2026-12-18"] },
     ],
     tables: [
       {
         columns: ["Reikalavimas", "Įrodantis dokumentas"],
         figures: false,
         rows: [
-          { cells: ["Nėra mokestinių skolų", "VMI pažyma, 2026-12-04"], mark: "checked" },
+          { cells: ["Nėra mokestinių nepriemokų", "VMI pažyma, 2026-12-04"], mark: "checked" },
           { cells: ["Nėra įsiskolinimų „Sodrai“", "„Sodros“ pažyma, 2026-12-04"], mark: "checked" },
-          { cells: ["Dvi panašios sutartys per trejus metus", "Dvi sutartys su pirkėjų atsiliepimais"], mark: "checked" },
-          { cells: ["Garantija ne trumpesnė nei 24 mėn.", "Pasiūlyme nurodyta 36 mėn."], mark: "checked" },
+          { cells: ["Dvi panašios sutartys per pastaruosius trejus metus", "Dvi sutartys su pirkėjų atsiliepimais"], mark: "checked" },
+          { cells: ["Garantija ne trumpesnė kaip 24 mėn.", "Pasiūlyme nurodyta 36 mėn."], mark: "checked" },
           { cells: ["Montuotojas turi darbų aukštyje pažymėjimą", "Pažymėjimas galiojo iki 2026-10-31"], mark: "open" },
         ],
       },
@@ -326,7 +326,7 @@ export const tenderChecklistDocument: Localized<WorkDocument> = localized<WorkDo
       { label: "Kaina", value: "Pagal 2026 m. kainoraštį" },
       { label: "Pasiūlymo forma", value: "Užpildyta" },
     ],
-    open: "Montuotojo darbų aukštyje pažymėjimas nebegalioja. Nurodyti kitą darbuotoją ar laukti, kol jį atnaujins?",
+    open: "Montuotojo darbų aukštyje pažymėjimas nebegalioja. Nurodyti kitą montuotoją ar laukti naujo pažymėjimo?",
     checkedOn: "2026-12-09",
   },
   en: {
@@ -367,7 +367,7 @@ export const onboardingDocument: Localized<WorkDocument> = localized<WorkDocumen
     title: "Priėmimo į darbą dokumentai",
     meta: "2026-12-11",
     parties: [
-      { label: "Darbuotojas", lines: ["Vardenis Pavardenis", "Sandėlio operatorius", "Pradeda 2026-12-15"] },
+      { label: "Darbuotojas", lines: ["Vardenis Pavardenis", "Sandėlio operatorius", "Pradeda dirbti 2026-12-15"] },
       { label: "Darbdavys", lines: [client.name, `Įm. k. ${client.code}`] },
     ],
     tables: [
@@ -376,11 +376,11 @@ export const onboardingDocument: Localized<WorkDocument> = localized<WorkDocumen
         figures: false,
         rows: [
           { cells: ["Darbo sutartis", "Parengta pagal jūsų šabloną"], mark: "checked" },
-          { cells: ["Įsakymas dėl priėmimo", "Parengtas"], mark: "checked" },
+          { cells: ["Įsakymas dėl priėmimo į darbą", "Parengtas"], mark: "checked" },
           { cells: ["Pranešimas „Sodrai“", "Parengtas pateikti"], mark: "checked" },
-          { cells: ["Supažindinimas su darbo tvarkos taisyklėmis", "Lapas parengtas"], mark: "checked" },
-          { cells: ["Banko sąskaita darbo užmokesčiui", "Gauta iš anketos"], mark: "checked" },
-          { cells: ["Darbų saugos instruktažas", "Nenurodyta, kas jį praves"], mark: "open" },
+          { cells: ["Supažindinimas su darbo tvarkos taisyklėmis", "Supažindinimo lapas parengtas"], mark: "checked" },
+          { cells: ["Banko sąskaita darbo užmokesčiui", "Nurodyta anketoje"], mark: "checked" },
+          { cells: ["Darbuotojų saugos ir sveikatos instruktažas", "Nenurodyta, kas jį praves"], mark: "open" },
         ],
       },
     ],
@@ -388,7 +388,7 @@ export const onboardingDocument: Localized<WorkDocument> = localized<WorkDocumen
       { label: "Darbo laiko režimas", value: "Suminė darbo laiko apskaita" },
       { label: "Išbandymo laikotarpis", value: "3 mėn." },
     ],
-    open: "Kas ir kada praves darbų saugos instruktažą pirmąją darbo dieną?",
+    open: "Kas ir kada pirmąją darbo dieną praves darbuotojų saugos ir sveikatos instruktažą?",
     checkedOn: "2026-12-11",
   },
   en: {
@@ -428,7 +428,7 @@ export const kycNoteDocument: Localized<WorkDocument> = localized<WorkDocument>(
   lt: {
     caption: "Naujo kliento bylos peržiūros pažyma",
     title: "KYC bylos peržiūros pažyma",
-    meta: "Byla K-0291, 2026-11-18",
+    meta: "Byla Nr. K-0291, 2026-11-18",
     parties: [
       { label: "Klientas", lines: ["UAB „Naujas klientas“", "Įm. k. 333333333", "Didmeninė prekyba"] },
       { label: "Naudos gavėjas", lines: ["Vardenė Pavardenė", "Valdo 100 % akcijų"] },
@@ -438,7 +438,7 @@ export const kycNoteDocument: Localized<WorkDocument> = localized<WorkDocument>(
         columns: ["Patikra", "Rezultatas"],
         figures: false,
         rows: [
-          { cells: ["Bylos išsamumas", "Visi politikos reikalaujami dokumentai yra"], mark: "checked" },
+          { cells: ["Bylos išsamumas", "Yra visi jūsų politikos reikalaujami dokumentai"], mark: "checked" },
           { cells: ["Tapatybės dokumentas", "Galioja iki 2029-04-30"], mark: "checked" },
           { cells: ["Registrų duomenys", "Sutampa su anketa"], mark: "checked" },
           { cells: ["ES sankcijų sąrašai", "Sutapimų nėra"], mark: "checked" },
@@ -450,7 +450,7 @@ export const kycNoteDocument: Localized<WorkDocument> = localized<WorkDocument>(
     remarks: [
       { label: "Rizikos įvertinimas", value: "Vidutinė rizika pagal jūsų taisykles" },
       { label: "Rekomendacija", value: "Patikslinti PEP sutapimą prieš priimant klientą" },
-      { label: "Galutinis sprendimas", value: "Jūsų atitikties pareigūnas" },
+      { label: "Galutinis sprendimas", value: "Priima jūsų atitikties pareigūnas" },
     ],
     open: "Naudos gavėjos vardas panašus į PEP sąraše esančio asmens vardą. Ar tai tas pats asmuo?",
     checkedOn: "2026-11-19",
@@ -482,7 +482,7 @@ export const kycNoteDocument: Localized<WorkDocument> = localized<WorkDocument>(
       { label: "Recommendation", value: "Resolve the PEP match before onboarding" },
       { label: "Final decision", value: "Your compliance officer" },
     ],
-    open: "The beneficial owner’s name is close to a person on the PEP list. The same person, or not?",
+    open: "The beneficial owner’s name is close to a person on the PEP list. Is it the same person?",
     checkedOn: "2026-11-19",
   },
 });
